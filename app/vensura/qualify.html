@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qualification — VENSURA · UZEmarkets</title>
+<style>
+:root{--ink:#1a1a1a;--cream:#f5f2ee;--tang:#ff6b00;--cream2:#FDEEE2;--line:#ddd5c9;--mut:#6b655e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 -apple-system,'Segoe UI',Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 56px}
+.brand{font-family:Georgia,serif;font-size:30px;letter-spacing:.1em;white-space:nowrap}
+.brand img{height:19px;width:auto;vertical-align:baseline;margin-right:8px}
+.kicker{font-size:12px;letter-spacing:.08em;color:var(--mut);margin-top:2px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:30px;line-height:1.2;margin:24px 0 6px}
+h2{font-family:Georgia,serif;font-weight:400;font-size:21px;margin:24px 0 6px}
+p{margin:10px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0}
+.mock{background:var(--cream2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px;margin:16px 0}
+label{display:block;font-family:Georgia,serif;font-size:17px;margin:18px 0 6px}
+input[type=email],input[type=text],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:15px/1.5 -apple-system,'Segoe UI',Roboto,sans-serif;background:#fff;color:var(--ink)}
+.pill{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:11px 22px;text-decoration:none;font-size:15px;margin-top:16px;border:none;cursor:pointer}
+.pill.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.path{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:12px 0;cursor:pointer;background:#fff}
+.path.sel{border-color:var(--tang);background:var(--cream2)}
+.path b{font-family:Georgia,serif;font-weight:400;font-size:19px;display:block}
+.steps{font-size:12px;letter-spacing:.1em;color:var(--mut)}
+.mut{color:var(--mut)}
+a{color:var(--ink)}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.foot{font-size:13px;color:var(--mut)}
+.hidden{display:none}
+@media (max-width:640px){h1{font-size:25px}.brand{font-size:24px}.wrap{padding:20px 16px 44px}}
+</style></head><body><div class="wrap">
+<div class="brand"><img src="https://uzemarkets.com/swoop.png" alt="Tri-Swoop">VENSURA</div>
+<div class="kicker">TALENT, VENTURE FORMATION &amp; HEALTHWEALTH ADVISORY &middot; MANAGED SERVICES</div>
+<div class="mock"><b>Mock communication flow.</b> This page demonstrates the qualification process end to end. Nothing you enter is sent or stored.</div>
+<h1>Qualification — begin with the email that is yours</h1>
+<p>VENSURA onboarding is the one entrance in the ecosystem that takes you as an individual: your personal email is welcome here. A one-time code signs you in — no password, no company domain.</p>
+
+<div class="card" id="s0">
+<div class="steps">STEP 1 OF 3 &middot; YOUR EMAIL &amp; ONE-TIME CODE</div>
+<label for="email">Your email</label>
+<input type="email" id="email" placeholder="you@personalmail.com" autocomplete="email">
+<a class="pill" href="#" id="sendcode">Email my code</a>
+<div id="otpwrap" class="hidden">
+<label for="otp">Your one-time code</label>
+<input type="text" id="otp" inputmode="numeric" placeholder="6 digits" maxlength="6">
+<p class="mut" style="font-size:13px;">Mock: in the live flow the code arrives in your inbox. Here, enter any 6 digits.</p>
+<a class="pill" href="#" id="verify">Verify &amp; continue</a>
+<p class="mut hidden" id="otperr" style="font-size:13px;">That code doesn't read as 6 digits — check it and try again.</p>
+</div>
+</div>
+
+<div class="card hidden" id="s1">
+<div class="steps">STEP 2 OF 3 &middot; YOUR QUALIFICATION PATH</div>
+<p>Two paths stand open to a foreign individual. Choose the one that is yours.</p>
+<div class="path" id="pathi" data-path="trades"><b>i &middot; Foreign trades</b>
+Work in the U.S.A. — by contract, or by employment. For skilled tradespeople across the five trade classes, targeting work with cofounders and employers in the United States.</div>
+<div class="path" id="pathii" data-path="owner"><b>ii &middot; Foreign entity owner</b>
+Venture formation first — then fractional or entire ownership in an income-producing RWA or an operating business. Approval runs through dual foreign citizenship KYC and KYB, for a foreigner forming and holding from outside the United States.</div>
+<a class="pill hidden" href="#" id="topath">Continue</a>
+</div>
+
+<div class="card hidden" id="s2i">
+<div class="steps">STEP 3 OF 3 &middot; FOREIGN TRADES — YOUR DETAILS</div>
+<label>Your trade class</label><select id="t-class"><option>Innovation trades and data science trades</option><option>Creative intelligence and super intelligence</option><option>Facilities intelligence trades</option><option>Security and surveillance</option><option>Agriculture technology — agro, agricultural digital, resource mapping</option></select>
+<label>How you will work in the U.S.A.</label><select id="t-eng"><option>By contract</option><option>By employment</option></select>
+<label>Your citizenship</label><select id="t-cit"><option>Brazil</option><option>Costa Rica</option><option>Panama</option><option>Colombia</option><option>Venezuela</option><option>El Salvador</option><option>Honduras</option><option>Paraguay</option><option>Dominican Republic</option><option>Mexico</option><option>India</option><option>Spain</option><option>Portugal</option><option>Other</option></select>
+<label>Your language</label><select id="t-lang"><option>English</option><option>Spanish</option><option>Portuguese</option><option>Other</option></select>
+<a class="pill" href="#" data-finish>Finish — see what happens next</a>
+</div>
+
+<div class="card hidden" id="s2ii">
+<div class="steps">STEP 3 OF 3 &middot; FOREIGN ENTITY OWNER — YOUR DETAILS</div>
+<label>Your first citizenship</label><select id="o-cit1"><option>Brazil</option><option>Costa Rica</option><option>Panama</option><option>Colombia</option><option>Venezuela</option><option>El Salvador</option><option>Honduras</option><option>Paraguay</option><option>Dominican Republic</option><option>Mexico</option><option>India</option><option>Spain</option><option>Portugal</option><option>Other</option></select>
+<label>Your second citizenship (dual)</label><select id="o-cit2"><option>Brazil</option><option>Costa Rica</option><option>Panama</option><option>Colombia</option><option>Venezuela</option><option>El Salvador</option><option>Honduras</option><option>Paraguay</option><option>Dominican Republic</option><option>Mexico</option><option>India</option><option>Spain</option><option>Portugal</option><option>Other</option></select>
+<label>Your entity</label><select id="o-ent"><option>I own a foreign entity now</option><option>I will form one through this pathway</option></select>
+<label>Formation target</label><select id="o-target"><option>United States and territories</option><option>Abu Dhabi, UAE</option><option>Cayman</option><option>US Virgin Islands</option><option>Panama</option><option>Singapore</option></select>
+<label>Ownership you are targeting</label><select id="o-own"><option>Fractional ownership</option><option>Entire ownership</option></select>
+<label>In what</label><select id="o-what"><option>An income-producing RWA</option><option>An operating business</option></select>
+<label>Your language</label><select id="o-lang"><option>English</option><option>Spanish</option><option>Portuguese</option><option>Other</option></select>
+<a class="pill" href="#" data-finish>Finish — see what happens next</a>
+</div>
+
+<div class="card hidden" id="s3">
+<div class="steps">WHAT HAPPENS NEXT</div>
+<h2 style="margin-top:6px;">Your qualification, as you gave it</h2>
+<p id="summary"></p>
+<ol>
+<li><b>The agentic assistant reviews your qualification</b> and prepares your onboarding.</li>
+<li><b>The guided call — $149.00</b> — initiates your onboarding and guides your identity check to completion and verification: <b>KYC</b> for you as an individual, and <b>KYB</b> as well where an entity stands behind you.</li>
+<li><b>Then your advisor comes in</b> — matched by seat, language, and team. VENSURA registers and refers; your advisor affiliate serves.</li>
+</ol>
+<p class="mut">Mock complete. In the live flow, this is where your onboarding record opens.</p>
+<a class="pill" href="../vensura-help/first-steps.html">Read the pathway in the help pages</a>
+</div>
+
+<hr>
+<p class="foot">VEN PR&sup2; trading as VENSURA &middot; Programmatic Registrar &amp; Reporting. VENSURA is part of the UZEmarkets family.</p>
+<a class="pill ghost" href="../">Back to the UZEmarkets app</a>
+</div>
+<script>
+var path = null;
+function show(id) { document.getElementById(id).classList.remove('hidden'); document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}); }
+document.getElementById('sendcode').addEventListener('click', function(e) {
+  e.preventDefault();
+  var em = document.getElementById('email').value;
+  if (em.indexOf('@') < 1) { document.getElementById('email').focus(); return; }
+  show('otpwrap');
+});
+document.getElementById('verify').addEventListener('click', function(e) {
+  e.preventDefault();
+  var v = document.getElementById('otp').value.trim();
+  if (!/^\d{6}$/.test(v)) { document.getElementById('otperr').classList.remove('hidden'); return; }
+  document.getElementById('otperr').classList.add('hidden');
+  show('s1');
+});
+['pathi','pathii'].forEach(function(id) {
+  document.getElementById(id).addEventListener('click', function() {
+    document.getElementById('pathi').classList.remove('sel');
+    document.getElementById('pathii').classList.remove('sel');
+    this.classList.add('sel');
+    path = this.getAttribute('data-path');
+    document.getElementById('topath').classList.remove('hidden');
+  });
+});
+document.getElementById('topath').addEventListener('click', function(e) {
+  e.preventDefault();
+  show(path === 'trades' ? 's2i' : 's2ii');
+});
+document.querySelectorAll('[data-finish]').forEach(function(btn) {
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    var g = function(id) { return document.getElementById(id).value; };
+    var em = document.getElementById('email').value;
+    var lc = function(x) { return x.charAt(0).toLowerCase() + x.slice(1); };
+    var txt = path === 'trades'
+      ? 'Path: foreign trades. Trade class: ' + g('t-class') + '. Engagement: ' + lc(g('t-eng')) + '. Citizenship: ' + g('t-cit') + '. Language: ' + g('t-lang') + '. Signed in as ' + em + '.'
+      : 'Path: foreign entity owner. Citizenship: ' + g('o-cit1') + ' and ' + g('o-cit2') + ' (dual). Entity: ' + lc(g('o-ent')) + '. Formation target: ' + g('o-target') + '. Targeting ' + lc(g('o-own')) + ' in ' + lc(g('o-what')) + '. Language: ' + g('o-lang') + '. Signed in as ' + em + '.';
+    document.getElementById('summary').textContent = txt;
+    show('s3');
+  });
+});
+</script>
+</body></html>

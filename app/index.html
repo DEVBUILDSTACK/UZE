@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UZE compute — one key, every model, priced in plain sight</title>
+<style>
+:root{--tang:#ff6b00;--ink:#1a1a1a;--mut:#6b655e;--line:#ddd5c9;--bg:#f5f2ee;--card:#ffffff;--soft:#fff4ec;--ok:#1a1a1a;--warn:#1a1a1a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+a{color:var(--tang)}
+header.top{background:var(--card);border-bottom:1px solid var(--line);padding:14px 22px 0}
+.lockup{position:relative;display:inline-block;font-weight:800;font-size:30px;color:var(--tang);letter-spacing:.4px;line-height:1;padding-left:.1em;white-space:nowrap}
+.lockup img{position:absolute;left:-0.437em;top:-0.185em;height:0.55em}
+.lockup .co{color:var(--ink);font-weight:600}
+.toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.tagline{color:var(--mut);font-size:13px;margin:4px 0 10px}
+.walletbox{display:flex;align-items:center;gap:10px}
+.modebadge{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--mut);background:var(--bg)}
+.modebadge.dapp{color:var(--ok);border-color:var(--ok);font-weight:600}
+.btn{background:var(--tang);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 12px}
+nav.tabs button{background:transparent;border:1px solid transparent;color:var(--mut);font-size:14px;padding:7px 13px;border-radius:999px;cursor:pointer}
+nav.tabs button.active{background:var(--soft);color:var(--ink);border-color:var(--line);font-weight:600}
+nav.tabs button.addon{border:1px dashed var(--tang);color:var(--tang);font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:22px}
+.page{display:none}.page.active{display:block}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:17px;margin:22px 0 8px}h3{font-size:14px;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px}
+.card .big{font-size:26px;font-weight:700}
+.card .lbl{color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13.5px}
+th{color:var(--mut);font-weight:600;background:#f5f2ee}
+tr:last-child td{border-bottom:0}
+.chip{display:inline-block;font-size:11.5px;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--mut)}
+.chip.open{color:var(--ok);border-color:var(--ok);font-weight:600}
+.chip.closing{color:var(--warn);border-color:var(--warn);font-weight:600}
+.chip.tier{background:var(--soft);color:var(--ink);font-weight:600}
+.banner{border:1px solid var(--tang);background:var(--soft);border-radius:13px;padding:16px;margin:0 0 16px}
+.banner.locked{border-color:var(--line);background:var(--card)}
+input,select{font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+label{font-size:13px;color:var(--mut);display:block;margin:10px 0 4px}
+.kv{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:7px 0;font-size:14px}
+.kv:last-child{border-bottom:0}
+code{background:#f5f2ee;border-radius:5px;padding:1px 5px;font-size:12.5px}
+pre{background:#1a1a1a;color:#f5f2ee;border-radius:10px;padding:13px;overflow:auto;font-size:12.5px}
+.note{font-size:12.5px;color:var(--mut)}
+.feedlayout{display:grid;grid-template-columns:1fr 228px;gap:16px;align-items:start}
+@media(max-width:860px){.feedlayout{grid-template-columns:1fr}}
+.jobcard{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:12px}
+.jobcard .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.jobcard .val{font-size:19px;font-weight:700}
+.rail{border:1px solid var(--line);border-radius:13px;padding:11px;background:#ffffff}
+.rail h3{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.rail .mkt{border-top:1px dashed var(--line);padding:7px 0;font-size:11.5px;color:var(--mut)}
+.rail .mkt b{color:#6b655e;font-weight:600}
+.rail .yn{display:flex;gap:5px;margin-top:4px}
+.rail .yn span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:11px;background:#fff}
+footer{background:var(--card);border-top:1px solid var(--line);padding:18px 22px 26px;margin-top:34px}
+footer .lockup{font-size:22px}
+.foot-note{color:var(--mut);font-size:12px;margin-top:8px;max-width:760px}
+ol.steps li{margin-bottom:9px}
+.faq b{display:block;margin-top:13px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="toprow">
+    <div>
+      <span class="lockup"><img src="swoop.png" alt="">UZE<span class="co"> compute</span></span>
+      <div class="tagline">One key, every model — routed by rules, priced in plain sight. Built on Solana. Phantom only.</div>
+    </div>
+    <div class="walletbox">
+      <span class="modebadge" id="modeBadge">Web app — no wallet connected</span>
+      <span id="walletArea"><button class="btn" id="connectBtn">Connect Phantom</button></span>
+    </div>
+  </div>
+  <nav class="tabs" id="tabBar">
+    <button data-page="overview" class="active">Overview</button>
+    <button data-page="requests">Requests</button>
+    <button data-page="ladder">Ladder</button>
+    <button data-page="credits">Credits</button>
+    <button data-page="upgrades">Upgrades</button>
+    <button data-page="keys">Keys</button>
+    <button data-page="connect">Connect</button>
+    <button data-page="playground">Playground</button>
+    <button data-page="guidance">Guidance</button>
+    <a href="https://uzemarkets.com/knowledge-base" target="_blank" rel="noopener" style="background:transparent;border:1px solid transparent;color:var(--mut);font-size:14px;padding:7px 13px;border-radius:999px;text-decoration:none;align-self:center">Knowledge Base</a>
+    <span style="align-self:center;font-size:11px;letter-spacing:.08em;color:#6b655e;text-transform:uppercase;margin-left:10px">Enterprise services</span>
+    <button data-page="nonusa">Non-USA Talent, Venture Formation &amp; HealthWealth Advisory Managed Services</button>
+    <button data-page="settings">Settings</button>
+    <span id="addonSlot"></span>
+  </nav>
+</header>
+<main>
+
+<!-- OVERVIEW -->
+<section class="page active" id="page-overview">
+  <h1>Overview</h1>
+  <p class="sub">Your workspace at a glance. Everything on this page works without a wallet — connecting Phantom is what turns the app into the DApp.</p>
+  <div class="banner locked" id="grantBanner">
+    <b>The UZE airdrop.</b> Register your business for the UZE Markets Network and complete <b>full KYC and KYB</b> — approved as a verified contractor in <b>Florida, Maryland, DC, or Northern Virginia</b> (every other state is supported too) — and the UZE airdrop is yours. Without completed KYC/KYB, the airdrop is <b>$5 worth or less</b>. Either way, the amount <b>degrades month by month</b> — December 2026, then January, February, March 2027 — stepping down weekly. Everything goes live <b>March 31, 2027 at 23:59:59 UTC</b>; the MVP kicks off <b>April 1, 2027, 00:00 UTC</b>. This app always works on UTC. <span class="note">(The airdrop schedule — the December amount and each step down — is being set; figures publish here before the program opens.)</span>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="lbl">Credit balance</div><div class="big">$0.00</div><p class="note">Credit comes from burning UZE — see Credits. Every step is named before you take it; nothing is charged silently.</p></div>
+    <div class="card"><div class="lbl">Top-model budget today</div><div class="big">$20.00</div><p class="note">Your daily cap for top-tier models, counted from provider-reported usage. Past half the cap, requests start stepping down the ladder. Set it on the Ladder page.</p></div>
+    <div class="card"><div class="lbl">Our own GPU</div><div class="big">Qwen3 30B</div><p class="note">The fallback when no rung of your ladder answers: $0.10 in / $0.40 out per 1M tokens, paid from credit. 65,536 token context.</p></div>
+    <div class="card"><div class="lbl">Wallet</div><div class="big" id="ovWallet">Not connected</div><p class="note">Phantom is the only wallet we support. Connecting it reveals the Contractor TAMeet tab — the job feed, the contract tiers, and the markets.</p></div>
+  </div>
+  <div class="card" id="pr2Dash" style="margin-top:14px">
+    <div class="lbl">PR² — Programmatic Registrar &amp; Reporting · the dual admin (DEALFi · CTAM)</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:8px">
+      <div>
+        <b>Supply side — Talent</b>
+        <p class="note" style="margin:6px 0">Subscribers under Talent (subscription in Settings). Entities act through their actors — and through the one individual entrance: talent seeking <b>employment</b> · talent seeking a <b>permit in the US or its territories</b> · the <b>individual investor</b> seeking PR² representation, formation, and advisory structure in the Americas.</p>
+        <p class="note" style="margin:6px 0">Active subscribers <b>— demo</b> · Individual-plane intakes <b>— demo</b></p>
+      </div>
+      <div>
+        <b>Demand side — originating projects</b>
+        <p class="note" style="margin:6px 0">Projects originate here and meet the supply side on the Talent surface. Referrals out to advisor affiliates and placements through PR² Placement are administered from this card.</p>
+        <p class="note" style="margin:6px 0">Open projects <b>— demo</b> · Referrals out <b>— demo</b> · Placements <b>— demo</b></p>
+      </div>
+    </div>
+    <p class="note" style="margin-bottom:0">The individual plane is <b>US only at the moment</b>. Formation is <b>Americas only, in the sovereignties we have stated</b>. A new sovereignty spins up when a case pays <b>$25,000 or more</b> ($2,500 PR² · $25,000 the engaging attorney).</p>
+  </div>
+  <div class="card" id="pr2Console" style="margin-top:14px">
+    <div class="lbl">Command &amp; Control console — the individual's view · Non-USA Talent, Venture Formation &amp; HealthWealth Advisory Managed Services (immigration surface · mock)</div>
+    <p class="note" style="margin:6px 0">The existing Command &amp; Control console, <b>extended</b> — not a new console, and not under DEALFi: a <b>brand-new fourth pill</b>, stacked, sits far left. It is the definitive customized pathway for foreign individuals — <b>not US citizens</b> — and for individuals with their own <b>foreign (non-USA) entities</b>, who enter <b>only through this workflow</b>: a personal email, or their own foreign entity's corporate email. The order on entrance is <b>this pill, then UZEmarkets, then DEALFi</b>. The pill opens the extension's own <b>console page</b> — the entrance landing page to the console for this path, a new page of the existing console, with a streamlined left navigation. On entrance, the pill may in future navigate to <b>healthwealth.works</b>.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:stretch">
+      <button onclick="showPage('foreign')" style="background:#FDEEE2;color:#ff6b00;border:1px dashed #ff6b00;border-radius:22px;padding:10px 22px;font-weight:700;display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;cursor:pointer;font-family:inherit"><span>Foreign (Non-USA)</span><span>Talent, Venture Formation</span><span>&amp; HW Advisory Services</span></button>
+      <span style="background:#fff;color:#1a1a1a;border:1px solid #ddd5c9;border-radius:999px;padding:8px 18px;font-weight:700;display:inline-flex;align-items:center">UZEmarkets</span>
+      <span style="background:#1a1a1a;color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;display:inline-flex;align-items:center">DEALFi</span>
+    </div>
+    <p class="note" style="margin:6px 0"><button onclick="showPage('foreign')" style="background:none;border:none;color:#ff6b00;font-weight:700;cursor:pointer;font-family:inherit;padding:0">Open the console entrance page →</button> · The extension is specified in an audit with a multi-part specification and phased sprints, addressed to DeepSeek for co-engineering and attestation.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:6px">
+      <div><b>1 · Employment and residency</b><p class="note" style="margin:6px 0">The work path — employment, a work permit, and residency in the US or its territories (incl. around H-1B visas).</p></div>
+      <div><b>2 · Formation — no residency</b><p class="note" style="margin:6px 0">Form the company, nothing more. Kept separate on purpose: we never lose the business by not forming it.</p></div>
+      <div><b>3 · Venture formation — no residency</b><p class="note" style="margin:6px 0">Yield through the formed venture — no residency sought.</p></div>
+      <div><b>4 · Venture formation with residency</b><p class="note" style="margin:6px 0">Venture formation carrying residency permissions — the EB-5 type.</p></div>
+      <div><b>5 · Venture formation with residency — children or family</b><p class="note" style="margin:6px 0">The residency path extended to children or family.</p></div>
+    </div>
+    <div style="border:1px solid #ddd5c9;border-radius:12px;padding:10px 14px;margin-top:12px">
+      <b>Advisory — with fee</b>
+      <p class="note" style="margin:6px 0">Placed last, on purpose: the paths are engaged with first, the fee after. Venture formation advisory, hourly: $500 advisory · $300 · $800 tax law · $875/897 where the individual doesn't speak English.</p>
+    </div>
+    <p class="note" style="margin-bottom:0">Entry: individual email → the individual KYC flow (required) → aligned with the KYB of their advisory affiliate — a sponsor on UZEmarkets — or with PR²'s own representation where no affiliate covers them.</p>
+  </div>
+  <h2>The airdrop, in three clean steps</h2>
+  <div class="card">
+    <ol class="steps" style="margin:0;padding-left:19px">
+      <li><b>Register</b> your business for the UZE Markets Network.</li>
+      <li><b>Complete KYC and KYB</b> on the business — approval as a verified contractor. The contractor side does not function without it.</li>
+      <li><b>Connect Phantom and claim</b> your UZE. The wallet is the DApp: it is also how job origination opens.</li>
+    </ol>
+    <p class="note" style="margin-bottom:0">Compute itself stays just as plain: swap SOL or USDC for UZE on the Credits page (quote shown both ways), burn UZE for credit (1,000,000 UZE = $5.00 reference; 100,000 minimum — always a step you take yourself), add your provider keys, and call one API. Every reply names the model that served it.</p>
+  </div>
+</section>
+
+<!-- REQUESTS -->
+<section class="page" id="page-requests">
+  <h1>Requests</h1>
+  <p class="sub">Every request your key makes, with the model that served it and what it cost. We keep the model, token counts, cost, timing, and status — never your prompts or replies. <span class="note">(Demo rows.)</span></p>
+  <table>
+    <tr><th>Time</th><th>Model</th><th>Rung</th><th>Tokens in / out</th><th>Cost</th><th>Status</th></tr>
+    <tr><td>12:04:11</td><td>Claude Sonnet 5.5</td><td>Your key</td><td>4,120 / 812</td><td>provider-billed</td><td>200</td></tr>
+    <tr><td>12:03:48</td><td>Qwen3 30B (our GPU)</td><td>Fallback</td><td>1,204 / 8,192</td><td>$0.0034 credit</td><td>200</td></tr>
+    <tr><td>11:58:02</td><td>Gemini 3.8 Flash</td><td>Your key</td><td>640 / 210</td><td>provider-billed</td><td>200</td></tr>
+    <tr><td>11:57:31</td><td>—</td><td>—</td><td>—</td><td>—</td><td>402 — no credit</td></tr>
+  </table>
+  <p class="note">A 402 means the request needed credit (our GPU, an upgrade, or a swarm job) and the balance was empty. Routing to your own keys never spends credit.</p>
+</section>
+
+<!-- LADDER -->
+<section class="page" id="page-ladder">
+  <h1>Ladder</h1>
+  <p class="sub">Your models, in the order requests try them. Grading is rules-based — message length, keyword classes, tools attached, context size — no model sits in the grading loop. A conversation sticks to the model that is already serving it.</p>
+  <div class="card" style="margin-bottom:14px">
+    <div class="kv"><span>Top-model daily budget</span><b>$20.00</b></div>
+    <div class="kv"><span>Step-down begins at</span><b>50% of budget used</b></div>
+    <label for="budgetRange">Adjust the daily budget (demo slider)</label>
+    <input type="range" id="budgetRange" min="1" max="100" value="20" style="width:100%">
+    <p class="note">Budget counts from what providers report you used. Past the halfway mark, new requests start one rung down.</p>
+  </div>
+  <table>
+    <tr><th>Rung</th><th>Model</th><th>Reached by</th><th>Price per 1M in / out</th></tr>
+    <tr><td>Top</td><td>Claude Fable 5.2</td><td>Your Anthropic key</td><td>$5.00 / $25.00</td></tr>
+    <tr><td>Top</td><td>GPT-6.2</td><td>Your OpenAI key</td><td>$5.00 / $15.00</td></tr>
+    <tr><td>Mid</td><td>Claude Sonnet 5.5</td><td>Your Anthropic key</td><td>$3.00 / $15.00</td></tr>
+    <tr><td>Mid</td><td>Gemini 3.1 Pro</td><td>Your Google key</td><td>$2.00 / $12.00</td></tr>
+    <tr><td>Small / fast</td><td>Claude Haiku 5.5</td><td>Your Anthropic key</td><td>$1.00 / $5.00</td></tr>
+    <tr><td>Small / fast</td><td>DeepSeek V4.1 Flash</td><td>OpenRouter</td><td>$0.09 / $0.35</td></tr>
+    <tr><td>Fallback</td><td>Qwen3 30B A3B (our GPU)</td><td>Credit</td><td>$0.10 / $0.40</td></tr>
+  </table>
+  <p class="note">Prices as listed by the providers and OpenRouter; your keys are validated, then stored encrypted. Add or reorder rungs here — the order above is the order requests fall.</p>
+</section>
+
+<!-- CREDITS -->
+<section class="page" id="page-credits">
+  <h1>Credits</h1>
+  <p class="sub">Credit is spent on three things only: our GPU, upgrades, and swarm jobs. It comes from one place: burning UZE. Amounts are always shown in UZE and in dollars, together.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>1 · Get UZE — swap in the app</h3>
+      <label for="swapAmt">You pay (SOL)</label>
+      <input id="swapAmt" type="number" value="0.25" min="0" step="0.05" style="width:100%">
+      <div class="kv"><span>You receive (demo quote)</span><b id="swapOut">≈ 1,200,000 UZE</b></div>
+      <div class="kv"><span>That UZE is worth, at the quote</span><b id="swapUsd">≈ $37.50</b></div>
+      <p class="note">Quote shown both ways before you sign: token amount, dollar value, price impact, and fee. USDC works too. <span>(Demo quote — live routing is set at launch.)</span></p>
+      <button class="btn small" disabled>Swap — demo</button>
+    </div>
+    <div class="card">
+      <h3>2 · Burn UZE — get credit</h3>
+      <label for="burnAmt">UZE to burn</label>
+      <input id="burnAmt" type="number" value="1000000" min="100000" step="100000" style="width:100%">
+      <div class="kv"><span>Credit you receive</span><b id="burnOut">$5.00</b></div>
+      <div class="kv"><span>Rate (reference)</span><b>1,000,000 UZE = $5.00</b></div>
+      <div class="kv"><span>Minimum burn</span><b>100,000 UZE = $0.50</b></div>
+      <p class="note">The burn is permanent and is always a step you take yourself, in your wallet. Nothing burns automatically, ever. The final rate is set at launch; the reference rate above is what planning uses until then.</p>
+      <button class="btn small" disabled>Burn — demo</button>
+    </div>
+    <div class="card">
+      <h3>Your balance</h3>
+      <div class="big">$0.00</div>
+      <p class="note">Credit never expires. Sending compute: you can gift $1.00 of your credit to another user from this page once you hold a balance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- UPGRADES -->
+<section class="page" id="page-upgrades">
+  <h1>Upgrades</h1>
+  <p class="sub">Paid from credit, each with its terms stated up front. Nothing renews on its own.</p>
+  <div class="grid">
+    <div class="card"><h3>Pro — $3.00 per day, or stake UZE</h3>
+      <p>Bigger GPU model (gpt-oss-120b class), 128K context, 32K replies, 16 swarm jobs at once. A day covers today and tomorrow. Non-refundable once started.</p>
+      <p><b>Or stake instead of paying:</b> hold a stake of UZE worth $20.00 and Pro is yours while the stake stands. The stake is held, never spent — the required amount adjusts as the price moves, so its value stays at $20.00.</p>
+      <button class="btn small" disabled>Activate Pro — demo</button></div>
+    <div class="card"><h3>Warm GPU — $2.00 per hour</h3>
+      <p>Our GPU sleeps to save cost; a cold start can take up to five minutes. A warm hour keeps it awake and answering immediately.</p>
+      <button class="btn small" disabled>Warm the GPU — demo</button></div>
+    <div class="card"><h3>Warm Pro GPU — $4.00 per hour</h3>
+      <p>The Pro model, kept warm. Needs Pro active.</p>
+      <button class="btn small" disabled>Warm Pro — demo</button></div>
+  </div>
+</section>
+
+<!-- KEYS -->
+<section class="page" id="page-keys">
+  <h1>Keys</h1>
+  <p class="sub">One key runs everything: the API, the MCP server, and the playground. A key is shown in full once, when it is created — save it then. Keys can be named and revoked at any time.</p>
+  <table>
+    <tr><th>Name</th><th>Key</th><th>Created</th><th></th></tr>
+    <tr><td>Main</td><td><code>uc_••••••••••••••••4f2a</code></td><td>Nov 25, 2026</td><td><button class="btn ghost small" disabled>Revoke</button></td></tr>
+  </table>
+  <p style="margin-top:12px"><button class="btn small" disabled>Create a key — demo</button></p>
+  <h2>Your provider keys</h2>
+  <p class="sub" style="margin-bottom:0">Anthropic, OpenAI, Google, OpenRouter — validated when you add them, then stored encrypted. Routing to your own keys spends no credit.</p>
+</section>
+
+<!-- CONNECT -->
+<section class="page" id="page-connect">
+  <h1>Connect</h1>
+  <p class="sub">Point your tools at UZE Compute with the key from the Keys page.</p>
+  <div class="grid">
+    <div class="card"><h3>API — OpenAI format</h3>
+      <div class="kv"><span>Base URL</span><code>https://compute.uzemarkets.com/v1</code></div>
+      <div class="kv"><span>Model name</span><code>uze</code></div>
+      <div class="kv"><span>Auth</span><code>Authorization: Bearer uc_…</code></div>
+      <p class="note">Works with Claude Code, the OpenAI SDKs, Cursor, and Zed. Every reply names its model in the <code>x-uze-model</code> and <code>x-uze-rung</code> headers.</p></div>
+    <div class="card"><h3>API — Anthropic format</h3>
+      <div class="kv"><span>Base URL</span><code>https://compute.uzemarkets.com</code></div>
+      <div class="kv"><span>Auth</span><code>x-api-key: uc_…</code></div>
+      <p class="note">For the Anthropic SDKs and tools that expect that shape.</p></div>
+    <div class="card"><h3>MCP server</h3>
+      <div class="kv"><span>URL</span><code>https://compute.uzemarkets.com/mcp</code></div>
+      <p class="note">Tools: <code>uze_ask</code> · <code>uze_swarm</code> · <code>uze_swarm_results</code> · <code>uze_swarm_stop</code> · <code>uze_credits</code> · <code>uze_models</code>. A swarm runs up to 100 jobs on our GPU; results are kept 7 days.</p></div>
+  </div>
+  <pre>curl https://compute.uzemarkets.com/v1/chat/completions \
+  -H "Authorization: Bearer uc_YOUR_KEY" \
+  -d '{"model":"uze","messages":[{"role":"user","content":"Say it in one line."}]}'</pre>
+  <div class="card" style="margin-top:14px"><h3>AI options — for API and MCP</h3>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 4px;align-items:flex-start">
+      <details open style="flex:1;min-width:260px;border:1px solid #1a1a1a;border-radius:10px;padding:10px 14px">
+        <summary style="cursor:pointer;font-weight:800;font-size:15px">Meta — main partner · default</summary>
+        <table style="margin-top:6px">
+          <tr><td>Muse Wonder Full</td><td>The flagship — Muse Code subscription only</td></tr>
+          <tr><td><b>Muse Wonder</b></td><td><b>$4 / $20 per 1M · 1M context — the frontier default</b>, the inference used with <b>Muse</b></td></tr>
+          <tr><td>Muse Spark 1.3</td><td>$1.25 / $4.25 per 1M</td></tr>
+          <tr><td>Muse Spark Open</td><td>Open-weight Spark</td></tr>
+          <tr><td>Muse Glimmer 30B</td><td>Open-weight · about $0.30 / $1.20</td></tr>
+          <tr><td>Muse Ember</td><td>$0.10 / $0.50 — tool calls and routing volume</td></tr>
+          <tr><td><b>Llama 4 Maverick</b></td><td><b>Open weights · $0.35 / $1.00</b></td></tr>
+          <tr><td><b>Llama 4 Scout</b></td><td><b>Open weights · $0.10 / $0.30 · 1.31M context</b></td></tr>
+          <tr><td><b>Llama 3.3 70B</b></td><td><b>Open weights · about $0.71 / $0.71</b></td></tr>
+          <tr><td><b>Llama 3.1 8B and smaller</b></td><td><b>Open weights · from $0.05 in</b></td></tr>
+          <tr><td colspan="2" style="padding-top:10px"><b>Meta business solutions — we aggregate them</b></td></tr>
+          <tr><td>Meta Business</td><td></td></tr>
+          <tr><td>Meta WhatsApp</td><td></td></tr>
+          <tr><td>Meta Instagram</td><td></td></tr>
+          <tr><td>Meta Facebook</td><td></td></tr>
+        </table>
+      </details>
+      <details open style="flex:1;min-width:260px;border:1px dashed #ff6b00;border-radius:10px;padding:10px 14px">
+        <summary style="cursor:pointer;font-weight:800;font-size:15px">xAI | Grokbot</summary>
+        <table style="margin-top:6px">
+          <tr><td>Grok 5.1</td><td>Frontier</td></tr>
+          <tr><td>X</td><td>The x.com API</td></tr>
+        </table>
+      </details>
+    </div>
+    <div style="margin-top:6px">
+      <details style="border-top:1px solid #ddd5c9;padding:8px 0">
+        <summary style="cursor:pointer;font-size:14px">1 · xAI | Grokbot</summary>
+        <table style="margin-top:6px">
+          <tr><td>Grok 5.1</td><td>Frontier</td></tr>
+          <tr><td>X</td><td>The x.com API</td></tr>
+        </table>
+      </details>
+      <details style="border-top:1px solid #ddd5c9;padding:8px 0">
+        <summary style="cursor:pointer;font-size:14px">2 · Vercel</summary>
+        <table style="margin-top:6px">
+          <tr><td>AI Gateway</td><td></td></tr>
+          <tr><td>AI SDK</td><td>The deployment platform our surfaces run on</td></tr>
+        </table>
+      </details>
+      <details style="border-top:1px solid #ddd5c9;padding:8px 0">
+        <summary style="cursor:pointer;font-size:14px">3 · Perplexity</summary>
+        <table style="margin-top:6px">
+          <tr><td>Perplexity</td><td>Search and answer inference</td></tr>
+        </table>
+      </details>
+      <details style="border-top:1px solid #ddd5c9;padding:8px 0">
+        <summary style="cursor:pointer;font-size:14px">4 · Venice AI</summary>
+        <table style="margin-top:6px">
+          <tr><td>Venice routing</td><td>Offered, with the upgrades to Meta</td></tr>
+        </table>
+      </details>
+      <details style="border-top:1px solid #ddd5c9;padding:8px 0">
+        <summary style="cursor:pointer;font-size:14px">5 · OpenAI</summary>
+        <table style="margin-top:6px">
+          <tr><td>GPT-6 Astra</td><td>Frontier</td></tr>
+          <tr><td>GPT-6.2</td><td></td></tr>
+          <tr><td>GPT-6.1 Sol</td><td></td></tr>
+        </table>
+      </details>
+      <details style="border-top:1px solid #ddd5c9;padding:8px 0">
+        <summary style="cursor:pointer;font-size:14px">6 · Anthropic</summary>
+        <table style="margin-top:6px">
+          <tr><td>Claude Opus 5.5</td><td></td></tr>
+          <tr><td>Claude Fable 5.2</td><td></td></tr>
+          <tr><td>Claude Sonnet 5.5</td><td></td></tr>
+          <tr><td>Claude Haiku 5.5</td><td></td></tr>
+        </table>
+      </details>
+      <details style="border-top:1px solid #ddd5c9;padding:8px 0">
+        <summary style="cursor:pointer;font-size:14px">7 · Google</summary>
+        <table style="margin-top:6px">
+          <tr><td>Gemini 3.1 Pro</td><td>Frontier</td></tr>
+          <tr><td>Gemini 3.8 Flash</td><td></td></tr>
+        </table>
+      </details>
+      <details style="border-top:1px solid #ddd5c9;padding:8px 0">
+        <summary style="cursor:pointer;font-size:14px">8 · Microsoft — Copilot</summary>
+        <table style="margin-top:6px">
+          <tr><td>Copilot</td><td></td></tr>
+        </table>
+      </details>
+      <details style="border-top:1px solid #ddd5c9;padding:8px 0">
+        <summary style="cursor:pointer;font-size:14px">9 · Kimi</summary>
+        <table style="margin-top:6px">
+          <tr><td>Kimi K3</td><td>Frontier version, for building</td></tr>
+        </table>
+      </details>
+      <details style="border-top:1px solid #ddd5c9;padding:8px 0">
+        <summary style="cursor:pointer;font-size:14px">10 · DeepSeek</summary>
+        <table style="margin-top:6px">
+          <tr><td>DeepSeek V4.1</td><td>Frontier version, for building</td></tr>
+        </table>
+      </details>
+      <details style="border-top:1px solid #ddd5c9;padding:8px 0">
+        <summary style="cursor:pointer;font-size:14px">11 · Qwen</summary>
+        <table style="margin-top:6px">
+          <tr><td>Qwen3 235B A22B</td><td></td></tr>
+        </table>
+      </details>
+      <details style="border-top:1px solid #ddd5c9;padding:8px 0">
+        <summary style="cursor:pointer;font-size:14px">12 · OpenRouter</summary>
+        <table style="margin-top:6px">
+          <tr><td>The router</td><td>Every other model lives in the dropdown beneath the named list</td></tr>
+        </table>
+      </details>
+    </div>
+    <p class="note" style="margin-bottom:0">Listed top down, in this order, in the dropdown. Any others live in the dropdown beneath them.</p>
+  </div>
+</section>
+
+<!-- PLAYGROUND -->
+<section class="page" id="page-playground">
+  <h1>Playground</h1>
+  <p class="sub">Try a request. The reply names the model and rung that served it — the same honesty the API gives you.</p>
+  <div class="card">
+    <label for="pgIn">Your prompt</label>
+    <input id="pgIn" style="width:100%" value="Write a one-line summary of a routing ladder.">
+    <p style="margin-top:12px"><button class="btn small" id="pgBtn">Send</button></p>
+    <div id="pgOut" class="note">The reply will appear here. (Demo — the playground answers with a canned line in this build.)</div>
+  </div>
+</section>
+
+<!-- GUIDANCE -->
+<section class="page" id="page-guidance">
+  <h1>Guidance</h1>
+  <p class="sub">Plain steps, in order. Your in-app guide tracks where you are — connect, swap, burn, credit, first call — and names the next step before you take it. It never holds your key and never signs for you.</p>
+  <div class="card">
+    <h3>First run, step by step</h3>
+    <ol class="steps" style="margin:0;padding-left:19px">
+      <li><b>Use it as a web app.</b> No wallet is needed to look around, build a ladder, or add provider keys.</li>
+      <li><b>Connect Phantom</b> (top right) when you want the DApp: the Contractor TAMeet tab appears, with the job feed, the contract tiers, and the markets.</li>
+      <li><b>Swap</b> SOL or USDC for UZE on the Credits page. Check the quote both ways, then sign in Phantom.</li>
+      <li><b>Burn</b> UZE for credit — 100,000 UZE minimum, shown before you start.</li>
+      <li><b>Call</b> the API or connect the MCP server from the Connect page.</li>
+    </ol>
+  </div>
+  <div class="faq">
+    <b>Do I need a wallet to use UZE Compute?</b>
+    No. The app works without one. The wallet turns it into the DApp — the TAMeet tab, the markets, burning, and staking live behind the connection.
+    <b>Why Phantom only?</b>
+    One wallet, supported properly, beats five supported badly. Phantom on Solana is the wallet this platform is built around.
+    <b>Will other wallets work?</b>
+    Phantom only at launch — it is where the gaming community already built for World.xyz lives. The Backpack wallet launches secondarily, second after Phantom.
+    <b>Can an agent be a member?</b>
+    Yes — agentic, low-friction membership of UZE Compute is possible, and agents work the API and the MCP server on the workspace's keys. But the token is never part of an agent's membership: the airdrop is offered only when a human separately logs on and completes KYC and KYB for their entity.
+    <b>What is the airdrop?</b>
+    A free allocation of UZE for businesses that register for the UZE Markets Network and complete full KYC and KYB, approved as verified contractors — Florida, Maryland, DC, and Northern Virginia at launch, with all other states supported. Without completed KYC/KYB the airdrop is $5 worth or less. Amounts degrade monthly from December 2026 through March 2027; everything goes live March 31, 2027 at 23:59:59 UTC and the MVP kicks off April 1 at 00:00 UTC. This app always works on UTC.
+    <b>Does anything ever get charged without me acting?</b>
+    No. Burns, swaps, and upgrades are steps you take and sign. Nothing is automatic and nothing renews itself.
+    <b>What do you keep about my requests?</b>
+    The model, token counts, cost, timing, and status. Never the prompt, never the reply.
+  </div>
+</section>
+
+<!-- CONTRACTOR TAMEET (add-on tab: exists only while a wallet is connected) -->
+<section class="page" id="page-tameet">
+  <h1>Contractor TAMeet</h1>
+  <p class="sub">The contractor app, inside UZE Compute. You are here because your Phantom wallet is connected — this tab, the markets, and the UZE airdrop all live on the DApp side of the connection. Jobs show work, territory-level area, value, and the clock. Never contact details, on either side.</p>
+  <style>
+.svp-row{display:flex;gap:8px;flex-wrap:nowrap;align-items:stretch;margin:0 0 14px}
+.svp-cap{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.12;border-radius:999px;padding:8px 14px;font-size:13.5px;text-align:center}
+.svp-cap.fill{background:#1a1a1a;color:#fff;font-weight:700}
+.svp-cap.line{background:#fff;border:1px solid #ddd5c9;font-weight:600}
+.svp-cap .w1,.svp-cap .w2{display:block}
+#svpBtn{margin-left:auto;background:#fff4ec;border:1px dashed #ff6b00;color:#c24e00;font-weight:700;transition:width .45s ease;overflow:hidden;flex:0 0 auto}
+</style>
+<div class="svp-row">
+<span class="svp-cap fill"><span class="w1">Talent</span></span>
+<span class="svp-cap line"><span class="w1">Contract</span><span class="w2">Origination</span></span>
+<span class="svp-cap line"><span class="w1">Underwriting</span></span>
+<span class="svp-cap" id="svpBtn"><span class="w1" id="svpWord">Venue</span></span>
+</div>
+<script>(function(){var w=['Venue','Stay','Play'],i=0,e=document.getElementById('svpBtn'),t=document.getElementById('svpWord');if(!e||!t){return;}var cv=document.createElement('canvas').getContext('2d');cv.font='700 13.5px -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';function fit(){var wd=Math.ceil(cv.measureText(w[i]).width)+30;e.style.width=wd+'px';}fit();setInterval(function(){i=(i+1)%3;t.textContent=w[i];fit();},1800);})();</script>
+<style>
+.talent-services{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.ts-btn{border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:600;background:#fff;border:1px solid #ddd5c9;cursor:pointer}
+.ts-btn.first{background:#1a1a1a;color:#fff;font-weight:700}
+.pr2-panel{border:1px solid #ddd5c9;border-radius:14px;padding:16px 18px;margin:0 0 14px;background:#fff}
+.pr2-panel h2{margin:0 0 4px}
+.pr2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.pr2-card{border:1px solid #ddd5c9;border-radius:12px;padding:12px 14px;background:#fff}
+.pr2-card b{display:block;margin-bottom:4px}
+.pathway{border:1px dashed #ff6b00;border-radius:999px;padding:8px 14px;text-align:center;font-weight:700;background:#FDEEE2;color:#1a1a1a;margin:12px 0}
+</style>
+<div class="talent-services">
+<button class="ts-btn first">PR² — Registrar · Advisory · Placement</button>
+<button class="ts-btn">Contract Origination</button>
+<button class="ts-btn">Underwriting</button>
+<button class="ts-btn" onclick="window.open('https://uzemarkets.com/knowledge-base','_blank')">Knowledge base &amp; FAQ ↗</button>
+</div>
+<div class="pr2-panel" id="pr2Surface">
+<h2>PR² — Programmatic Registrar &amp; Reporting</h2>
+<p class="note" style="margin:0 0 8px"><b>Talent, Venture Formation &amp; HealthWealth Advisory Managed Services</b> — the PR² service line, under Talent.</p>
+<p class="note" style="margin:0">A surface inside this app — under <b>Talent</b>, its first button. Not on the DApp. Talent is the supply side: the engaging subscribers, subscribed to the app (subscription under <b>Settings</b>). The originating projects — the demand side — meet them here: a dual admin, inside DEALFi, where CTAM lives.</p>
+<div class="pathway">The pathway — Brazil · Costa Rica · Miami · Boston</div>
+<div class="pr2-grid">
+<div class="pr2-card"><b>Immigration advisory</b><span class="note">Intake here; the advice is referred out to advisor affiliates through UZEmarkets. Residency and work-permit pathways for Central America, the Caribbean, and South America — and the world.</span></div>
+<div class="pr2-card"><b>HW — HealthWealth travel</b><span class="note">Medical health travel and travel services for disease or health, on healthwealth.works. (Provisional.)</span></div>
+<div class="pr2-card"><b>Relocation &amp; residency</b><span class="note">Relocation work and residency in the US primarily — US territories included.</span></div>
+<div class="pr2-card"><b>PR² Placement</b><span class="note">For those who invest in the US or its territories and engage and employ talent — UZEmarkets placement, connected to PR².</span></div>
+</div>
+<p style="margin:10px 0 0"><b>Advisory coverage — licensed lawyers:</b> Miami · Lighthouse Point, Florida · Hillsborough County, Florida · Boston · São Paulo · Rio · Florianópolis. <b>Languages:</b> Portuguese · Brazilian Portuguese · Spanish · English.</p>
+<p style="margin:10px 0 0"><b>The one individual entrance.</b> Everywhere else in this ecosystem the identity is an entity. Here — and only here — an individual with no organization may enter, without a domain email: a solopreneur, or a person seeking affiliation through employment or a contractual dealing, seeking work, a work permit in a foreign country, or advisory services as an individual. The entrance exists so affiliation can be reached; the markets below stay entity-only.</p>
+<h3 style="margin:16px 0 4px">The five entrances — choose the one that is yours</h3>
+<p class="note" style="margin:0 0 8px">Every entrance opens a <b>registrar record</b> with PR² — the remote registrar, Jackson Hole, Wyoming. PR² registers and refers; it does not render legal advice. Each entrance states what it is, what it is not, and the class it sits in — before any fee. Advisory with fee stays last, below.</p>
+<div class="pr2-grid">
+<div class="pr2-card"><b>1 · Employee &amp; work permit</b><span class="note">Employment and residency in the US — the work-permit path, including H-1B class matters. <b>It is:</b> the personhood path, served by the legal affiliates; PR² registers and refers. <b>It is not:</b> a formation — no entity is required. <b>Class: IMMIGRANT PERSONHOOD.</b></span></div>
+<div class="pr2-card"><b>2 · Formation venture</b><span class="note">Venture formation with <b>no residency</b> — a wholly owned or multi-partner owned entity, formed to hold and operate. <b>It is:</b> formation first, served by PR²'s formation route and the formation affiliates. <b>It is not:</b> a path to residency or citizenship. <b>Class: IMMIGRANT FINANCIAL-FORMATION.</b></span></div>
+<div class="pr2-card"><b>3 · HealthWealth travel venture</b><span class="note">Travel for health, rejuvenation, wellness, longevity, and elective procedures, arranged through HealthWealth advisory. <b>It is:</b> the travel and the care, bound to a destination, a procedure class, and an advisory affiliate. <b>It is not:</b> residency, and no formation is required. <b>Class: IMMIGRANT PERSONHOOD.</b></span></div>
+<div class="pr2-card"><b>4 · Venture formation with a path to citizenship</b><span class="note">Formation <b>with</b> residency — the EB-5 type: yield and residency together, for yourself, your children, and your family. <b>It is:</b> financial creation and formation together. <b>It is not:</b> employment alone — that is entrance 1. Capital here is <b>equity, not debt</b>. <b>Class: IMMIGRANT FINANCIAL-FORMATION.</b></span></div>
+<div class="pr2-card"><b>5 · Participation without citizenship</b><span class="note">You want the venture, not a status: <b>visa-based visiting only</b>, related to your deposit of capital into the venture. <b>It is:</b> participation in terms of <b>equity, not debt</b> — co-investment rides as equity; all debt is handled by Cayman. <b>It is not:</b> a residency or citizenship path. <b>Class: IMMIGRANT FINANCIAL-FORMATION.</b></span></div>
+</div>
+<div class="pr2-card" style="margin-top:12px"><b>Your registrar record — demo state</b><span class="note">Record ID: <b>PR2-REG-2026-0001 (demo)</b> · Individual: the entrant (demo) · Use case: <b>4 · Venture formation with a path to citizenship</b> · Class: <b>IMMIGRANT FINANCIAL-FORMATION</b> · Matched affiliate (descriptor only, pre-engagement): Attorney · Brazilian Portuguese · Americas advisory seat — team: legal · tax · HealthWealth · Sponsor on UZEmarkets · Standing: a separate affiliate of PR² on UZE, by PR²'s proxy layer only — <b>no ENTITY-class credential</b>. A use case is never switched silently: a change opens a new registrar entry, and this record carries <b>previous_registrar_id: PR2-REG-2026-0000 (demo)</b> — the switch that brought it here, preserved as the audit trail, with no undo.</span></div>
+<h3 style="margin:16px 0 4px">Enter — your individual login &amp; KYC</h3>
+<p class="note" style="margin:0 0 8px">Vensura, in her own voice: <i>“Begin with the email that is yours. No company domain is needed here — this is the one entrance in the ecosystem that takes you as an individual. I will walk with you, step by step, and I will tell you plainly where you stand.”</i></p>
+<div class="pr2-card"><b>1 · Your personal email — the login</b><span class="note">Enter with an <b>individual (personal) email</b> — through the PR² direct path or a PR² affiliate path. This is <b>not</b> an employee login, and no organisational domain email is required at this entrance. If you enter for your own foreign entity, you may use that entity's corporate email instead. <span style="display:block;margin-top:8px"><span style="display:inline-block;border:1px solid #ddd5c9;border-radius:999px;padding:9px 16px;background:#fff">you@example.com — personal email (demo)</span> <span style="display:inline-block;background:#1a1a1a;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700">Continue</span></span> Demo state — no login is performed and no email is sent.</span></div>
+<div class="pr2-card" style="margin-top:12px"><b>2 · One question sets your verification</b><span class="note"><b>Do you own a company in your country?</b> <b>No → KYC only</b> — the individual flow. <b>Yes → KYC + KYB</b> — you, and your foreign entity. Your foreign entity's record on this pathway is a <b>sub-record of your registrar entry</b>; it confers <b>no independent ENTITY-class standing</b>, and its provenance is bound to your individual exception. KYC is <b>required</b> — there is no entrance past this point without it.</span></div>
+<div class="pr2-card" style="margin-top:12px"><b>3 · Your KYC states — where you stand, in plain words</b><span class="note"><b>Not started</b> — you have entered; verification has not begun. → <b>In progress</b> — your self-serve attempt is under way; you may leave and return to the same state. → <b>Complete</b> — KYC passed (and KYB, where it applies); your own non-custodial settlement wallet is captured at KYC and <b>bound to your registrar record</b> — no entity-level wallet exists on this pathway. → <b>Broken</b> — the self-serve flow could not complete: a document could not be read, a detail did not match, or a step timed out. Broken is a state, not a refusal — the walkthrough below is offered at exactly that moment.</span></div>
+<div class="pr2-grid" style="margin-top:10px">
+<div class="pr2-card"><b>The self-serve attempt — free</b><span class="note">Try the KYC (and KYB, where it applies) <b>on your own, for free</b>. That attempt is the onboarding stage. If it completes, no walkthrough fee is due, and you move to matching.</span></div>
+<div class="pr2-card"><b>The break — the walkthrough, offered then</b><span class="note">If the flow breaks, the <b>agentic call-center walkthrough</b> completes it with you: <b>$150 for KYC</b> · <b>$250 for KYC + KYB</b>. Paid at the break, the fee <b>carries into the on-ramp</b> — it is not charged twice — and it books the agentic voice-center session that supports you through the on-ramp. Vensura: <i>“If it breaks, it is not the end. We finish it together, on a call, and the fee you pay here is the same fee — it travels with you.”</i></span></div>
+</div>
+<h3 style="margin:16px 0 4px">At this moment — one question</h3>
+<p class="note" style="margin:0 0 8px">Costs are on the table now, so this is the moment it is asked — once, here, and nowhere in onboarding.</p>
+<div class="pr2-card"><b>The leading question — financial independence</b><span class="note">One question, asked of every adult on this pathway — and of younger artists and athletes: <b>are you financially independent — able to carry the cost of this pathway from your own resources?</b> It is asked at the moment the pathway's costs are disclosed. It is <b>not a gate in onboarding</b>: nothing about need is declared, presented, or proven to enter, and no answer given or withheld closes any door at this step.</span></div>
+<div class="pr2-grid" style="margin-top:10px">
+<div class="pr2-card"><b>If the answer opens it — the drill-down, for the individual</b><span class="note">Only that answer drills down, and only later: once you have completed the on-ramp, after or as part of your <b>KYC</b>, your financial or resource needs are read from the <b>income and wherewithal your KYC itself establishes</b> — never from a declaration made at the door. This standing reaches <b>KYC individuals only</b>: over 18, you stand on your own; under 18, only with a <b>family member as fiduciary representative</b>. Where a need stands, the connection to charitable and sponsor partners is made <b>silently, behind this surface</b> — the partner is never named here, and you are never asked to ask.</span></div>
+<div class="pr2-card"><b>If you own a company — the KYB side carries no charitable element</b><span class="note">For a company owner moving through KYB there is <b>no charitable provisioning — none</b>, and no resources are offered on this side. The only potential, stated as a potential only: <b>collateralised lending of debt from the private syndicate through the Cayman team</b> — collateral is assets <b>physically based in the US that are not movable assets</b> (ACH liquidated damages inside a bank account are acceptable), with a <b>personal guarantee and/or real estate located in the United States</b>; a merchant cash advance at a <b>factored rate starting at 1.25</b> on the period, <b>45 days out to 10 months</b> — for a foreign citizen the factor goes <b>above 1.3</b>, at a minimum. Capital on this pathway is <b>equity, not debt</b>; all debt is handled by Cayman, and no Talent-side use case originates debt.</span></div>
+</div>
+<div class="pr2-card" style="margin-top:12px"><b>The immigration surface — the individual pathway</b><span class="note">On this surface the individual is the <b>demand side</b>: they come looking for PR². <b>1 · Enter</b> — an individual email, through the individual KYC flow (KYC is required). <b>2 · Matched</b> — to a PR² advisory affiliate by seat, language, and team: a Brazilian Portuguese-speaking attorney, say, whose team covers tax and HealthWealth. <b>3 · Associated</b> — legal, formation, tax, or all three, only through PR²; their C3 hub access connects to that affiliate, aligned with the affiliate's KYB — or with PR²'s own representation where no affiliate covers them. Advisory affiliates on this pathway must be <b>sponsors on UZEmarkets</b>.</span></div>
+<div class="pr2-grid" style="margin-top:10px">
+<div class="pr2-card"><b>Matched (example — mock)</b><span class="note">Attorney · Brazilian Portuguese · Americas advisory seat — team: legal · tax · HealthWealth. Sponsor on UZEmarkets ✓ · Association: all three, through PR² · C3 access: connected to this affiliate.</span></div>
+<div class="pr2-card"><b>Venture formation advisory — hourly</b><span class="note">$500 advisory · $300 · $800 tax law · $875/897 where the individual doesn't speak English. Formation first — a venture is formed before anything is placed in it. (Rates as directed; two figures still open.)</span></div>
+</div>
+<h3 style="margin:16px 0 4px">Matched — your association</h3>
+<p class="note" style="margin:0 0 8px">Vensura, in her own voice: <i>“Once your verification stands, I match you — by the seat you need, the language you speak, and the team your pathway calls for. While the match is locked, you see what your advisor can do, never who they are. A name is earned at engagement, not shown before it.”</i></p>
+<div class="pr2-card"><b>How the match is made</b><span class="note">The match is computed from your <b>onboarding and on-ramp record</b> — your use case, your language, the seat class you need, and the team your pathway calls for. The advisor pool is held as <b>capability descriptors only</b>: profile instance · expertise · language · seat class · sponsor standing. On your side there is <b>no name, no geography, and no firm</b> before the engagement point. Pool members are <b>remote advisors, affiliated, and sponsors on UZEmarkets</b> — an advisor who is not a sponsor does not enter this pool.</span></div>
+<div class="pr2-card" style="margin-top:12px"><b>Your match states — where the match stands</b><span class="note"><b>Unmatched</b> — verification is complete and no descriptor fits yet; nothing is invented to fill the space, and PR²'s own representation stands where no affiliate covers you. → <b>Proposed</b> — a descriptor fits and is shown to you, as a descriptor only. → <b>Locked</b> — you accept the proposal; the lock holds the match and still discloses <b>no name, no geography, no firm</b>. → <b>Engaged</b> — the engagement point: the connection opens, your C3 access connects to this affiliate, aligned with that affiliate's KYB — or with PR²'s own representation where no affiliate covers you.</span></div>
+<div class="pr2-card" style="margin-top:12px"><b>Proposed match — descriptor only (demo state)</b><span class="note">Role: <b>Attorney</b> · Language: <b>Brazilian Portuguese</b> · Seat class: <b>Americas advisory seat</b> · Team: <b>legal · formation · tax · HealthWealth</b> · Sponsor standing: <b>sponsor on UZEmarkets</b> · State: <b>proposed</b> — no name, no firm, and no place is shown at this state. Your registrar record (PR2-REG-2026-0001, demo) carries this descriptor while it is proposed; it carries the engagement only when the match is engaged.</span></div>
+<div class="pr2-grid" style="margin-top:10px">
+<div class="pr2-card"><b>Association — legal</b><span class="note">Associated for <b>legal</b> only: the legal affiliate serves the legal work. PR² registers and refers; it does not render legal advice.</span></div>
+<div class="pr2-card"><b>Association — formation</b><span class="note">Associated for <b>formation</b> only: the formation route and the formation affiliates serve the venture's formation.</span></div>
+<div class="pr2-card"><b>Association — tax</b><span class="note">Associated for <b>tax</b> only: the tax affiliate serves the tax work of the pathway.</span></div>
+<div class="pr2-card"><b>Association — all three, only through PR²</b><span class="note"><b>Legal · formation · tax together</b> exist <b>only through PR²</b>. No single affiliate path assembles all three on its own; the all-three association is PR²'s, and your C3 access connects through it.</span></div>
+</div>
+<p class="note" style="margin:8px 0 0">Association is <b>autonomous</b>: PR² associates the advisor to you — legal, formation, tax, or all three — from your record. You remain a <b>separate affiliate of PR² on UZE, by PR²'s proxy layer only — no ENTITY-class credential</b>. (Demo state — no match is made and no advisor is contacted.)</p>
+<h3 style="margin:16px 0 4px">The matching solver — how your match is held</h3>
+<p class="note" style="margin:0 0 8px">Vensura, in her own voice: <i>“I hold your match by what your advisor can do, not by who they are — and I will tell you plainly which state your match stands in.”</i></p>
+<div class="pr2-card"><b>Solver record — demo state</b><span class="note">Tied to registrar record <b>PR2-REG-2026-0001 (demo)</b>. Computed from the <b>onboarding + on-ramp record only</b> — no other inputs are claimed. Inputs of record: <b>use case / lock class</b> · <b>seat needed</b> · <b>language</b> · <b>team required</b> · <b>KYC standing</b>. Demo state — no solver run is performed and no advisor is contacted.</span></div>
+<div class="pr2-card" style="margin-top:12px"><b>The advisor pool — descriptor only</b><span class="note">Pool members are described <b>only</b> by capability descriptors: <b>profile instance · expertise · language · seat class · sponsor standing</b>. Pool members are <b>remote advisors, affiliated, and sponsors on UZEmarkets</b> — an advisor who is not a sponsor does not enter this pool. On your side, at every state before engagement, the pool shows <b>no name, no geography, and no firm</b>.</span></div>
+<div class="pr2-card" style="margin-top:12px"><b>Pool descriptor — demo instance</b><span class="note">Profile instance: <b>advisory profile (demo)</b> · Expertise: <b>legal · formation · tax · HealthWealth</b> · Language: <b>Portuguese</b> · Seat class: <b>advisory seat</b> · Sponsor standing: <b>sponsor on UZEmarkets</b>. This is a capability descriptor only — it names no person and no organisation.</span></div>
+<div class="pr2-grid" style="margin-top:10px">
+<div class="pr2-card"><b>State 1 · Unmatched</b><span class="note">Verification stands and no descriptor fits yet. Nothing is invented to fill the space. Where no pool member covers you, <b>PR²'s own representation</b> stands in its place.</span></div>
+<div class="pr2-card"><b>State 2 · Proposed</b><span class="note">A descriptor fits and is shown to you <b>as a descriptor only</b> — profile instance, expertise, language, seat class, and sponsor standing, and nothing more.</span></div>
+<div class="pr2-card"><b>State 3 · Locked</b><span class="note">You accept the proposal and the match is <b>locked</b>. The lock is <b>anonymous</b>: it discloses nothing about identity. The match is <b>locked before the agentic call is locked</b> — the lock on the match comes first.</span></div>
+<div class="pr2-card"><b>State 4 · Engaged</b><span class="note">The engagement point — only here is identity earned and the connection opens. Your access connects to your advisory affiliate, aligned with that affiliate's KYB — or, where no pool member covers you, with <b>PR²'s own representation</b>.</span></div>
+</div>
+<p class="note" style="margin:8px 0 0">The solver states run in order — <b>unmatched → proposed → locked → engaged</b> — and no state is skipped. PR² registers and refers; it does not render legal advice. (Demo state — no match is made, no call is locked, and no advisor is contacted.)</p>
+<h3 style="margin:16px 0 4px">The referral — closing the pathway</h3>
+<p class="note" style="margin:0 0 8px">Vensura, in her own voice: <i>“Your match is made; now I refer you onward — to the advisory affiliate who serves your pathway. I will tell you plainly what PR² does, and what it does not do.”</i></p>
+<div class="pr2-card"><b>The referral out — to the advisory affiliates</b><span class="note">PR² <b>registers and refers</b>. The referral goes out to the <b>advisory affiliates</b> — advisory affiliates on this pathway are <b>sponsors on UZEmarkets</b>. The referral is addressed by your <b>association and match</b>: the association of record and the locked match are how the referral reaches the right affiliate. Identity and connection open <b>only at engagement</b>, as the match states above provide. Where no affiliate covers you, <b>PR²'s own representation</b> stands in its place. (Demo state — no referral is made and no advisor is contacted.)</span></div>
+<div class="pr2-card" style="margin-top:12px"><b>No legal advice — stated plainly</b><span class="note"><b>PR² does not render legal advice, and Vensura does not render legal advice.</b> PR² registers and refers; it does not render legal advice. Legal work is served by the <b>legal affiliates</b>, and <b>immigration legal is outsourced to legal affiliates</b>. A question that calls for legal advice is referred to the legal affiliate who serves it.</span></div>
+<div class="pr2-card" style="margin-top:12px"><b>3 · HealthWealth travel venture — the entrance</b><span class="note">Travel for <b>health, rejuvenation, wellness, and longevity</b>, arranged through <b>HealthWealth advisory</b>. <b>It is:</b> travel and care arranged through the HealthWealth advisory affiliate. <b>It is not:</b> residency, and it requires <b>no formation</b>. Every medical question is referred to the <b>HealthWealth advisory affiliate</b> and its providers — no medical advice is given here. <b>Class: IMMIGRANT PERSONHOOD.</b></span></div>
+<h3 style="margin:16px 0 4px">The four advisory services — each separate</h3>
+<p class="note" style="margin:0 0 8px">Each service below is <b>separate</b>, each is <b>additional</b>, and each stands <b>outside the course</b>.</p>
+<div class="pr2-grid">
+<div class="pr2-card"><b>Immigration consulting</b><span class="note">A separate advisory service, additional and outside the course, served through the advisory affiliates by referral.</span></div>
+<div class="pr2-card"><b>Language-supported immigration consultant from the country of origin</b><span class="note">A separate advisory service, additional and outside the course: immigration consulting supported in your language, from the country of origin, served through the advisory affiliates by referral.</span></div>
+<div class="pr2-card"><b>Strategic business advisory</b><span class="note">A separate advisory service, additional and outside the course, served through the advisory affiliates by referral.</span></div>
+<div class="pr2-card"><b>Tax advisory</b><span class="note">A separate advisory service, additional and outside the course, served through the advisory affiliates by referral.</span></div>
+</div>
+<div class="pr2-card" style="margin-top:12px"><b>The course — $2,895</b><span class="note">The course is its own offer, at <b>$2,895</b>. It <b>includes</b> the agentic KYB (the $150 component) and the KYC, and the <b>strategic formation advisory is inside it</b>. It does <b>not</b> include onboarding, and it does <b>not</b> include any KYC report. Checkout: pay in <b>USDC</b>, or <b>cash over Stripe Tempo</b> at an additional fee of <b>+1.89999%</b>.</span></div>
+<div class="pr2-card" style="margin-top:12px"><b>Advisory — with fee, last</b><span class="note">Advisory tiers: <b>$500 · $800 · $1,000 per hour</b>. The <b>$1,000</b> tier seats <b>two individuals</b>, including a tax planner experienced in the country of origin. The <b>paid hour starts when the human advisory engages</b>. Immigration runs <b>~$1,250 after the $500</b>. After KYC/KYB completes there is always a <b>secondary meeting</b>: the formation advisor at <b>$300</b> when a specialist joins, plus the specialist starting at <b>$575 · $800 · $1,000 · $1,275</b>.</span></div>
+</div>
+  <div style="border:1px solid #ddd5c9;border-radius:14px;padding:14px 16px;margin:0 0 14px;background:#fff">
+<b>Entity identity — the rule on this tab.</b>
+<p style="margin:8px 0 0">No individual accounts — an individual has no place on this surface. The identity here is the <b>entity</b>: a company acting through its representative, a partner holding 1% or more, or the system administrator the partners designate. Corporate-domain email only. The entity carries a tax ID, is registered in a single state, and has passed KYC and KYB — the same identity that originates contracts on the demand side and bids on them on the supply side. Its municipal licenses and permits for the work itself stay current. Only a sys admin — or a sys admin agent — may bid agentically on the entity's behalf.</p>
+</div>
+<div class="banner"><b>Airdrop status: KYC/KYB is the gate.</b> Verified contractors (business KYC/KYB complete, approved in FL · MD · DC · Northern Virginia) claim the full airdrop at this month's level. Without completed KYC/KYB, the airdrop is $5 worth or less — and every amount degrades month by month through March 2027. Program closes March 31, 2027, 23:59:59 UTC; MVP live April 1, 00:00 UTC. Job origination markets run under versioned rulesets (V0 · V1 · V2), carried in the app from the start.</div>
+  <div class="feedlayout">
+    <div>
+      <h2 style="margin-top:0">Job feed — shortest time first</h2>
+      <div class="jobcard">
+        <b>Airbnb turnover clean — 2 bed, full reset</b>
+        <div class="meta"><span class="chip">Coconut Grove territory</span><span class="chip open">OPEN</span><span class="chip">Closes in 3:41:07</span></div>
+        <div class="val">$180</div>
+        <p class="note" style="margin:6px 0">Spot work, same-day layer. Paid in full on geofenced arrival.</p>
+        <button class="btn small">Place bid</button>
+      </div>
+      <div class="jobcard">
+        <b>POS + peripherals install — high-traffic restaurant</b>
+        <div class="meta"><span class="chip">Wynwood territory</span><span class="chip closing">CLOSING — 1:04:22 left</span></div>
+        <div class="val">$2,400</div>
+        <p class="note" style="margin:6px 0">Terminals, receipt printers, kitchen display. Line A package: networking, POS, peripherals as one job.</p>
+        <button class="btn small">Place bid</button>
+      </div>
+      <div class="jobcard">
+        <b>Pool, landscaping &amp; fencing — ONE project, ONE contract</b>
+        <div class="meta"><span class="chip">Coral Gables territory</span><span class="chip open">OPEN</span><span class="chip">3-week deadline</span></div>
+        <div class="val">$45,799 <span class="note">labor · supplies billed by invoice</span></div>
+        <p class="note" style="margin:6px 0">Components: pool &amp; landscaping $35,799 (35% advance) · fencing $10,000 (50% advance) — $17,529.65 up front. Client escrows 117.75% ($53,928.32) in a smart contract; the winning bidder runs all components as general contractor. Weekly invoicing every Wednesday.</p>
+        <button class="btn small">Place bid</button>
+      </div>
+
+      <h2>Information markets — job contract tiers</h2>
+      <p class="sub" style="margin-bottom:10px">Every contract sits in a public tier, set by its amount. The tier carries the contract's terms.</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+        <div class="card"><span class="chip tier">Tier 1</span><div class="big" style="font-size:19px">$15 – $100</div><p class="note">Spot and same-day work.</p></div>
+        <div class="card"><span class="chip tier">Tier 2</span><div class="big" style="font-size:19px">$100 – $250</div><p class="note">Short-cycle jobs.</p></div>
+        <div class="card"><span class="chip tier">Tier 3</span><div class="big" style="font-size:19px">$250 – $1,000,000</div><p class="note">Projects and programs.</p></div>
+        <div class="card"><span class="chip tier">Tier 4</span><div class="big" style="font-size:19px">$1,000,000 +</div><p class="note">Major programs.</p></div>
+      </div>
+
+      <h2>Predictive information markets — H&amp;I CRE</h2>
+      <p class="sub" style="margin-bottom:10px">Hospitality &amp; income-property markets, settled on published indices. UZE Underwrite is built on these markets — and it is entered from here, through UZE Compute. <span class="note">(Placeholder markets.)</span></p>
+      <table>
+        <tr><th>Market</th><th>Yes</th><th>No</th><th>Closes</th></tr>
+        <tr><td>Miami Beach hotel RevPAR index, Q2 2027, above prior year</td><td>62¢</td><td>38¢</td><td>Jun 2027</td></tr>
+        <tr><td>Fort Lauderdale hospitality occupancy above 78% — Jan 2027</td><td>55¢</td><td>45¢</td><td>Jan 2027</td></tr>
+        <tr><td>South Florida H&amp;I CRE cap rates tighten by Mar 2027</td><td>41¢</td><td>59¢</td><td>Mar 2027</td></tr>
+      </table>
+      <p class="note" style="margin-top:10px">Also enabled in this DApp: the <b>Gensyn</b> token, via its bridged route. <span>(Integration — later phase.)</span></p>
+    </div>
+
+    <aside class="rail">
+      <h3>Stay · Venue · Play</h3>
+      <div class="mkt" style="border-top:0">
+        <b>A separate DApp</b>
+        <div style="margin-top:3px">The leisure side — sport, racing, ticketing, touring, and the Play derivatives — lives in its own, totally separate DApp, behind the <b>Stay · Venue · Play</b> button on the far right. Built on the World.xyz API. This DApp is the business side.</div>
+      </div>
+      <div class="mkt"><b>Launch draw</b>
+        <div style="margin-top:3px">First half of 2027: win a <b>Solana Seeker</b> — the Solana Mobile v2 phone — by activity</div>
+      </div>
+      <div class="mkt"><b>Stay</b> — hotels, motels, and income &amp; tourism properties, including sole owners with one or more. Their bidding opens here: cleaning · security · property management. <span>(The full Stay &amp; Play window is a later phase — and it is built on the World.xyz API.)</span></div>
+      <div class="mkt">Stay, Venue, and Play rotate in one slot, on the far right. No tickets, no touring in this DApp — they live in the separate one.</div>
+    </aside>
+  </div>
+</section>
+
+<section class="page" id="page-nonusa">
+  <h2>Non-USA Talent, Venture Formation &amp; HealthWealth Advisory Managed Services</h2>
+  <p class="sub">An Enterprise Services offering of the app — for individuals who are <b>not US citizens</b>. Offered through UZEmarkets, supplemented through <b>PR² — Programmatic Registrar &amp; Reporting</b>, an entity that specializes in foreign talent, venture formation, and HealthWealth advisory, and its affiliates, who participate only through the PR2 layer. This is the immigration surface: immigration advisory, linked to business structure advisory and programmatic services through PR².</p>
+  <div class="card">
+    <div class="lbl">The pathway</div>
+    <p class="note" style="margin:6px 0"><b>Main countries: Brazil · India.</b> Focus — <b>India:</b> Surat and Gujarat, up the west coast (the Arabian Sea coast) through the Mumbai metropolitan area. <b>Brazil:</b> eastern São Paulo, São Sebastião and the Ilhabela islands, down through Santa Catarina (Florianópolis) to Rio Grande do Sul. <b>Costa Rica</b> — the same expansion, directed by Joanna: San José and the West Coast from Tamarindo, the metropolitan tourism area. Brazil · Costa Rica · Miami · Boston — seats: Miami · Lighthouse Point, Florida · Hillsborough County, Florida · Boston · São Paulo · Rio · Florianópolis. Languages: Portuguese · Brazilian Portuguese · Spanish · English.</p>
+    <p class="note" style="margin:6px 0"><b>Enter</b> with an individual email, through the individual KYC flow (KYC is required) → <b>matched</b> to a PR² advisory affiliate by seat, language, and team → <b>associated</b> — legal, formation, tax, or all three, only through PR². Advisory affiliates here must be <b>sponsors on UZEmarkets</b>. Your console access (the Foreign pill first, UZEmarkets second, DEALFi third) connects to your affiliate — aligned with their KYB, or with PR²'s own representation where no affiliate covers you.</p>
+    <p style="margin:10px 0 2px"><button class="btn" onclick="showPage('tameet')">Begin — enter as an individual</button> <button class="btn ghost" onclick="showPage('foreign')">Open the console entrance</button></p>
+    <p class="note" style="margin:6px 0"><b>The H&amp;I CRE connection:</b> this surface ties to Hospitality &amp; Income real estate. The pathways run <b>in both directions</b> — Brazilian and Indian investors link with investors here, and do the same in their own country. The partnership goes both ways, for investment.</p>
+    <p class="note" style="margin:6px 0"><b>Four areas for joint investment and formation:</b> Costa Rica · Brazil · India (particularly western and northwestern India) · Spain (its metropolitan areas of populace) — starting with Costa Rica, Brazil, and India. <b>Panama</b> is an exception: an extension for Central America.</p>
+  </div>
+  <div class="card">
+    <div class="lbl">Choose a path</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:8px">
+      <div><b>1 · Employment and residency</b><p class="note" style="margin:6px 0">The work path — employment, a work permit, and residency in the US or its territories (incl. around H-1B visas).</p><button class="btn ghost small" onclick="showPage('foreign')">Enter this path</button></div>
+      <div><b>2 · Formation — no residency</b><p class="note" style="margin:6px 0">Form the company, nothing more — kept separate so the formation business is never lost.</p><button class="btn ghost small" onclick="showPage('foreign')">Enter this path</button></div>
+      <div><b>3 · Venture formation — no residency</b><p class="note" style="margin:6px 0">Yield through the formed venture — no residency sought.</p><button class="btn ghost small" onclick="showPage('foreign')">Enter this path</button></div>
+      <div><b>4 · Venture formation with residency</b><p class="note" style="margin:6px 0">Venture formation carrying residency permissions — the EB-5 type.</p><button class="btn ghost small" onclick="showPage('foreign')">Enter this path</button></div>
+      <div><b>5 · Venture formation with residency — children or family</b><p class="note" style="margin:6px 0">The residency path extended to children or family.</p><button class="btn ghost small" onclick="showPage('foreign')">Enter this path</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="lbl">Advisory — with fee</div>
+    <p class="note" style="margin:6px 0">Last, on purpose — the paths first, the fee after. Venture formation advisory, hourly: $500 advisory · $300 · $800 tax law · $875/897 where the individual doesn't speak English. Formation first — a venture is formed before anything is placed in it.</p>
+  </div>
+</section>
+
+<section class="page" id="page-foreign">
+  <p class="note" style="margin:0 0 6px"><button onclick="showPage('overview')" style="background:none;border:none;color:#ff6b00;font-weight:700;cursor:pointer;font-family:inherit;padding:0">← Command &amp; Control console</button></p>
+  <h2>Foreign (Non-USA) — Talent, Venture Formation &amp; HealthWealth Advisory Managed Services</h2>
+  <p class="sub">The entrance landing page to the console for this path — a new page of the <b>existing</b> Command &amp; Control console, its extension for foreign individuals and individuals with foreign (non-USA) entities. You entered through the PR² pathway: the only door in the ecosystem that takes an individual email, or your own foreign entity's corporate email.</p>
+  <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+    <div style="flex:0 0 208px;display:flex;flex-direction:column;gap:6px">
+      <span style="background:#1a1a1a;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700">Entrance</span>
+      <span style="background:#fff;border:1px solid #ddd5c9;border-radius:999px;padding:9px 16px;font-weight:700">Talent</span>
+      <span style="background:#fff;border:1px solid #ddd5c9;border-radius:999px;padding:9px 16px;font-weight:700">Venture Formation</span>
+      <span style="background:#fff;border:1px solid #ddd5c9;border-radius:999px;padding:9px 16px;font-weight:700">HealthWealth Advisory</span>
+      <span style="background:#fff;border:1px solid #ddd5c9;border-radius:999px;padding:9px 16px;font-weight:700">Treasury — base</span>
+      <span style="background:#fff;border:1px solid #ddd5c9;border-radius:999px;padding:9px 16px;font-weight:700">My Advisory Affiliate</span>
+      <span style="background:#fff;border:1px solid #ddd5c9;border-radius:999px;padding:9px 16px;font-weight:700">Settings</span>
+      <p class="note" style="margin:8px 0 0">Streamlined on purpose — the core, nothing more. On entrance, this pill may in future navigate to <b>healthwealth.works</b>.</p>
+    </div>
+    <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:14px;min-width:300px">
+      <div class="card" style="margin:0">
+        <div class="lbl">Where you are</div>
+        <p class="note" style="margin:6px 0"><b>Entered</b> through the Foreign (Non-USA) pill → <b>KYC</b> — the individual flow, required → <b>matched</b> to your PR² advisory affiliate by seat, language, and team → <b>associated</b>: legal, formation, tax, or all three — all three only through PR². <span class="note">(Demo state.)</span></p>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="lbl">Choose your path</div>
+        <p class="note" style="margin:6px 0"><b>1 · Employment and residency</b> — the work path (incl. around H-1B visas).<br><b>2 · Formation — no residency</b> — form the company, nothing more.<br><b>3 · Venture formation — no residency</b> — yield through the formed venture.<br><b>4 · Venture formation with residency</b> — the EB-5 type.<br><b>5 · Venture formation with residency — children or family.</b><br><b>Advisory — with fee, last:</b> venture formation advisory, hourly — $500 · $300 · $800 tax law · $875/897 where you don't speak English.</p>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="lbl">Your pathway — guided by Vensura</div>
+        <p class="note" style="margin:6px 0"><b>Vensura</b> is the autonomous agent plane of this pathway — foreign investors, foreign workers, foreign venture formation — and she guides you here in the app, particularly on the advisory. The registrar behind her is <b>PR², doing business as Vensura</b>; she does not take its place.</p>
+        <p class="note" style="margin:6px 0"><b>Step 1 · Onboarding.</b> Complete the front-end flow. Onboarding ends by booking your on-ramp on the calendar — onboarding and on-ramping are different things.</p>
+        <p class="note" style="margin:6px 0"><b>Step 2 · The on-ramp — try it yourself, free.</b> Complete your <b>KYC</b> on your own — and your <b>KYB</b> too, if you own a foreign entity. If the flow breaks, the agentic call center walks you through it: <b>$150 for KYC</b> · <b>$250 for KYC + KYB</b>. On that call, the first 20 minutes are Vensura and a human concierge completing your KYC / KYB with you; a strategic business formation advisor is on the call after the 20-minute mark.</p>
+        <p class="note" style="margin:6px 0"><b>Step 3 · The setup — additional.</b> Two ways forward. <b>The course — $2,895</b>, here online: pay in <b>USDC</b>, or cash over <b>Stripe Tempo (+1.89999%)</b>. The course includes the agentic KYB and the KYC, and the strategic formation advisory; it does not include onboarding, and it does not include a KYC report. <b>Or the advisory call:</b> lock down the payment, then set the date at your convenience — the paid hour starts when the human advisory engages: <b>$500 · $800 · $1,000</b> (the $1,000 seats two, incl. a tax planner experienced in your country of origin; immigration ~$1,250).</p>
+        <p class="note" style="margin:6px 0"><b>The four strategic advisory services</b> — each separate: immigration consulting · a language-supported immigration consultant from your country of origin · strategic business advisory · tax advisory. After your KYC / KYB completes, a secondary meeting carries the formation advisor at <b>$300</b> when a specialist joins, the specialist from <b>$575</b>. A video walkthrough of this pathway, and a knowledge base specific to it, accompany this page. <span class="note">(Demo.)</span></p>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="lbl">Qualification — the mock communication flow</div>
+        <p class="note" style="margin:6px 0">Begin with the email that is yours — the one entrance that takes a personal email, signed in by one-time code — and be stepped through your qualification: <b>i · Foreign trades</b>, to work in the U.S.A. by contract or employment, or <b>ii · Foreign entity owner</b>, approved through dual foreign citizenship KYC and KYB toward venture formation and fractional or entire ownership in an income-producing RWA or an operating business.</p>
+        <p style="margin:8px 0"><a href="vensura/qualify.html"><b>Open the qualification flow →</b></a></p>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="lbl">Talent — core</div>
+        <p class="note" style="margin:6px 0">Your Talent view at core depth — the five paths, in short form: <b>1 · Employment and residency</b> · <b>2 · Formation — no residency</b> · <b>3 · Venture formation — no residency</b> · <b>4 · Venture formation with residency</b> · <b>5 · Venture formation with residency — children or family</b>. <b>Advisory — with fee, last.</b></p>
+        <p class="note" style="margin:6px 0">Your registrar record, carried over: <b>PR2-REG-2026-0001 (demo)</b> · Use case: <b>4 · Venture formation with a path to citizenship</b> · Class: <b>IMMIGRANT FINANCIAL-FORMATION</b>. Matched affiliate, descriptor only, pre-engagement: Attorney · Brazilian Portuguese · Americas advisory seat — team: legal · formation · tax · HealthWealth · sponsor on UZEmarkets.</p>
+        <p class="note" style="margin:6px 0">Association: <b>legal · formation · tax · all three — all three only through PR²</b>. <span class="note">(Demo state.)</span></p>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="lbl">Venture Formation — core</div>
+        <p class="note" style="margin:6px 0">Venture formation at core depth — the venture paths: <b>formation with no residency</b> · <b>venture formation without residency</b> · <b>venture formation with residency</b> · <b>venture formation with residency for children or family</b>.</p>
+        <p class="note" style="margin:6px 0">Capital on this pathway is <b>equity, not debt</b>; <b>all debt is handled by Cayman</b> — the private debt venture at the Cayman headquarters — and no Talent-side use case originates debt.</p>
+        <p class="note" style="margin:6px 0"><b>Formation first — a venture is formed before anything is placed in it.</b> <span class="note">(Demo state.)</span></p>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="lbl">Formation route — core</div>
+        <p class="note" style="margin:6px 0">The autonomous formation route, in order: <b>1 · State incorporation</b> → <b>2 · Registrar / registered agent</b> → <b>3 · The Federal EIN via the IRS website</b> — the EIN is a named step of the route. The route creates a <b>wholly owned or multi-partner owned entity</b> — <b>fractional or sole</b> ownership.</p>
+        <p class="note" style="margin:6px 0">The three shapes of record: <b>a Wyoming entity operating in Wyoming</b> · <b>a Wyoming entity operating as a foreign entity in Florida</b> · <b>a Florida entity operating in Florida</b>. The start rule: <b>start is Wyoming only</b> — the route opens on the Wyoming shapes; <b>registered services are offered only through Wyoming, never in Florida</b>, and there is <b>no Florida office</b>. The Florida shapes are named as shapes of record only — no Florida registered service is offered here.</p>
+        <p class="note" style="margin:6px 0">The registrar of record is <b>PR²'s remote registrar in Jackson Hole, Wyoming</b>. <b>PR² is headquartered in Cayman</b>, and its <b>managed services are offered globally from Cayman</b>. This route attaches to your registrar record: <b>PR2-REG-2026-0001 (demo)</b>.</p>
+        <p class="note" style="margin:6px 0"><b>No live filing is made or offered here</b> — live filings are <b>gated, per filing, on the principal's tap</b>. <span class="note">(Demo state.)</span></p>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="lbl">HealthWealth Advisory — core</div>
+        <p class="note" style="margin:6px 0">The HealthWealth travel venture at core depth: <b>health, rejuvenation, wellness, and longevity travel</b> through HealthWealth advisory. It is <b>not residency</b> and carries <b>no formation</b>.</p>
+        <p class="note" style="margin:6px 0"><b>Medical questions are referred, never answered here.</b> This pill may in future navigate to <b>healthwealth.works</b> — a future possibility only, not a link built here. <span class="note">(Demo state.)</span></p>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="lbl">Comms onboarding — the on-ramp call</div>
+        <p class="note" style="margin:6px 0"><b>Onboarding and on-ramping are different things</b> — onboarding ends in the fee payment that <b>books the agentic voice-center on-ramp call on the calendar</b>. The <b>$150</b> is the <b>agentic completion of KYC / KYB</b>: the individual may attempt it themselves at onboarding and <b>bypass the $150</b>; on the break, the walkthrough is <b>$150 for KYC · $250 for KYC + KYB</b>, and a fee paid at the break <b>carries into the on-ramp</b> — it translates over to the on-ramping. The on-ramp itself is <b>KYC</b> for a <b>non-foreign-entity owner</b>; <b>KYC + KYB</b> for a <b>foreign entity owner</b>. <span class="note">(Demo state.)</span></p>
+        <p class="note" style="margin:6px 0">On the call: an <b>agentic representative and a human concierge</b>; the <b>first 20 minutes</b> are the <b>strategic on-ramp</b> — agentic completion of the KYC (and KYB, where applicable) with the individual; a <b>strategic business formation advisor is always on the call after the 20-minute mark</b>; <b>the paid hour starts when the human advisory engages</b>. Advisory tiers: <b>$500 · $800 · $1,000</b>; the <b>$1,000 seats two individuals</b>, one a <b>tax planner experienced in the country of origin</b>; <b>immigration ~$1,250 after the $500</b>.</p>
+        <p class="note" style="margin:6px 0">After KYC (or KYC + KYB) completes there is <b>always</b> a <b>secondary meeting</b> with the strategic formation advisor, carrying an <b>additional fee</b>; where an <b>immigration attorney or a tax advisory</b> joins, the <b>formation advisor's fee is lowered to $300</b>, plus the specialist, who <b>starts at $575 · $800 · $1,000 · $1,275</b>. <span class="note">(Demo state.)</span></p>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="lbl">Treasury — base</div>
+        <p class="note" style="margin:6px 0">The base treasury, and nothing beyond it: your balance <b>— demo</b>, settled in USDC to <b>your own wallet</b>. Non-custodial, always — we never custody your assets.</p>
+        <p class="note" style="margin:6px 0">Your settlement wallet is <b>captured at KYC</b> and <b>bound to the registrar record</b> (<b>PR2-REG-2026-0001, demo</b>); it is the <b>individual's own non-custodial wallet</b>, and there is <b>no entity-level wallet on this pathway</b>.</p>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="lbl">Your advisory affiliate</div>
+        <p class="note" style="margin:6px 0">Matched example: a Brazilian Portuguese-speaking attorney in <b>Americas advisory seat</b> whose team covers legal, tax, and HealthWealth. You stand aligned with their <b>KYB</b>; advisory affiliates here are <b>sponsors on UZEmarkets</b>. Where no affiliate covers you, PR² represents you itself. <span class="note">(Demo.)</span></p>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="lbl">The governance of this page</div>
+        <p class="note" style="margin:6px 0">Every other surface in this ecosystem is <b>entity-only</b>. This page is the single exception, and it is purpose-bound: you are here as an <b>individual</b>, or through <b>your own foreign entity</b> — and only through this workflow.</p>
+        <p class="note" style="margin:6px 0">The individual stands as a <b>separate affiliate of PR² on UZE</b> by PR²'s <b>proxy layer only</b> — <b>no ENTITY-class credential</b>, and no standing in the entity-only core.</p>
+        <p class="note" style="margin:6px 0"><b>Fundio is not part of this view.</b></p>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="lbl">Phase A exit check — DS-P2</div>
+        <p class="note" style="margin:6px 0">The stated Phase A exit test of record: a <b>Foreign-pill session receives 403 on every entity-console endpoint</b>, and an <b>entity session receives 403 on every extension endpoint</b>. This is a stated test for the live backend — this demo/front-end build has <b>no live endpoint to execute it against</b>, and the test has not been run here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-settings">
+  <h2>Settings</h2>
+  <p class="sub">Outside the work and outside Stay · Venue · Play: your market side, and Compute's own setting — kept separate from the API keys and MCP settings that belong to the other modules.</p>
+  <div class="card">
+    <div class="card-t">Market toggle — this is a market platform</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0">
+      <button id="sideDemand" style="background:#1a1a1a;color:#fff;border:0;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer">Demand — I originate jobs</button>
+      <button id="sideSupply" style="background:#fff;border:1px solid #ddd5c9;border-radius:999px;padding:8px 18px;font-weight:600;cursor:pointer">Supply — I offer skill</button>
+    </div>
+    <p class="note" id="sideNote" style="margin-bottom:0">You are working the <b>demand side</b> — the hiring side: job origination. Developers and employers originate here.</p>
+  </div>
+  <div class="card">
+    <div class="card-t">UZE Compute — its own setting</div>
+    <table>
+      <tr><td>Top-model daily budget</td><td>$20.00</td><td>Set on the Ladder page</td></tr>
+      <tr><td>Pro — staking position</td><td>Not staked</td><td>Stake UZE ≈ $20.00 value (dynamic) in lieu of paying per call</td></tr>
+      <tr><td>GIRA guidance</td><td>On</td><td>Agentic guidance inside the interface</td></tr>
+      <tr><td>Settlement clock</td><td>UTC</td><td>This app always works on UTC</td></tr>
+    </table>
+    <p class="note" style="margin-bottom:0">This setting belongs to UZE Compute alone. It is differentiated from the two below — they are not Compute settings.</p>
+  </div>
+  <div class="card">
+    <div class="card-t">API keys — other modules</div>
+    <p class="note" style="margin-bottom:0">Provider and module API keys are managed under their own modules (Keys page for this workspace's compute key; module keys under their modules). Not part of the Compute setting.</p>
+  </div>
+  <div class="card">
+    <div class="card-t">MCP — other modules</div>
+    <p class="note" style="margin-bottom:0">MCP servers for the other modules are configured under their modules. The Compute MCP server (uze_ask · uze_swarm · uze_credits · uze_models) is covered by the Compute setting above.</p>
+  </div>
+  <script>(function(){var d=document.getElementById('sideDemand'),s=document.getElementById('sideSupply'),n=document.getElementById('sideNote');if(!d||!s||!n)return;function on(){d.style.background='#1a1a1a';d.style.color='#fff';s.style.background='#fff';s.style.color='#1a1a1a';n.innerHTML='You are working the <b>demand side</b> — the hiring side: job origination. Developers and employers originate here.';}function off(){s.style.background='#1a1a1a';s.style.color='#fff';d.style.background='#fff';d.style.color='#1a1a1a';n.innerHTML='You are working the <b>supply side</b> — the skill side: contractors, and the supply of expertise. Advisors, lawyers, engineers, and architects sit here too.';}d.addEventListener('click',on);s.addEventListener('click',off);})();</script>
+</section>
+</main>
+<footer>
+  <span class="lockup"><img src="swoop.png" alt="">UZE<span class="co"> compute</span></span>
+  <div class="foot-note">UZE Compute — a business DApp on Solana. The web app works without a wallet; connecting Phantom (the only wallet supported, in-app or by browser extension) turns it into the DApp: the Contractor TAMeet tab, the contract tiers, the H&amp;I CRE predictive information markets, and the UZE airdrop live on the connected side. All times UTC. MVP: April 1, 2027, 00:00 UTC. Demo build: market data, quotes, and the airdrop schedule are placeholders until launch parameters are set. Prompts and replies are never stored.</div>
+</footer>
+<script>
+var connected=false;
+function showPage(name){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  var pg=document.getElementById('page-'+name); if(pg) pg.classList.add('active');
+  document.querySelectorAll('#tabBar button').forEach(function(b){b.classList.toggle('active',b.dataset.page===name)});
+}
+document.getElementById('tabBar').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(b&&b.dataset.page) showPage(b.dataset.page);
+});
+function setConnected(addr,demo){
+  connected=true;
+  var badge=document.getElementById('modeBadge');
+  badge.textContent='DApp — Phantom connected'; badge.classList.add('dapp');
+  document.getElementById('walletArea').innerHTML='<span class="chip open">'+(demo?'Demo wallet · ':'')+addr+'</span> <button class="btn ghost small" id="discBtn">Disconnect</button>';
+  document.getElementById('ovWallet').textContent=addr;
+  document.getElementById('grantBanner').classList.remove('locked');
+  document.getElementById('addonSlot').innerHTML='<button data-page="tameet" class="addon">Contractor TAMeet</button>';
+  document.getElementById('discBtn').addEventListener('click',setDisconnected);
+}
+function setDisconnected(){
+  connected=false;
+  var badge=document.getElementById('modeBadge');
+  badge.textContent='Web app — no wallet connected'; badge.classList.remove('dapp');
+  document.getElementById('walletArea').innerHTML='<button class="btn" id="connectBtn">Connect Phantom</button>';
+  document.getElementById('ovWallet').textContent='Not connected';
+  document.getElementById('grantBanner').classList.add('locked');
+  document.getElementById('addonSlot').innerHTML='';
+  if(document.getElementById('page-tameet').classList.contains('active')) showPage('overview');
+  wireConnect();
+}
+function wireConnect(){
+  var btn=document.getElementById('connectBtn'); if(!btn) return;
+  btn.addEventListener('click',async function(){
+    if(window.solana&&window.solana.isPhantom){
+      try{var r=await window.solana.connect(); setConnected(r.publicKey.toString().slice(0,4)+'…'+r.publicKey.toString().slice(-4),false); return;}catch(e){}
+    }
+    setConnected('Demo7x…antom',true);
+  });
+}
+wireConnect();
+var sw=document.getElementById('swapAmt');
+if(sw){sw.addEventListener('input',function(){
+  var v=parseFloat(sw.value)||0;
+  document.getElementById('swapOut').textContent='≈ '+(v*4800000).toLocaleString('en-US')+' UZE';
+  document.getElementById('swapUsd').textContent='≈ $'+(v*150).toFixed(2);
+});}
+var bn=document.getElementById('burnAmt');
+if(bn){bn.addEventListener('input',function(){
+  var v=parseFloat(bn.value)||0;
+  document.getElementById('burnOut').textContent='$'+(v/1000000*5).toFixed(2);
+});}
+var pg=document.getElementById('pgBtn');
+if(pg){pg.addEventListener('click',function(){
+  document.getElementById('pgOut').innerHTML='<b>Reply</b> (model: Qwen3 30B, rung: fallback — demo): A routing ladder is an ordered list of models a request falls down until one answers — yours first, ours last.<br><span class="note">Served by the demo playground; the live one names its model in the reply headers.</span>';
+});}
+if(/[?&]demo=connected/.test(location.search)){setConnected('Demo7x…antom',true); showPage('tameet');}
+</script>
+</body>
+</html>
