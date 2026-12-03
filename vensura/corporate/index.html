@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VENSURA Corporate Services — formation, identity, wallets, treasury and payroll for entities</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --cream:#f5f2ee; --tangerine:#ff6b00; --creamsicle:#FDEEE2;
+    --hairline:#ddd5c9; --muted:#6b655e; --band-muted:#b8b0a4; --white:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.65;}
+  .frame{max-width:880px;margin:0 auto;padding:28px 22px 0;}
+  header.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    padding-bottom:18px;border-bottom:1px solid var(--hairline);}
+  .wordmark{position:relative;font-family:Georgia,'Times New Roman',serif;font-weight:700;
+    font-size:29px;letter-spacing:.06em;white-space:nowrap;color:var(--ink);}
+  .wordmark .wm-swoop{position:absolute;height:.55em;left:-.437em;top:-.185em;}
+  .byline{color:var(--muted);font-size:13px;text-align:right;}
+  main{padding:38px 0 10px;}
+  .eyebrow{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:29px;line-height:1.2;font-weight:700;margin:0 0 14px;}
+  h2{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;font-weight:700;margin:0 0 10px;}
+  h3{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;font-weight:700;margin:0 0 6px;}
+  p.lede{font-size:16px;margin:0 0 22px;max-width:56ch;}
+  p.body{font-size:15px;margin:0 0 14px;}
+  p.body:last-child{margin-bottom:0;}
+  p.meta{color:var(--muted);font-size:13px;line-height:1.6;}
+  p.gate{font-weight:700;font-size:15px;margin:14px 0 0;}
+  .card{background:var(--white);border:1px solid var(--hairline);border-radius:14px;padding:28px 34px;margin:0 0 18px;}
+  .card .tag{display:inline-block;border:1px solid var(--tangerine);color:var(--tangerine);
+    border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;margin-bottom:12px;}
+  .card p.sub{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.6;}
+  .btn{display:inline-block;background:var(--ink);color:var(--white);border:1px solid var(--ink);
+    border-radius:999px;padding:11px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;text-decoration:none;}
+  .btn.secondary{background:var(--white);color:var(--ink);}
+  .btnrow{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  a.plink{color:var(--tangerine);font-weight:700;}
+  .softband{background:var(--creamsicle);border-radius:12px;padding:26px 24px;text-align:center;margin:0 0 18px;}
+  .softband h2{margin-bottom:6px;}
+  .softband p{margin:0 auto;max-width:54ch;font-size:14px;line-height:1.6;}
+  .facts{list-style:none;margin:0;padding:0;}
+  .facts li{padding:7px 0 7px 26px;position:relative;font-size:15px;}
+  .facts li::before{content:"—";position:absolute;left:0;color:var(--tangerine);font-weight:800;}
+  .facts li b{font-weight:700;}
+  .tier{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--hairline);}
+  .tier:last-child{border-bottom:none;}
+  .tier .n{font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:700;color:var(--tangerine);min-width:28px;}
+  .tier h4{font-family:Georgia,'Times New Roman',serif;font-size:16px;margin:0 0 4px;font-weight:700;}
+  .tier p{margin:0;font-size:14px;color:var(--muted);line-height:1.6;}
+  footer.band{background:var(--ink);color:var(--white);border-radius:14px;padding:20px 34px;margin:34px 0 28px;text-align:center;}
+  footer.band .wordmark{color:var(--white);font-size:21px;}
+  footer.band .svc{color:var(--band-muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;}
+  footer.band .note{color:var(--band-muted);font-size:13px;margin-top:10px;}
+  @media (max-width:620px){
+    .wordmark{font-size:23px;}
+    h1{font-size:23px;}
+    .card{padding:24px 20px;}
+    .byline{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header class="top">
+    <span class="wordmark"><img class="wm-swoop" src="swoop.png" alt="">VENSURA</span>
+    <span class="byline">VEN PR&sup2; &middot; the entity door</span>
+  </header>
+
+  <main>
+    <p class="eyebrow">Corporate Services &middot; For entities only</p>
+    <h1>The corporate services a digital-native company actually needs.</h1>
+    <p class="lede">Vensura Corporate Services is the separate company&rsquo;s offering:
+    formation, identity, wallets, treasury and payroll for entities &mdash; delivered
+    from the cloud, by subscription, and non-custodial throughout. We never hold
+    your funds, and we never hold your keys.</p>
+    <p class="meta">Design mockup &mdash; nothing on this page sends, stores, or submits anything.
+    Admission for entities runs through KYB. If you are here as an individual, your door is
+    <a class="plink" href="../index.html">the Vensura pathway</a>.</p>
+
+    <!-- THE PACKAGE -->
+    <div class="softband">
+      <h2>One package: track, pay, pay out.</h2>
+      <p>Applicant tracking, payroll, and the entity wallet are built to work as one
+      flow &mdash; the people you bring on are the people you pay, through the wallet
+      your entity controls.</p>
+    </div>
+    <div class="card">
+      <div class="tier"><span class="n">1</span><div><h4>Applicant tracking</h4><p>Every applicant your company is bringing on, followed in one place &mdash; from first application to the first day of work.</p></div></div>
+      <div class="tier"><span class="n">2</span><div><h4>Payroll</h4><p>Payroll for contractors and employees in remote markets around the world &mdash; including daily pay for the people who work by the day.</p></div></div>
+      <div class="tier"><span class="n">3</span><div><h4>Wallet-as-a-Service</h4><p>The entity&rsquo;s own embedded wallet pays them &mdash; USDC on Solana, issued against your completed KYB, and presented as yours.</p></div></div>
+      <p class="meta" style="margin-top:14px;">Three services, one flow: track the applicant, run the payroll, pay through the wallet.</p>
+    </div>
+
+    <h2 style="margin:26px 0 14px;">The services</h2>
+
+    <!-- FORMATION -->
+    <div class="card">
+      <span class="tag">FORMATION</span>
+      <h3>US corporate formation and state incorporation</h3>
+      <p class="sub">Formed and filed on your behalf &mdash; federally with the IRS and at state level in Wyoming and Florida. Formation also stands in the Cayman Islands.</p>
+      <ul class="facts">
+        <li><b>EIN formation in the US</b> &mdash; the entity&rsquo;s Employer Identification Number, as part of its formation paperwork.</li>
+        <li><b>A Wyoming entity</b> &mdash; set up and filed.</li>
+        <li><b>A Florida entity</b> &mdash; set up and filed.</li>
+        <li><b>A Wyoming entity registered as a foreign entity operating in Florida</b> &mdash; foreign qualification, filed.</li>
+        <li><b>Formation in the Cayman Islands.</b></li>
+      </ul>
+      <p class="body" style="margin-top:14px;">Each filing is prepared one of two ways: <b>prepared by the SURA agent</b> from what you provide, or <b>configured by you in a UI workflow</b>, field by field.</p>
+      <p class="gate">The hard gate: every item is reviewed and verified by you before anything is submitted. Nothing pushes to the IRS, to Wyoming, or to Florida unverified &mdash; no unverified submission, ever.</p>
+    </div>
+
+    <!-- APPLICANT TRACKING -->
+    <div class="card">
+      <span class="tag">PART OF THE PACKAGE</span>
+      <h3>Applicant tracking</h3>
+      <p class="sub">Offered on its own, and built as the first part of the package above.</p>
+      <p class="body">Track the people you are bringing on &mdash; applicants followed from first application through to the work itself, in the same flow that later verifies and pays them.</p>
+    </div>
+
+    <!-- KYC / KYB -->
+    <div class="card">
+      <span class="tag">IDENTITY</span>
+      <h3>KYC / KYB white-label services</h3>
+      <p class="sub">Vensura&rsquo;s own identity solution, offered white-label &mdash; for your entity, and for the people your company hires and pays.</p>
+      <ul class="facts">
+        <li><b>KYB for your entity</b> &mdash; verified once, standing behind everything it does here.</li>
+        <li><b>KYC for your employees and vendors</b> &mdash; identity verification for the people you bring on and the people you pay.</li>
+        <li><b>The verdict and the record stay in our KYC/KYB core.</b></li>
+        <li><b>The people verified move through Vensura&rsquo;s pathway</b> &mdash; the solution is ours; the service carries your company&rsquo;s work.</li>
+      </ul>
+    </div>
+
+    <!-- WALLET-AS-A-SERVICE -->
+    <div class="card">
+      <span class="tag">ENTERPRISE ONLY</span>
+      <h3>Wallet-as-a-Service</h3>
+      <p class="sub">Embedded Solana USDC wallets for entities &mdash; inside your own flow, and presented as yours. No vendor&rsquo;s name appears anywhere in it.</p>
+      <ul class="facts">
+        <li><b>Enterprise only</b> &mdash; entities, never individuals.</li>
+        <li><b>Issued against completed KYB.</b></li>
+        <li><b>White-label</b> &mdash; the wallet presents as yours.</li>
+        <li><b>Non-custodial by design</b> &mdash; your entity controls its keys, and they are exportable. We supply infrastructure, never custody.</li>
+      </ul>
+      <p class="gate">We never hold your funds. We never hold your keys.</p>
+    </div>
+
+    <!-- TREASURY & PAYROLL -->
+    <div class="card">
+      <span class="tag">GLOBAL PAYOUTS</span>
+      <h3>Enterprise treasury and payroll</h3>
+      <p class="sub">The global payout side of the company &mdash; treasury and payroll for businesses whose contractors and employees work in remote markets around the world.</p>
+      <ul class="facts">
+        <li><b>Payroll for a workforce spread across remote markets worldwide.</b></li>
+        <li><b>Daily pay</b> &mdash; for the people who work by the day.</li>
+        <li><b>Payouts run from your own wallet, under your own policies</b> &mdash; non-custodial, like everything here.</li>
+      </ul>
+    </div>
+
+    <!-- DELIVERY -->
+    <div class="card">
+      <h2>Delivered from the cloud</h2>
+      <ul class="facts">
+        <li><b>Subscription services, in the cloud</b> &mdash; your services run in the cloud, not in a mail room.</li>
+        <li><b>Your material is pushed to your cloud</b>, and you are noticed by email.</li>
+        <li><b>You submit to us through your cloud.</b></li>
+        <li><b>Intake is OCR</b> &mdash; everything is scanned via OCR on your side.</li>
+        <li><b>No mail and no overnight courier in the standard flow</b> &mdash; a document sent physically overnight is a paid extra, when you choose it over the OCR route.</li>
+      </ul>
+    </div>
+
+    <!-- BILLING -->
+    <div class="card">
+      <h2>Billing</h2>
+      <ul class="facts">
+        <li><b>Billed monthly</b>, by subscription.</li>
+        <li><b>Or a year in advance</b>, at a discount in the band of <b>7.5% to 12.5%</b>.</li>
+        <li><b>An additional 2.5% adoption discount</b> for sign-ups by <b>December 20, 2027</b>.</li>
+      </ul>
+      <p class="meta" style="margin-top:14px;">Vensura&rsquo;s blockchain and DeFi development is contracted through DFI &mdash; its own development team, supplied under contract.</p>
+    </div>
+
+    <!-- THE ENTITY DOOR -->
+    <div class="card">
+      <h2>An entity door</h2>
+      <p class="body">Corporate Services are for entities &mdash; admission runs through KYB, and the services above stand behind it. Individuals do not enter here; the individual door is the Vensura pathway, where a person begins with their own email and their own wallet.</p>
+      <div class="btnrow">
+        <a class="btn secondary" href="../index.html">For individuals &mdash; the Vensura pathway</a>
+      </div>
+      <p class="meta" style="margin-top:14px;">Staged for design review &mdash; in the live surface this page opens the entity conversation. Nothing was sent and nothing was stored.</p>
+    </div>
+  </main>
+
+  <footer class="band">
+    <span class="wordmark"><img class="wm-swoop" src="swoop.png" alt="">VENSURA</span>
+    <div class="svc">Talent, Venture Formation &amp; HealthWealth Advisory Managed Services</div>
+    <div class="note">A staged design mockup &mdash; nothing on this page sends, stores, or submits anything.</div>
+  </footer>
+</div>
+</body>
+</html>
