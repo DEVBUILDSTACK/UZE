@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VENSURA — Your path to work, venture, and residence in the United States</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --cream:#f5f2ee; --tangerine:#ff6b00; --creamsicle:#FDEEE2;
+    --hairline:#ddd5c9; --muted:#6b655e; --band-muted:#b8b0a4; --white:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.65;}
+  .frame{max-width:880px;margin:0 auto;padding:28px 22px 0;}
+  header.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    padding-bottom:18px;border-bottom:1px solid var(--hairline);}
+  .wordmark{position:relative;font-family:Georgia,'Times New Roman',serif;font-weight:700;
+    font-size:29px;letter-spacing:.06em;white-space:nowrap;color:var(--ink);}
+  .wordmark .wm-swoop{position:absolute;height:.55em;left:-.437em;top:-.185em;}
+  .byline{color:var(--muted);font-size:13px;text-align:right;}
+  main{padding:38px 0 10px;}
+  .screen{display:none;}
+  .screen.on{display:block;}
+  .eyebrow{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:29px;line-height:1.2;font-weight:700;margin:0 0 14px;}
+  h2{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;font-weight:700;margin:0 0 10px;}
+  p.lede{font-size:16px;margin:0 0 22px;max-width:56ch;}
+  p.meta{color:var(--muted);font-size:13px;line-height:1.6;}
+  .card{background:var(--white);border:1px solid var(--hairline);border-radius:14px;padding:28px 34px;margin:0 0 18px;}
+  label.flabel{display:block;font-weight:700;font-size:14px;margin:0 0 8px;}
+  input[type=email], select{width:100%;padding:13px 14px;border:1px solid var(--hairline);
+    border-radius:10px;background:var(--white);color:var(--ink);font-size:16px;font-family:inherit;}
+  input.code{width:100%;padding:16px 14px;border:1px solid var(--hairline);border-radius:10px;
+    background:var(--cream);color:var(--ink);font-size:34px;font-weight:800;letter-spacing:8px;text-align:center;font-family:inherit;}
+  .btn{display:inline-block;background:var(--ink);color:var(--white);border:1px solid var(--ink);
+    border-radius:999px;padding:11px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;}
+  .btn.secondary{background:var(--white);color:var(--ink);}
+  .btnrow{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .quiet{color:var(--muted);text-decoration:underline;text-decoration-color:var(--hairline);
+    text-underline-offset:3px;cursor:pointer;font-size:14px;background:none;border:none;padding:0;font-family:inherit;}
+  .quiet:hover{color:var(--ink);}
+  .choices{display:grid;gap:14px;}
+  .choice{background:var(--white);border:1px solid var(--hairline);border-radius:14px;
+    padding:22px 26px;cursor:pointer;text-align:left;width:100%;font-family:inherit;color:var(--ink);}
+  .choice:hover{border-color:var(--ink);}
+  .choice h3{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;margin:0 0 6px;font-weight:700;}
+  .choice p{margin:0;color:var(--muted);font-size:14px;line-height:1.6;}
+  .choice .tag{display:inline-block;border:1px solid var(--tangerine);color:var(--tangerine);
+    border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;margin-bottom:10px;}
+  .softband{background:var(--creamsicle);border-radius:12px;padding:26px 24px;text-align:center;margin:0 0 18px;}
+  .softband h2{margin-bottom:6px;}
+  .softband p{margin:0 auto;max-width:52ch;font-size:14px;line-height:1.6;}
+  .facts{list-style:none;margin:0;padding:0;}
+  .facts li{padding:7px 0 7px 26px;position:relative;font-size:15px;}
+  .facts li::before{content:"—";position:absolute;left:0;color:var(--tangerine);font-weight:800;}
+  .facts li b{font-weight:700;}
+  .tier{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--hairline);}
+  .tier:last-child{border-bottom:none;}
+  .tier .n{font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:700;color:var(--tangerine);min-width:28px;}
+  .tier h4{font-family:Georgia,'Times New Roman',serif;font-size:16px;margin:0 0 4px;font-weight:700;}
+  .tier p{margin:0;font-size:14px;color:var(--muted);line-height:1.6;}
+  .tier .price{margin-left:auto;font-weight:800;white-space:nowrap;font-size:15px;}
+  footer.band{background:var(--ink);color:var(--white);border-radius:14px;padding:20px 34px;margin:34px 0 28px;text-align:center;}
+  footer.band .wordmark{color:var(--white);font-size:21px;}
+  footer.band .svc{color:var(--band-muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;}
+  footer.band .note{color:var(--band-muted);font-size:13px;margin-top:10px;}
+  .err{color:var(--ink);font-weight:700;font-size:14px;margin-top:10px;display:none;}
+  .err::before{content:"— ";color:var(--tangerine);font-weight:800;}
+  @media (max-width:620px){
+    .wordmark{font-size:23px;}
+    h1{font-size:23px;}
+    .card{padding:24px 20px;}
+    .byline{display:none;}
+    input.code{font-size:26px;letter-spacing:5px;}
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header class="top">
+    <span class="wordmark"><img class="wm-swoop" src="swoop.png" alt="">VENSURA</span>
+    <span class="byline">VEN PR&sup2; &middot; the individual door</span>
+  </header>
+
+  <main>
+    <!-- 1 · ENTRY -->
+    <section class="screen on" id="s-entry">
+      <p class="eyebrow">Talent &middot; Venture Formation &middot; HealthWealth Advisory</p>
+      <h1>Your path to work, venture, and residence in the United States.</h1>
+      <p class="lede">Vensura begins with you as an individual. Your personal email is the
+      right key here &mdash; no company email, no entity, nothing formed yet. We will
+      figure out which path is yours, together, one question at a time.</p>
+      <div class="card">
+        <label class="flabel" for="email">Your personal email</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+        <div class="err" id="email-err">That email does not look complete &mdash; check it and try again.</div>
+        <div class="btnrow">
+          <button class="btn" onclick="sendCode()">Send my code</button>
+        </div>
+        <p class="meta" style="margin-top:14px;">We send a 6-digit code to this email. That code is your key &mdash; nothing else is asked at the door.</p>
+      </div>
+      <p class="meta">Design mockup &mdash; the code step is staged: any 6-digit code continues. Nothing is sent and nothing is stored.</p>
+    </section>
+
+    <!-- 2 · CODE -->
+    <section class="screen" id="s-code">
+      <p class="eyebrow">Step 1 of 2 &middot; Your key</p>
+      <h1>Enter the code from your email.</h1>
+      <p class="lede">Six digits, sent just now. Enter them and we will sort your path.</p>
+      <div class="card">
+        <label class="flabel" for="code">6-digit code</label>
+        <input class="code" id="code" inputmode="numeric" maxlength="6" placeholder="------">
+        <div class="err" id="code-err">The code is six digits &mdash; check your email and complete it.</div>
+        <div class="btnrow">
+          <button class="btn" onclick="verifyCode()">Continue</button>
+          <button class="quiet" onclick="go('s-entry')">Use a different email</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · TRIAGE -->
+    <section class="screen" id="s-triage">
+      <p class="eyebrow">Step 2 of 2 &middot; Which path is yours?</p>
+      <h1>What brings you to Vensura?</h1>
+      <p class="lede">Two doors stand behind this one. Choose the one that sounds like you &mdash; you can change direction later, and the assistant will help you.</p>
+      <div class="choices">
+        <button class="choice" onclick="pickPath('A')">
+          <span class="tag">PATH A &middot; TALENT</span>
+          <h3>I want to work in the United States</h3>
+          <p>A job or a contract &mdash; data center buildout, innovation roles, the built-environment projects that employers and predictive information markets bring to life.</p>
+        </button>
+        <button class="choice" onclick="pickPath('B')">
+          <span class="tag">PATH B &middot; VENTURE</span>
+          <h3>I want to build or join a venture in the United States</h3>
+          <p>Form a US company, join an existing partnership, or place funds into a debt or equity pool &mdash; with or without a company of your own today.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- PATH A -->
+    <section class="screen" id="s-a1">
+      <p class="eyebrow">Path A &middot; Talent &middot; 1 of 4</p>
+      <h1>What work do you do &mdash; or want to do?</h1>
+      <div class="choices">
+        <button class="choice" onclick="answer('field','Innovation trades — data center and data science','s-a2')"><h3>Innovation trades</h3><p>Data center work &mdash; electric, IT cooling, HVAC cooling, plumbing &mdash; and the data science trades.</p></button>
+        <button class="choice" onclick="answer('field','Creative intelligence and super intelligence','s-a2')"><h3>Creative intelligence &amp; super intelligence</h3><p>The creative and advanced-intelligence fields.</p></button>
+        <button class="choice" onclick="answer('field','Facilities intelligence trades','s-a2')"><h3>Facilities intelligence trades</h3><p>The trades that run and read the built environment.</p></button>
+        <button class="choice" onclick="answer('field','Security and surveillance','s-a2')"><h3>Security &amp; surveillance</h3><p>Security and surveillance work.</p></button>
+        <button class="choice" onclick="answer('field','Agriculture technology','s-a2')"><h3>Agriculture technology</h3><p>Technology for agriculture.</p></button>
+        <button class="choice" onclick="answer('field','Another field','s-a2')"><h3>Another field</h3><p>Tell the assistant &mdash; new fields open as employers ask.</p></button>
+      </div>
+      <div class="btnrow"><button class="quiet" onclick="go('s-triage')">Back</button></div>
+    </section>
+
+    <section class="screen" id="s-a2">
+      <p class="eyebrow">Path A &middot; Talent &middot; 2 of 4</p>
+      <h1>How do you want to work?</h1>
+      <div class="choices">
+        <button class="choice" onclick="answer('mode','Employee of a US company','s-a3')"><h3>As an employee</h3><p>Employed by a US company, on its team.</p></button>
+        <button class="choice" onclick="answer('mode','Independent contractor on projects','s-a3')"><h3>As an independent contractor</h3><p>Project by project, through the employers and markets that open them.</p></button>
+      </div>
+      <div class="btnrow"><button class="quiet" onclick="go('s-a1')">Back</button></div>
+    </section>
+
+    <section class="screen" id="s-a3">
+      <p class="eyebrow">Path A &middot; Talent &middot; 3 of 4</p>
+      <h1>What are you hoping for?</h1>
+      <div class="choices">
+        <button class="choice" onclick="answer('intent','Work in the US for a defined period','s-a4')"><h3>A defined period of work</h3><p>Temporary authorization to work in the United States.</p></button>
+        <button class="choice" onclick="answer('intent','A permanent path — live and work in the US long-term','s-a4')"><h3>A permanent path</h3><p>To live and work in the United States long-term, on the path toward citizenship.</p></button>
+      </div>
+      <div class="btnrow"><button class="quiet" onclick="go('s-a2')">Back</button></div>
+    </section>
+
+    <section class="screen" id="s-a4">
+      <p class="eyebrow">Path A &middot; Talent &middot; 4 of 4</p>
+      <h1>Where are you now?</h1>
+      <div class="card">
+        <label class="flabel" for="country">Country</label>
+        <select id="country">
+          <option>Brazil</option><option>Costa Rica</option><option>Dominican Republic</option>
+          <option>Panama</option><option>Singapore</option><option>Spain</option>
+          <option>Saudi Arabia</option><option>United Arab Emirates</option><option>Another country</option>
+        </select>
+        <label class="flabel" for="lang" style="margin-top:18px;">Your language</label>
+        <select id="lang">
+          <option>English</option><option>Portugu&ecirc;s</option><option>Espa&ntilde;ol</option><option>Another language</option>
+        </select>
+        <div class="btnrow"><button class="btn" onclick="finishA()">See my path</button></div>
+      </div>
+      <div class="btnrow"><button class="quiet" onclick="go('s-a3')">Back</button></div>
+    </section>
+
+    <!-- PATH B -->
+    <section class="screen" id="s-b1">
+      <p class="eyebrow">Path B &middot; Venture &middot; 1 of 3</p>
+      <h1>Do you already have a company outside the United States?</h1>
+      <div class="choices">
+        <button class="choice" onclick="answer('entity','A foreign company, with assets','s-b2')"><h3>Yes &mdash; with assets</h3><p>An existing company that holds assets today.</p></button>
+        <button class="choice" onclick="answer('entity','A foreign company, without significant assets','s-b2')"><h3>Yes &mdash; without significant assets</h3><p>Formed, but not yet holding much.</p></button>
+        <button class="choice" onclick="answer('entity','No foreign company','s-b2')"><h3>No</h3><p>I am starting as an individual.</p></button>
+      </div>
+      <div class="btnrow"><button class="quiet" onclick="go('s-triage')">Back</button></div>
+    </section>
+
+    <section class="screen" id="s-b2">
+      <p class="eyebrow">Path B &middot; Venture &middot; 2 of 3</p>
+      <h1>What would you like to do?</h1>
+      <div class="choices">
+        <button class="choice" onclick="answer('aim','Form a US corporation','s-b3')"><h3>Form a US corporation</h3><p>A new US company, formed properly from the start.</p></button>
+        <button class="choice" onclick="answer('aim','Join an existing partnership','s-b3')"><h3>Join an existing partnership</h3><p>Syndicate into a venture already standing.</p></button>
+        <button class="choice" onclick="answer('aim','Place funds into a debt or equity pool','s-b3')"><h3>Place funds into a pool</h3><p>Fractional or entire ownership &mdash; an income-producing property or an operating business, through a debt or equity pool.</p></button>
+        <button class="choice" onclick="answer('aim','Not sure yet — guide me','s-b3')"><h3>Not sure yet</h3><p>Guide me &mdash; that is what the assistant is for.</p></button>
+      </div>
+      <div class="btnrow"><button class="quiet" onclick="go('s-b1')">Back</button></div>
+    </section>
+
+    <section class="screen" id="s-b3">
+      <p class="eyebrow">Path B &middot; Venture &middot; 3 of 3</p>
+      <h1>Where should the venture stand?</h1>
+      <p class="lede">Formation runs from a closed list of jurisdictions &mdash; the program forms and maintains in these, and no others.</p>
+      <div class="card">
+        <label class="flabel" for="formation">Formation jurisdiction</label>
+        <select id="formation">
+          <option>United States and its territories</option><option>Abu Dhabi, UAE</option>
+          <option>Cayman</option><option>US Virgin Islands</option>
+          <option>Panama</option><option>Singapore</option>
+        </select>
+        <div class="btnrow"><button class="btn" onclick="finishB()">See my path</button></div>
+      </div>
+      <div class="btnrow"><button class="quiet" onclick="go('s-b2')">Back</button></div>
+    </section>
+
+    <!-- CONVERGENCE -->
+    <section class="screen" id="s-done">
+      <p class="eyebrow">Your path</p>
+      <h1 id="done-title">Here is where you stand.</h1>
+      <div class="card">
+        <ul class="facts" id="summary"></ul>
+      </div>
+      <div class="softband">
+        <h2>The assistant carries the paperwork. You carry the ambition.</h2>
+        <p>Vensura is built so a talented individual needs less hand-holding, not more: the guidance is in the flow itself, in your language, at your pace.</p>
+      </div>
+      <div class="card">
+        <h2>How Vensura works</h2>
+        <div class="tier"><span class="n">1</span><div><h4>Learn on your own</h4><p>Guides for your path, in your language, free to read at your pace.</p></div><span class="price">Free</span></div>
+        <div class="tier"><span class="n">2</span><div><h4>The agentic assistant</h4><p>Step-by-step guidance through onboarding &mdash; your questions answered as they come.</p></div><span class="price">Included</span></div>
+        <div class="tier"><span class="n">3</span><div><h4>The guided call</h4><p>Begins your onboarding. Your identity verification is carried by agentic guidance to completion &mdash; and only then does your advisor join.</p></div><span class="price">$149.00</span></div>
+        <p class="meta" style="margin-top:16px;">Vensura qualifies, forms, and routes &mdash; it registers and refers. Immigration services themselves are served by advisor affiliates, sponsors on UZEmarkets, matched to you by seat, language, and team.</p>
+        <div class="btnrow">
+          <button class="btn" onclick="stagedNote()">Begin with the assistant</button>
+          <button class="quiet" onclick="restart()">Start over</button>
+        </div>
+        <p class="meta" id="staged-note" style="margin-top:14px;display:none;">Staged for design review &mdash; in the live surface this opens your onboarding with the assistant. Nothing was sent and nothing was stored.</p>
+      </div>
+      <div class="card">
+        <h2>Paying for guidance &mdash; your agent pays, you set the terms</h2>
+        <p style="margin:0 0 16px;font-size:15px;">Once your identity is verified, SURA agentic guidance is paid per request by your own agent &mdash; starting with the guided call, $149.00. Choose the rail that matches what you already run. Either way, the price is shown before anything is paid, and the outcome is the same: onboarding initiated, agentic KYC guidance next, your advisor only after verification.</p>
+        <div class="choices">
+          <button class="choice" onclick="pickRail('solana')">
+            <span class="tag">RAIL A &middot; PAY.SH</span>
+            <h3>Pay with your Solana wallet (Pay.sh &middot; USDC)</h3>
+            <p>USDC on Solana, per request, through Pay.sh (x402). Your established wallet pays; your agent never receives your private key.</p>
+          </button>
+          <button class="choice" onclick="pickRail('bot')">
+            <span class="tag">RAIL B &middot; OPENBOT</span>
+            <h3>Pay through your own Bot (NEAR Intents &middot; OpenBot)</h3>
+            <p>Your Bot pays from its NEAR Intents wallet in OpenBot. Payment requests arrive as cards in your chat &mdash; you approve or reject, and you set the daily limits.</p>
+          </button>
+        </div>
+        <p class="meta" style="margin-top:16px;">Design mockup &mdash; choosing a rail here sets nothing up and stores nothing. Setup happens in Pay.sh or OpenBot, guided step by step.</p>
+      </div>
+    </section>
+
+    <!-- AGENTIC PAYMENTS -->
+    <section class="screen" id="s-pay">
+      <p class="eyebrow">After verification &middot; Agentic payments</p>
+      <h1 id="pay-title">How your agent pays.</h1>
+      <p class="lede" id="pay-lede"></p>
+      <div class="card">
+        <ul class="facts" id="pay-facts"></ul>
+        <div class="btnrow">
+          <a class="btn" href="../149/index.html">Walk the $149.00 payment, step by step</a>
+          <button class="quiet" onclick="toggleRail()">Choose the other rail</button>
+        </div>
+        <p class="meta" style="margin-top:14px;">The walkthrough is a labelled mock &mdash; sandbox throughout, no real funds, nothing sends or stores.</p>
+      </div>
+      <div class="btnrow"><button class="quiet" onclick="go('s-done')">Back to my path</button></div>
+    </section>
+  </main>
+
+  <footer class="band">
+    <span class="wordmark"><img class="wm-swoop" src="swoop.png" alt="">VENSURA</span>
+    <div class="svc">Talent, Venture Formation &amp; HealthWealth Advisory Managed Services</div>
+    <div class="note">A staged design mockup &mdash; nothing on this page sends or stores anything.</div>
+  </footer>
+</div>
+
+<script>
+  const state = {};
+  function go(id){
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+    window.scrollTo(0,0);
+  }
+  function sendCode(){
+    const v = document.getElementById('email').value.trim();
+    const ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+    document.getElementById('email-err').style.display = ok ? 'none' : 'block';
+    if (ok){ state.email = v; go('s-code'); }
+  }
+  function verifyCode(){
+    const v = document.getElementById('code').value.trim();
+    const ok = /^\d{6}$/.test(v);
+    document.getElementById('code-err').style.display = ok ? 'none' : 'block';
+    if (ok) go('s-triage');
+  }
+  function pickPath(p){ state.path = p; go(p === 'A' ? 's-a1' : 's-b1'); }
+  function answer(k, v, next){ state[k] = v; go(next); }
+  function finishA(){
+    state.country = document.getElementById('country').value;
+    state.lang = document.getElementById('lang').value;
+    go('s-done'); renderSummary();
+  }
+  function finishB(){
+    state.formation = document.getElementById('formation').value;
+    go('s-done'); renderSummary();
+  }
+  function renderSummary(){
+    const items = [];
+    if (state.path === 'A'){
+      document.getElementById('done-title').textContent = 'Your path: talent.';
+      items.push(['Path', 'Talent — work in the United States']);
+      if (state.field) items.push(['Field', state.field]);
+      if (state.mode) items.push(['How', state.mode]);
+      if (state.intent) items.push(['Aim', state.intent]);
+      if (state.country) items.push(['Today', state.country + ' · ' + state.lang]);
+      items.push(['Market seat', 'The supply side — the market\u2019s labor layer']);
+      items.push(['Vetting', 'KYC — carried by agentic guidance to completion and verification']);
+    } else {
+      document.getElementById('done-title').textContent = 'Your path: venture.';
+      items.push(['Path', 'Venture — build or join in the United States']);
+      if (state.entity) items.push(['Today', state.entity]);
+      if (state.aim) items.push(['Aim', state.aim]);
+      if (state.formation) items.push(['Formation', state.formation]);
+      items.push(['Market seat', 'The demand side — an originator, formed and verified before it opens a pool']);
+      items.push(['Vetting', 'Dual-citizenship KYC and KYB — carried by agentic guidance to completion and verification']);
+    }
+    document.getElementById('summary').innerHTML =
+      items.map(([k,v]) => '<li><b>' + k + ':</b> ' + v + '</li>').join('');
+  }
+  const _answer = answer;
+  answer = function(k, v, next){ _answer(k, v, next); if (next === 's-done') renderSummary(); };
+  function stagedNote(){ document.getElementById('staged-note').style.display = 'block'; }
+  let railChoice = null;
+  function pickRail(r){
+    railChoice = r;
+    const facts = document.getElementById('pay-facts');
+    if (r === 'solana'){
+      document.getElementById('pay-title').textContent = 'Pay with your Solana wallet — Pay.sh · USDC.';
+      document.getElementById('pay-lede').textContent = 'Your established Solana wallet pays for SURA agentic guidance per request, through Pay.sh (x402). No account, no API key, no subscription.';
+      facts.innerHTML = [
+        ['Rail', 'Pay.sh (x402) — USDC on Solana'],
+        ['Wallet', 'Your established Solana wallet'],
+        ['How', 'The endpoint answers 402 with the exact price; Pay shows the amount, you approve, the wallet signs, and you receive a receipt'],
+        ['Keys', 'Your agent never receives your private key'],
+        ['First payment', 'The guided call — $149.00 USDC, paid once']
+      ].map(([k,v]) => '<li><b>' + k + ':</b> ' + v + '</li>').join('');
+    } else {
+      document.getElementById('pay-title').textContent = 'Pay through your own Bot — NEAR Intents · OpenBot.';
+      document.getElementById('pay-lede').textContent = 'Your Bot pays from a NEAR Intents wallet you set up in OpenBot, on the machine that runs your agents. You approve each payment on a card in chat — and you set the limits.';
+      facts.innerHTML = [
+        ['Rail', 'NEAR Intents — inside OpenBot (secondary rail)'],
+        ['Wallet', 'A NEAR Intents wallet in OpenBot (Server settings → Vault → Crypto), guarded by your passkey'],
+        ['How', 'A payment card shows the site, the amount, and the reason; you approve (passkey sign) or reject, and the card updates to Paid'],
+        ['Limits', 'A daily budget you set — the wallet starts at $25 a day, below the $149.00 call, so raise it or set an Always allow rule first; per-agent permissions and a Payments switch are yours too'],
+        ['First payment', 'The guided call — $149.00, one approved card']
+      ].map(([k,v]) => '<li><b>' + k + ':</b> ' + v + '</li>').join('');
+    }
+    go('s-pay');
+  }
+  function toggleRail(){ pickRail(railChoice === 'solana' ? 'bot' : 'solana'); }
+  function restart(){ for (const k in state) delete state[k]; go('s-entry'); }
+</script>
+</body>
+</html>

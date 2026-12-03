@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UZEmarkets — Demo: SURA guidance and the Vensura talent flow</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --cream:#f5f2ee; --tangerine:#ff6b00; --creamsicle:#FDEEE2;
+    --hairline:#ddd5c9; --muted:#6b655e; --band-muted:#b8b0a4; --white:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.65;}
+  .frame{max-width:880px;margin:0 auto;padding:28px 22px 0;}
+  .wordmark{position:relative;font-family:Georgia,'Times New Roman',serif;font-weight:700;
+    font-size:29px;letter-spacing:.02em;white-space:nowrap;}
+  .wordmark .wm-swoop{position:absolute;height:.55em;left:-.437em;top:-.185em;}
+  .wordmark .uze{color:var(--tangerine);}
+  header.band{background:var(--ink);color:var(--white);border-radius:14px;
+    padding:20px 34px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  header.band .eyebrow-r{color:var(--band-muted);font-size:12px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;text-align:right;}
+  .mockband{background:var(--white);border:1px solid var(--hairline);border-radius:14px;
+    padding:12px 24px;margin:16px 0 0;text-align:center;font-size:14px;font-weight:700;}
+  .mockband span{color:var(--muted);font-weight:400;}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0;}
+  .steps .step{border:1px solid var(--hairline);background:var(--white);border-radius:999px;
+    padding:3px 12px;font-size:12px;font-weight:700;color:var(--muted);}
+  .steps .step.on{border-color:var(--ink);color:var(--ink);background:var(--creamsicle);}
+  .steps .step.done{color:var(--ink);}
+  main{padding:26px 0 10px;}
+  .screen{display:none;}
+  .screen.on{display:block;}
+  .eyebrow{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:29px;line-height:1.2;font-weight:700;margin:0 0 14px;}
+  h2{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;font-weight:700;margin:0 0 10px;}
+  h3{font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.3;font-weight:700;margin:0 0 6px;}
+  p.lede{font-size:16px;margin:0 0 22px;max-width:58ch;}
+  p.meta{color:var(--muted);font-size:13px;line-height:1.6;}
+  .card{background:var(--white);border:1px solid var(--hairline);border-radius:14px;padding:28px 34px;margin:0 0 18px;}
+  .btn{display:inline-block;background:var(--ink);color:var(--white);border:1px solid var(--ink);
+    border-radius:999px;padding:11px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;}
+  .btn.secondary{background:var(--white);color:var(--ink);}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;}
+  .btnrow{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .quiet{color:var(--muted);text-decoration:underline;text-decoration-color:var(--hairline);
+    text-underline-offset:3px;cursor:pointer;font-size:14px;background:none;border:none;padding:0;font-family:inherit;}
+  .quiet:hover{color:var(--ink);}
+  .choices{display:grid;gap:14px;}
+  .choice{background:var(--white);border:1px solid var(--hairline);border-radius:14px;
+    padding:22px 26px;cursor:pointer;text-align:left;width:100%;font-family:inherit;color:var(--ink);font-size:16px;}
+  .choice:hover{border-color:var(--ink);}
+  .choice.sel{border-color:var(--ink);background:var(--creamsicle);}
+  .choice h3{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;margin:0 0 6px;font-weight:700;}
+  .choice p{margin:0;color:var(--muted);font-size:14px;line-height:1.6;}
+  .choice .tag{display:inline-block;border:1px solid var(--tangerine);color:var(--tangerine);
+    border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;margin-bottom:10px;}
+  /* SURA choice-aid */
+  .qa{margin:0 0 6px;}
+  .qa p.q{font-weight:700;font-size:15px;margin:0 0 8px;}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;}
+  .pill{border:1px solid var(--hairline);background:var(--white);border-radius:999px;
+    padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink);}
+  .pill:hover{border-color:var(--ink);}
+  .pill.sel{border-color:var(--ink);background:var(--creamsicle);}
+  .rtag{display:inline-block;border:1px solid var(--tangerine);color:var(--tangerine);
+    border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;margin-bottom:8px;}
+  .reco{background:var(--creamsicle);border-radius:12px;padding:18px 22px;margin:0 0 18px;font-size:15px;line-height:1.6;}
+  .reco p{margin:0;}
+  .feenote{background:var(--white);border:1px solid var(--ink);border-radius:14px;
+    padding:18px 22px;margin:0 0 18px;font-size:15px;line-height:1.6;}
+  .feenote p{margin:0;}
+  /* SURA guidance chat */
+  .sura{background:var(--white);border:1px solid var(--hairline);border-radius:14px;padding:22px 26px;margin:0 0 18px;}
+  .sura .who{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;}
+  .sura .who .name{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:17px;}
+  .sura .who .role{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+  .bubble{border-radius:12px;padding:12px 16px;margin:0 0 10px;font-size:15px;line-height:1.6;max-width:92%;}
+  .bubble.s{background:var(--creamsicle);}
+  .bubble.u{background:var(--cream);border:1px solid var(--hairline);margin-left:auto;}
+  .bubble p{margin:0;}
+  /* facts + quotes */
+  .facts{list-style:none;margin:0;padding:0;}
+  .facts li{padding:7px 0 7px 26px;position:relative;font-size:15px;}
+  .facts li::before{content:"—";position:absolute;left:0;color:var(--tangerine);font-weight:800;}
+  .facts li b{font-weight:700;}
+  .quote{background:var(--cream);border:1px solid var(--hairline);border-radius:10px;
+    padding:18px 22px;margin:0 0 18px;font-size:15px;line-height:1.9;}
+  .quote b{font-weight:800;}
+  .quote .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;}
+  .amount{font-family:Georgia,'Times New Roman',serif;font-size:29px;font-weight:700;}
+  .softband{background:var(--creamsicle);border-radius:12px;padding:26px 24px;text-align:center;margin:0 0 18px;}
+  .softband h2{margin-bottom:6px;}
+  .softband p{margin:0 auto;max-width:54ch;font-size:14px;line-height:1.6;}
+  /* forms */
+  label.flabel{display:block;font-size:13px;font-weight:700;margin:0 0 6px;}
+  input.finput{width:100%;border:1px solid var(--hairline);border-radius:10px;padding:12px 14px;
+    font-size:16px;font-family:inherit;background:var(--white);color:var(--ink);}
+  select.fselect{width:100%;border:1px solid var(--hairline);border-radius:10px;padding:12px 14px;
+    font-size:16px;font-family:inherit;background:var(--white);color:var(--ink);}
+  .codebox{background:var(--cream);border:1px solid var(--hairline);border-radius:10px;
+    padding:16px;text-align:center;margin:0 0 14px;}
+  .codenums{font-size:34px;font-weight:800;letter-spacing:8px;}
+  /* checklist states */
+  .check{list-style:none;margin:0;padding:0;}
+  .check li{padding:9px 64px 9px 30px;position:relative;font-size:15px;border-bottom:1px solid var(--hairline);}
+  .check li:last-child{border-bottom:none;}
+  .check li::before{content:"—";position:absolute;left:2px;color:var(--tangerine);font-weight:800;}
+  .check li.done{color:var(--muted);}
+  .check li.done::before{content:"✓";color:var(--ink);}
+  .check li .st{position:absolute;right:0;top:9px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  .check li.done .st{color:var(--ink);}
+  /* OpenBot payment card */
+  .paycard{border:1px solid var(--ink);border-radius:14px;padding:22px 26px;background:var(--white);margin:0 0 18px;}
+  .paycard .site{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;}
+  .state{display:none;}
+  .state.on{display:block;}
+  footer.band{background:var(--ink);color:var(--white);border-radius:14px;padding:20px 34px;margin:34px 0 28px;text-align:center;}
+  footer.band .wordmark{font-size:21px;color:var(--white);}
+  footer.band .svc{color:var(--band-muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;}
+  footer.band .note{color:var(--band-muted);font-size:13px;margin-top:10px;}
+  @media (max-width:620px){
+    .wordmark{font-size:23px;}
+    h1{font-size:23px;}
+    .card,.sura{padding:24px 20px;}
+    header.band{padding:18px 20px;}
+    header.band .eyebrow-r{display:none;}
+    .bubble{max-width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header class="band">
+    <span class="wordmark"><img class="wm-swoop" src="swoop.png" alt=""><span class="uze">UZE</span>markets</span>
+    <span class="eyebrow-r">The app &middot; SURA guidance demo</span>
+  </header>
+
+  <div class="mockband">DEMO &mdash; a walkable mock of the SURA guidance flow. <span>No real payment, code, or document moves. Nothing sends or stores.</span></div>
+
+  <div class="steps" id="stepsbar">
+    <span class="step on" data-step="1">1 &middot; Arrive</span>
+    <span class="step" data-step="2">2 &middot; Personal-email OTP</span>
+    <span class="step" data-step="3">3 &middot; Pay $149.00</span>
+    <span class="step" data-step="4">4 &middot; Guided KYC</span>
+    <span class="step" data-step="5">5 &middot; Talent journey</span>
+  </div>
+
+  <main>
+    <!-- ============ SCREEN 1 · ARRIVE ============ -->
+    <section class="screen on" id="s-arrive">
+      <p class="eyebrow">The Vensura flow &middot; for foreign talent</p>
+      <h1>Start where you are. SURA takes it from there.</h1>
+      <p class="lede">SURA is Assurative&rsquo;s guidance, embedded in the flow to help you at every step. There are two doors into the Vensura flow &mdash; pick the one that matches how you got here.</p>
+      <div class="choices">
+        <button class="choice" id="door-app" onclick="pickDoor('app')">
+          <span class="tag">DOOR 1 &middot; INSIDE UZEMARKETS</span>
+          <h3>You started in the UZEmarkets app</h3>
+          <p>You opened the app as a visitor. The embedded SURA guidance works out which flow is yours &mdash; and routes you.</p>
+        </button>
+        <button class="choice" id="door-direct" onclick="pickDoor('direct')">
+          <span class="tag">DOOR 2 &middot; VENSURA DIRECT</span>
+          <h3>You arrived on Vensura itself</h3>
+          <p>You found Vensura through search or discovery (SEO / GEO) and started the flow here.</p>
+        </button>
+      </div>
+
+      <div class="state" id="triage" style="margin-top:18px;">
+        <div class="sura">
+          <div class="who"><span class="name">SURA</span><span class="role">Assurative guidance &middot; embedded</span></div>
+          <div class="bubble s"><p>Welcome. Two quick questions so I route you correctly: do you own a US company, and are you a US citizen?</p></div>
+          <div class="bubble u"><p>No company. I&rsquo;m a data-center cooling technician, and I live outside the US.</p></div>
+          <div class="bubble s"><p>Then your door is <b>Vensura</b> &mdash; the flow built for foreign talent. You are a foreign non-entity owner, so I&rsquo;m routing you into the Vensura flow now. Same guidance, with me, the whole way.</p></div>
+        </div>
+        <div class="softband">
+          <h2>Hand-off complete</h2>
+          <p>SURA determined a foreign non-entity owner inside UZEmarkets and handed the session to the Vensura flow. Nothing restarts &mdash; the conversation carries over.</p>
+        </div>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn" id="arrive-continue" disabled onclick="go('s-otp',2)">Continue</button>
+        <span class="quiet" style="cursor:default;text-decoration:none;">Choose a door to continue.</span>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 2 · OTP ============ -->
+    <section class="screen" id="s-otp">
+      <p class="eyebrow">Step 2 &middot; Sign in &middot; the personal-email door</p>
+      <h1>Your personal email is your door in.</h1>
+      <p class="lede">Every other UZE door is entity-only &mdash; a corporate email, an entity owner or its designated admin. Vensura is the sole exception: the foreign talent user signs in with a <b>personal email</b>, verified by a one-time code.</p>
+
+      <div class="state on" id="otp-send">
+        <div class="card">
+          <label class="flabel" for="otp-email">Personal email</label>
+          <input class="finput" id="otp-email" type="email" value="maria@example.com" autocomplete="email">
+          <div class="btnrow">
+            <button class="btn" id="otp-send-btn" onclick="sendOtp()">Send my code</button>
+          </div>
+          <p class="meta" style="margin-top:14px;">We email a six-digit code. It expires in five minutes.</p>
+        </div>
+      </div>
+
+      <div class="state" id="otp-verify">
+        <div class="card">
+          <p style="margin:0 0 12px;">Code sent to <b>maria@example.com</b>. In this demo the code is:</p>
+          <div class="codebox"><span class="codenums">482916</span></div>
+          <label class="flabel" for="otp-code">Enter the code</label>
+          <input class="finput" id="otp-code" type="text" inputmode="numeric" value="482916" autocomplete="one-time-code">
+          <div class="btnrow">
+            <button class="btn" id="otp-verify-btn" onclick="verifyOtp()">Verify</button>
+            <button class="quiet" onclick="resetOtp()">Use a different email</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="state" id="otp-done">
+        <div class="softband">
+          <h2>Email verified</h2>
+          <p>maria@example.com is now your Vensura identity. <span id="arrival-note">Arrival route: direct on Vensura.</span></p>
+        </div>
+        <div class="btnrow">
+          <button class="btn" onclick="go('s-pay',3)">Continue to the guidance</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 3 · PAY · OPTION SET ============ -->
+    <section class="screen" id="s-pay">
+      <p class="eyebrow">Step 3 &middot; The guided guidance &middot; $149.00</p>
+      <h1>The guidance is $149.00. Let SURA help you choose how to pay it.</h1>
+      <div class="sura">
+        <div class="who"><span class="name">SURA</span><span class="role">Assurative guidance &middot; embedded</span></div>
+        <div class="bubble s"><p>The $149.00 buys my guidance: I set up your onboarding, walk your KYC to completion and verification, and then guide your talent path. One thing first: <b>your agent stays yours</b>. On your side, it may turn your voice into text before anything reaches me &mdash; this flow itself is text only, no streaming voice &mdash; and it works with me here in the flow: your agent and SURA together, so this stays fluid. Now let me help you choose how to pay &mdash; two quick questions:</p></div>
+        <div class="qa">
+          <p class="q">1 &middot; What are you holding?</p>
+          <div class="pills" role="radiogroup" aria-label="What are you holding">
+            <button class="pill sel" id="hold-usdc" role="radio" aria-checked="true" onclick="pickHold('usdc')">USDC on Solana</button>
+            <button class="pill" id="hold-other" role="radio" aria-checked="false" onclick="pickHold('other')">Another coin or stablecoin</button>
+            <button class="pill" id="hold-none" role="radio" aria-checked="false" onclick="pickHold('none')">Nothing set up yet</button>
+          </div>
+          <p class="q">2 &middot; Who should make the payment?</p>
+          <div class="pills" role="radiogroup" aria-label="Who makes the payment">
+            <button class="pill sel" id="payer-agent" role="radio" aria-checked="true" onclick="pickPayer('agent')">My agent</button>
+            <button class="pill" id="payer-self" role="radio" aria-checked="false" onclick="pickPayer('self')">I&rsquo;ll pay it myself</button>
+          </div>
+        </div>
+        <div class="reco" style="margin:0;">
+          <span class="rtag">SURA RECOMMENDS</span>
+          <p id="reco-text">You hold USDC on Solana and your agent can pay &mdash; take the default: <b>Pay.sh</b>. Your agent pays in-flow. No swap, no extra gas, no handling fee.</p>
+        </div>
+      </div>
+      <div class="feenote">
+        <span class="rtag">THE FEE RULE</span>
+        <p>Settling in <b>USDC on Solana</b> &mdash; by either rail, Pay.sh or NEAR Intents &mdash; carries <b>no handling fee</b>. Settling in any other stablecoin or on any other chain carries an <b>additional handling fee &mdash; amount to be set</b>.</p>
+      </div>
+      <div class="choices" role="radiogroup" aria-label="Payment options">
+        <button class="choice sel" id="opt-paysh" role="radio" aria-checked="true" onclick="pickPay('paysh')">
+          <span class="tag">DEFAULT &middot; EASIEST</span>
+          <h3>Pay.sh &mdash; your agent pays on Solana</h3>
+          <p>The route for the crypto native. Holding USDC on Solana? Just pay: SURA sets up x402 with your agent, and it pays the $149.00 in USDC on Solana, in-flow &mdash; no swap, no extra gas, no handling fee, no manual checkout step.</p>
+        </button>
+        <button class="choice" id="opt-near" role="radio" aria-checked="false" onclick="pickPay('near')">
+          <span class="tag">SWAPS &middot; YOUR OWN AGENT</span>
+          <h3>NEAR Intents &mdash; through OpenBot</h3>
+          <p>For two cases: you hold something else and need a <b>swap</b> into the payment asset &mdash; NEAR Intents swaps it, preferring settlement in USDC on Solana, and Pay.sh or an authorized agentic payment completes it &mdash; or you want <b>your agent to pay</b>. Swaps cost gas, and the gas is yours. You&rsquo;ll need to install <b>OpenBot</b>: it works with Muse, GrokBot, and other AI assistants. And this is a <b>one-time payment</b> &mdash; authorizing this single payment is the expected path; keeping a standing agent is available, but optional.</p>
+        </button>
+        <button class="choice" id="opt-direct" role="radio" aria-checked="false" onclick="pickPay('direct')">
+          <span class="tag">PLAIN &amp; DIRECT</span>
+          <h3>Pay it yourself &mdash; USDC on Solana</h3>
+          <p>No agent setup at all. You send the $149.00 in USDC on Solana from your own wallet, and the flow confirms it. Settling in USDC on Solana: no handling fee.</p>
+        </button>
+        <button class="choice" id="opt-ext" role="radio" aria-checked="false" onclick="pickPay('ext')">
+          <span class="tag">FURTHER OPTIONS &middot; IF NEEDED</span>
+          <h3>Other stablecoins &mdash; through NEAR Intents</h3>
+          <p>If we have to: <b>USDC on Base</b> &middot; <b>USDG on Robinhood Chain</b> &middot; <b>CASH on Tempo</b> &mdash; each settled through NEAR Intents. Each carries the <b>additional handling fee &mdash; amount to be set</b>.</p>
+        </button>
+      </div>
+      <div class="btnrow">
+        <button class="btn" id="pay-continue" onclick="startPayFlow()">Continue with Pay.sh</button>
+      </div>
+      <p class="meta" style="margin-top:14px;">Whichever you choose: $149.00, paid once, before the guided KYC &mdash; because the guidance is what the $149 buys.</p>
+    </section>
+
+    <!-- ============ SCREEN 4 · PAY · THE FLOW ============ -->
+    <section class="screen" id="s-payflow">
+      <p class="eyebrow">Step 3 &middot; Payment &middot; <span id="payflow-rail-name">Pay.sh</span></p>
+
+      <!-- ——— Pay.sh sub-flow ——— -->
+      <div class="state" id="flow-paysh">
+        <div class="state on" id="ps-setup">
+          <h1>SURA sets up x402 with your agent.</h1>
+          <p class="lede">No checkout page, no card form. SURA configures your agent to answer payment challenges itself, inside the flow:</p>
+          <div class="card">
+            <ul class="check">
+              <li class="done">Your established Solana wallet is recognised <span class="st">Done</span></li>
+              <li class="done">x402 enabled for your agent, set up by SURA guidance <span class="st">Done</span></li>
+              <li class="done">Scope: this one charge &mdash; $149.00 USDC <span class="st">Done</span></li>
+            </ul>
+          </div>
+          <div class="btnrow">
+            <button class="btn" onclick="showState('ps-setup','ps-challenge')">Ask for the guided guidance</button>
+          </div>
+        </div>
+        <div class="state" id="ps-challenge">
+          <h1>Your agent meets the 402 &mdash; and pays it.</h1>
+          <p class="lede">The guidance resource answers with a payment challenge. Your agent reads the quote and pays from your wallet; you never see a checkout.</p>
+          <div class="quote">
+            <span class="mono">POST /v1/sura/guidance/guided-call</span><br>
+            <b>402 Payment Required</b> &middot; scheme <b>x402-exact</b><br>
+            Amount <b>$149.00 USDC</b> &middot; Network <b>Solana</b> &middot; Asset <b>USDC</b>
+          </div>
+          <div class="btnrow">
+            <button class="btn" id="ps-pay-btn" onclick="showState('ps-challenge','ps-paid')">Let your agent pay</button>
+          </div>
+        </div>
+        <div class="state" id="ps-paid">
+          <div class="softband">
+            <h2>Paid &mdash; $149.00 USDC on Solana</h2>
+            <p>Your agent presented its payment proof (<span class="mono">PAYMENT-SIGNATURE</span>), the gateway verified it, and the charge settled on Solana. The manual payment hurdle never appeared.</p>
+          </div>
+          <div class="btnrow">
+            <button class="btn" onclick="go('s-kyc',4)">Continue &mdash; SURA starts your KYC</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ——— NEAR Intents sub-flow ——— -->
+      <div class="state" id="flow-near">
+        <div class="state on" id="nr-setup">
+          <h1>SURA helps you set up your own agent.</h1>
+          <p class="lede">Your agent pays through NEAR Intents from a wallet you control in OpenBot &mdash; install OpenBot first: it works with Muse, GrokBot, and other AI assistants. Setup is three things &mdash; wallet, policy, limits:</p>
+          <div class="card" id="ref-panel">
+            <p class="eyebrow">SURA suggests</p>
+            <h3>Don&rsquo;t have an agent yet? Set one up.</h3>
+            <p style="margin:0 0 14px;">If you don&rsquo;t already have an AI assistant, choose one here. OpenBot is listed first because it is the one this NEAR Intents flow works with; the rest are here on the same terms. Choosing one attaches our referral code to your selection at that moment.</p>
+            <label class="flabel" for="ref-select">Choose an assistant</label>
+            <select class="fselect" id="ref-select" onchange="pickRef()">
+              <option value="" selected disabled>Choose an assistant&hellip;</option>
+              <option value="openbot">OpenBot &mdash; the one this flow works with</option>
+              <option value="muse">Meta&rsquo;s Muse</option>
+              <option value="grokbot">GrokBot</option>
+              <option value="other">Another AI assistant &mdash; your own</option>
+            </select>
+            <div class="btnrow">
+              <button class="btn" id="ref-setup-btn" disabled onclick="bindRef()">Set up</button>
+            </div>
+            <div class="state" id="ref-noted" style="margin-top:16px;">
+              <div class="quote" style="margin:0 0 10px;">
+                Mock setup link &mdash; <span class="mono" id="ref-link"></span><br>
+                Referral code attached: <b id="ref-code"></b>
+              </div>
+              <p style="margin:0;" id="ref-note"></p>
+            </div>
+            <p class="meta" style="margin-top:14px;">Disclosure: UZEmarkets may earn a referral fee from the provider when you set up through a link here. It costs you nothing extra, and it does not change SURA&rsquo;s recommendation &mdash; SURA recommends on your situation alone.</p>
+          </div>
+          <div class="card">
+            <ul class="check">
+              <li class="done">OpenBot wallet created (Server settings &rarr; Vault &rarr; Crypto), passkey set, backup checked <span class="st">Done</span></li>
+              <li class="done">Policy signed by you: your agent may pay Vensura, under your rules <span class="st">Done</span></li>
+              <li class="done">Grant issued to your agent &mdash; it never holds your keys <span class="st">Done</span></li>
+              <li class="done">Settlement asset: USDC on Solana (preferred) &mdash; settling there carries no handling fee <span class="st">Set</span></li>
+              <li id="nr-limit-row">Daily budget: <b>$25</b> (the OpenBot default) &mdash; below the $149.00 charge <span class="st">Action needed</span></li>
+            </ul>
+            <div class="btnrow">
+              <button class="btn secondary" id="nr-raise-btn" onclick="fixLimit('raise')">Raise daily budget to $200</button>
+              <button class="btn secondary" id="nr-allow-btn" onclick="fixLimit('allow')">Always allow Vensura ($150/day)</button>
+            </div>
+            <p class="meta" id="nr-limit-note" style="margin-top:12px;">The $149.00 cannot move until the limit covers it &mdash; the agent is refused by your own policy first. Choose either fix.</p>
+            <p class="meta" style="margin-top:8px;">This $149.00 is a one-time payment. The expected path is authorizing this single payment &mdash; keeping a standing agent set up to pay is available, but optional, not the norm.</p>
+          </div>
+          <div class="btnrow">
+            <button class="btn" id="nr-setup-continue" disabled onclick="showState('nr-setup','nr-card')">Continue</button>
+          </div>
+        </div>
+        <div class="state" id="nr-card">
+          <h1>Your agent asks. You approve in chat.</h1>
+          <p class="lede">The charge reaches your agent, and OpenBot brings you the payment card &mdash; amount, site, and what it is for:</p>
+          <div class="paycard">
+            <p class="site">OpenBot &middot; Payment request</p>
+            <p style="margin:0 0 4px;"><span class="amount">$149.00</span></p>
+            <ul class="facts">
+              <li><b>Site:</b> Vensura</li>
+              <li><b>For:</b> SURA guided guidance &mdash; onboarding, guided KYC, talent path</li>
+              <li><b>Via:</b> NEAR Intents, from your agent&rsquo;s wallet</li>
+              <li><b>Settles as:</b> USDC on Solana (preferred) &mdash; no handling fee</li>
+            </ul>
+            <div class="btnrow">
+              <button class="btn" onclick="showState('nr-card','nr-passkey')">Approve</button>
+              <button class="btn secondary" onclick="showState('nr-card','nr-rejected')">Reject</button>
+            </div>
+          </div>
+        </div>
+        <div class="state" id="nr-rejected">
+          <div class="card">
+            <h2>Payment rejected &mdash; nothing was charged.</h2>
+            <p style="margin:0;">Your agent stops here. The guidance can be paid whenever you are ready, on any of the three options.</p>
+            <div class="btnrow">
+              <button class="btn" onclick="backToPayOptions()">Back to the payment options</button>
+            </div>
+          </div>
+        </div>
+        <div class="state" id="nr-passkey">
+          <h1>OpenBot asks for your passkey.</h1>
+          <p class="lede">Approving signs with the passkey you created at setup &mdash; in the browser, never shared with the agent.</p>
+          <div class="btnrow">
+            <button class="btn" onclick="showState('nr-passkey','nr-paid')">Sign with passkey</button>
+          </div>
+        </div>
+        <div class="state" id="nr-paid">
+          <div class="paycard">
+            <p class="site">OpenBot &middot; Payment request</p>
+            <p style="margin:0 0 4px;"><span class="amount">$149.00</span> &middot; <b>Paid</b></p>
+            <p class="meta" style="margin:0;">Vensura &middot; SURA guided guidance &middot; settled through NEAR Intents in USDC on Solana, under your policy and limits &mdash; no handling fee. The card stays in your chat.</p>
+          </div>
+          <div class="btnrow">
+            <button class="btn" onclick="go('s-kyc',4)">Continue &mdash; SURA starts your KYC</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ——— Direct sub-flow ——— -->
+      <div class="state" id="flow-direct">
+        <div class="state on" id="dr-send">
+          <h1>Pay it yourself &mdash; $149.00 in USDC on Solana.</h1>
+          <p class="lede">The plain option: no agent, no setup. Send exactly:</p>
+          <div class="quote">
+            Amount <b>$149.00</b> &middot; Asset <b>USDC</b> &middot; Network <b>Solana</b><br>
+            To <b>vensura-payments (mock destination)</b>
+          </div>
+          <div class="btnrow">
+            <button class="btn" onclick="showState('dr-send','dr-paid')">I&rsquo;ve sent it</button>
+          </div>
+          <p class="meta" style="margin-top:12px;">In this demo nothing is sent &mdash; the button stands in for your wallet transfer.</p>
+        </div>
+        <div class="state" id="dr-paid">
+          <div class="softband">
+            <h2>Confirmed on Solana &mdash; $149.00 received</h2>
+            <p>The flow watched the Solana network, matched your transfer to this session, and marked the guidance paid.</p>
+          </div>
+          <div class="btnrow">
+            <button class="btn" onclick="go('s-kyc',4)">Continue &mdash; SURA starts your KYC</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ——— Further options sub-flow (through NEAR Intents) ——— -->
+      <div class="state" id="flow-ext">
+        <div class="state on" id="ext-pick">
+          <h1>A further option &mdash; settled through NEAR Intents.</h1>
+          <p class="lede">If we have to, SURA can settle the $149.00 in one of these instead. Each carries the <b>additional handling fee &mdash; amount to be set</b>; if a swap is needed to reach the asset, the swap&rsquo;s gas is yours.</p>
+          <div class="pills" role="radiogroup" aria-label="Settlement asset">
+            <button class="pill" id="ext-base" role="radio" aria-checked="false" onclick="pickExt('USDC on Base')">USDC on Base</button>
+            <button class="pill" id="ext-robinhood" role="radio" aria-checked="false" onclick="pickExt('USDG on Robinhood Chain')">USDG on Robinhood Chain</button>
+            <button class="pill" id="ext-tempo" role="radio" aria-checked="false" onclick="pickExt('CASH on Tempo')">CASH on Tempo</button>
+          </div>
+          <div class="btnrow">
+            <button class="btn" id="ext-authorize" disabled onclick="showState('ext-pick','ext-paid')">Authorize this one-time payment</button>
+          </div>
+          <p class="meta" style="margin-top:12px;">One-time authorization, through NEAR Intents &mdash; no standing agent required. Prefer no handling fee? Settling in USDC on Solana, on either rail, carries none.</p>
+        </div>
+        <div class="state" id="ext-paid">
+          <div class="softband">
+            <h2>Paid &mdash; $149.00 + handling fee (amount to be set)</h2>
+            <p>Settled through NEAR Intents in <b id="ext-asset-name">USDC on Base</b>, under your one-time authorization. The guidance is paid and your onboarding is open.</p>
+          </div>
+          <div class="btnrow">
+            <button class="btn" onclick="go('s-kyc',4)">Continue &mdash; SURA starts your KYC</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 5 · GUIDED KYC ============ -->
+    <section class="screen" id="s-kyc">
+      <p class="eyebrow">Step 4 &middot; Guided KYC &middot; SURA walks it with you</p>
+      <h1>Paid. Now SURA helps you complete your KYC.</h1>
+      <p class="lede">This is what the $149 bought: the SURA agent guides your identity verification step by step, to completion &mdash; you are never left alone with a form.</p>
+      <div class="sura">
+        <div class="who"><span class="name">SURA</span><span class="role">Assurative guidance &middot; embedded</span></div>
+        <div class="bubble s"><p>We&rsquo;ll do this together, one item at a time. First, your passport or national ID &mdash; I&rsquo;ll check the photo quality before anything is submitted.</p></div>
+      </div>
+      <div class="card">
+        <ul class="check" id="kyc-list">
+          <li id="kyc-1">Passport or national ID <span class="st">Next</span></li>
+          <li id="kyc-2">Liveness check <span class="st">Waiting</span></li>
+          <li id="kyc-3">Address &amp; details confirmed with SURA <span class="st">Waiting</span></li>
+          <li id="kyc-4">Submitted &amp; verified <span class="st">Waiting</span></li>
+        </ul>
+        <div class="btnrow">
+          <button class="btn" id="kyc-btn" onclick="advanceKyc()">Add my ID (mock)</button>
+        </div>
+      </div>
+      <div class="card" id="advisor-card">
+        <h3>Your advisor</h3>
+        <p style="margin:0;" id="advisor-text">Locked until verification. A human advisor joins only after your KYC is verified &mdash; never before.</p>
+      </div>
+      <div class="state" id="kyc-done">
+        <div class="softband">
+          <h2>Verified</h2>
+          <p>Your KYC is complete and verified, guided end to end by SURA. Your advisor is now available &mdash; and your talent path is open.</p>
+        </div>
+        <div class="btnrow">
+          <button class="btn" onclick="go('s-journey',5)">Continue to your talent path</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 6 · TALENT JOURNEY ============ -->
+    <section class="screen" id="s-journey">
+      <p class="eyebrow">Step 5 &middot; The talent journey</p>
+      <h1>Verified. Your talent path opens.</h1>
+      <p class="lede">With identity verified, SURA guides the talent side &mdash; in this order:</p>
+      <div class="card">
+        <p class="eyebrow">First</p>
+        <h2>Worker engagement</h2>
+        <p style="margin:0;">You tell SURA how you work &mdash; your trade, your experience, where you can go. SURA shapes your talent profile with you: in this demo, data-center cooling, six years, open to US placement.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Then</p>
+        <h2>Talent sources, shared with you</h2>
+        <p style="margin:0;">SURA shares the talent sources matched to your trade &mdash; the openings, programs, and channels your profile qualifies for &mdash; and keeps them current as new sources land.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Then</p>
+        <h2>Immigration services &mdash; connecting you with employers</h2>
+        <p style="margin:0;">SURA connects you with employers on the demand side, and with the immigration services that move with the job &mdash; the advisory affiliates, matched by seat, language, and team, who carry the visa and residency path alongside the offer.</p>
+      </div>
+      <div class="softband">
+        <h2>That is the whole flow</h2>
+        <p>Arrive (two doors) &rarr; personal-email OTP &rarr; $149.00 paid the way SURA helped you choose &mdash; Pay.sh by default, settled in USDC on Solana with no handling fee &mdash; &rarr; KYC completed and verified with SURA&rsquo;s help &rarr; the talent journey, with your advisor in only after verification.</p>
+        <div class="btnrow" style="justify-content:center;">
+          <button class="btn" onclick="location.reload()">Run the demo again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band">
+    <span class="wordmark"><img class="wm-swoop" src="swoop.png" alt=""><span class="uze">UZE</span>markets</span>
+    <div class="svc">Vensura &middot; SURA guidance &middot; Assurative</div>
+    <div class="note">Demo surface &mdash; a mock of the flow, in the house design system. Nothing here sends, stores, or charges.</div>
+  </footer>
+</div>
+
+<script>
+  var entry = null, payChoice = 'paysh', kycStep = 0;
+  var holding = 'usdc', payer = 'agent', extAsset = null;
+
+  function setSteps(n){
+    document.querySelectorAll('#stepsbar .step').forEach(function(el){
+      var s = parseInt(el.getAttribute('data-step'),10);
+      el.classList.toggle('on', s === n);
+      el.classList.toggle('done', s < n);
+    });
+  }
+  function go(id, step){
+    document.querySelectorAll('.screen').forEach(function(el){ el.classList.remove('on'); });
+    document.getElementById(id).classList.add('on');
+    setSteps(step);
+    window.scrollTo(0,0);
+  }
+  function showState(hideId, showId){
+    document.getElementById(hideId).classList.remove('on');
+    document.getElementById(showId).classList.add('on');
+    window.scrollTo(0,0);
+  }
+  function pickDoor(d){
+    entry = d;
+    document.getElementById('door-app').classList.toggle('sel', d === 'app');
+    document.getElementById('door-direct').classList.toggle('sel', d === 'direct');
+    document.getElementById('triage').classList.toggle('on', d === 'app');
+    document.getElementById('arrival-note').textContent = d === 'app'
+      ? 'Arrival route: handed off from UZEmarkets, where SURA determined a foreign non-entity owner.'
+      : 'Arrival route: direct on Vensura (SEO / GEO).';
+    document.getElementById('arrive-continue').disabled = false;
+  }
+  function sendOtp(){
+    document.getElementById('otp-send').classList.remove('on');
+    document.getElementById('otp-verify').classList.add('on');
+  }
+  function resetOtp(){
+    document.getElementById('otp-verify').classList.remove('on');
+    document.getElementById('otp-done').classList.remove('on');
+    document.getElementById('otp-send').classList.add('on');
+  }
+  function verifyOtp(){
+    document.getElementById('otp-verify').classList.remove('on');
+    document.getElementById('otp-done').classList.add('on');
+  }
+  function pickPay(p){
+    payChoice = p;
+    ['paysh','near','direct','ext'].forEach(function(k){
+      var el = document.getElementById('opt-' + k);
+      el.classList.toggle('sel', k === p);
+      el.setAttribute('aria-checked', k === p ? 'true' : 'false');
+    });
+    document.getElementById('pay-continue').textContent =
+      p === 'paysh' ? 'Continue with Pay.sh' :
+      p === 'near'  ? 'Continue with NEAR Intents' :
+      p === 'ext'   ? 'Continue with a further option' : 'Continue — pay it myself';
+  }
+  function pickHold(h){
+    holding = h;
+    ['usdc','other','none'].forEach(function(k){
+      var el = document.getElementById('hold-' + k);
+      el.classList.toggle('sel', k === h);
+      el.setAttribute('aria-checked', k === h ? 'true' : 'false');
+    });
+    updateReco();
+  }
+  function pickPayer(w){
+    payer = w;
+    ['agent','self'].forEach(function(k){
+      var el = document.getElementById('payer-' + k);
+      el.classList.toggle('sel', k === w);
+      el.setAttribute('aria-checked', k === w ? 'true' : 'false');
+    });
+    updateReco();
+  }
+  function updateReco(){
+    var reco, text;
+    if (holding === 'other'){
+      reco = 'near';
+      text = 'You hold something else — take the <b>NEAR Intents</b> route: it swaps what you hold into the payment asset, preferring <b>USDC on Solana</b>, and Pay.sh or your agent&rsquo;s authorized payment completes it. The swap costs gas, and the gas is yours. Settle in USDC on Solana and there is still <b>no handling fee</b>.';
+    } else if (payer === 'self'){
+      reco = 'direct';
+      text = holding === 'none'
+        ? 'Paying yourself, starting from nothing set up — take the <b>plain route</b> once you hold USDC on Solana: send the $149.00 from your own wallet. No agent setup, no handling fee.'
+        : 'Paying yourself — take the <b>plain route</b>: send the $149.00 in USDC on Solana from your own wallet. No agent setup, no handling fee.';
+    } else {
+      reco = 'paysh';
+      text = holding === 'none'
+        ? 'Nothing set up yet — start with the <b>default</b> anyway: SURA helps you get USDC on Solana and sets up x402 with your agent, so it pays in-flow. No swap, no handling fee.'
+        : 'You hold USDC on Solana and your agent can pay — take the default: <b>Pay.sh</b>. Your agent pays in-flow. No swap, no extra gas, no handling fee.';
+    }
+    document.getElementById('reco-text').innerHTML = text;
+    pickPay(reco);
+  }
+  function pickExt(asset){
+    extAsset = asset;
+    var ids = {'USDC on Base':'ext-base','USDG on Robinhood Chain':'ext-robinhood','CASH on Tempo':'ext-tempo'};
+    Object.keys(ids).forEach(function(k){
+      var el = document.getElementById(ids[k]);
+      el.classList.toggle('sel', k === asset);
+      el.setAttribute('aria-checked', k === asset ? 'true' : 'false');
+    });
+    document.getElementById('ext-asset-name').textContent = asset;
+    document.getElementById('ext-authorize').disabled = false;
+  }
+  var refChoice = null;
+  var refData = {
+    openbot: { label: 'OpenBot', pays: 'OpenBot', code: 'UZE-VENSURA-OB',
+      link: 'openbot (mock) / setup?ref=UZE-VENSURA-OB' },
+    muse: { label: 'Meta&rsquo;s Muse', pays: 'Meta&rsquo;s Muse', code: 'UZE-VENSURA-MUSE',
+      link: 'muse (mock) / setup?ref=UZE-VENSURA-MUSE' },
+    grokbot: { label: 'GrokBot', pays: 'GrokBot', code: 'UZE-VENSURA-GROK',
+      link: 'grokbot (mock) / setup?ref=UZE-VENSURA-GROK' },
+    other: { label: 'your own assistant', pays: 'that provider', code: 'UZE-VENSURA-REF',
+      link: 'your assistant (mock) / setup?ref=UZE-VENSURA-REF' }
+  };
+  function pickRef(){
+    var v = document.getElementById('ref-select').value;
+    refChoice = v || null;
+    document.getElementById('ref-setup-btn').disabled = !refChoice;
+    document.getElementById('ref-noted').classList.remove('on');
+  }
+  function bindRef(){
+    if (!refChoice) return;
+    var d = refData[refChoice];
+    document.getElementById('ref-link').textContent = d.link;
+    document.getElementById('ref-code').textContent = d.code;
+    document.getElementById('ref-note').innerHTML =
+      'Referral noted &mdash; <b>individual talent user</b>. Our referral code is attached to your ' +
+      d.label + ' selection, from the moment you chose it. We are paid <b>if and when you start a ' +
+      'subscription</b> with ' + d.pays + ' &mdash; on the provider&rsquo;s terms. ' +
+      '<span style="color:var(--muted)">(Mock &mdash; nothing is recorded or sent.)</span>';
+    document.getElementById('ref-noted').classList.add('on');
+  }
+  function startPayFlow(){
+    document.querySelectorAll('.screen').forEach(function(el){ el.classList.remove('on'); });
+    document.getElementById('s-payflow').classList.add('on');
+    setSteps(3);
+    ['paysh','near','direct','ext'].forEach(function(k){
+      document.getElementById('flow-' + k).classList.toggle('on', k === payChoice);
+    });
+    document.getElementById('payflow-rail-name').textContent =
+      payChoice === 'paysh' ? 'Pay.sh (default)' :
+      payChoice === 'near'  ? 'NEAR Intents via OpenBot' :
+      payChoice === 'ext'   ? 'Further options — NEAR Intents' : 'Direct — USDC on Solana';
+    window.scrollTo(0,0);
+  }
+  function backToPayOptions(){
+    go('s-pay', 3);
+    // reset the NEAR sub-flow to its setup state for a clean re-run
+    ['nr-card','nr-rejected','nr-passkey','nr-paid'].forEach(function(id){
+      document.getElementById(id).classList.remove('on');
+    });
+    document.getElementById('nr-setup').classList.add('on');
+    // reset the referral drop-down for a clean re-run
+    var refSel = document.getElementById('ref-select');
+    refSel.selectedIndex = 0;
+    refChoice = null;
+    document.getElementById('ref-setup-btn').disabled = true;
+    document.getElementById('ref-noted').classList.remove('on');
+  }
+  function fixLimit(kind){
+    var row = document.getElementById('nr-limit-row');
+    row.classList.add('done');
+    row.innerHTML = kind === 'raise'
+      ? 'Daily budget raised: <b>$200</b> &mdash; the $149.00 now fits your policy <span class="st">Done</span>'
+      : 'Always allow: Vensura, up to <b>$150/day</b> &mdash; the $149.00 fits the rule <span class="st">Done</span>';
+    document.getElementById('nr-limit-note').textContent =
+      'Limit fixed by you, in your own wallet. Your agent can now ask to pay.';
+    document.getElementById('nr-setup-continue').disabled = false;
+  }
+  var kycLabels = ['Add my ID (mock)', 'Do the liveness check (mock)', 'Confirm my details', 'Submit for verification'];
+  function advanceKyc(){
+    kycStep += 1;
+    var li = document.getElementById('kyc-' + kycStep);
+    if (li){
+      li.classList.add('done');
+      li.querySelector('.st').textContent = 'Done';
+    }
+    var next = document.getElementById('kyc-' + (kycStep + 1));
+    if (next){ next.querySelector('.st').textContent = 'Next'; }
+    var btn = document.getElementById('kyc-btn');
+    if (kycStep >= 4){
+      btn.disabled = true;
+      btn.textContent = 'Verification complete';
+      document.getElementById('advisor-text').innerHTML =
+        '<b>Available now.</b> Your KYC is verified, so your advisor joins from here &mdash; matched by seat, language, and team.';
+      document.getElementById('kyc-done').classList.add('on');
+    } else {
+      btn.textContent = kycLabels[kycStep];
+    }
+  }
+</script>
+</body>
+</html>

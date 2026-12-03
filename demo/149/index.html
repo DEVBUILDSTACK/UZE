@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VENSURA — Mock: the $149.00 guided call, paid by your agent</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --cream:#f5f2ee; --tangerine:#ff6b00; --creamsicle:#FDEEE2;
+    --hairline:#ddd5c9; --muted:#6b655e; --band-muted:#b8b0a4; --white:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.65;}
+  .frame{max-width:880px;margin:0 auto;padding:28px 22px 0;}
+  header.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    padding-bottom:18px;border-bottom:1px solid var(--hairline);}
+  .wordmark{position:relative;font-family:Georgia,'Times New Roman',serif;font-weight:700;
+    font-size:29px;letter-spacing:.06em;white-space:nowrap;color:var(--ink);}
+  .wordmark .wm-swoop{position:absolute;height:.55em;left:-.437em;top:-.185em;}
+  .byline{color:var(--muted);font-size:13px;text-align:right;}
+  .mockband{background:var(--ink);color:var(--white);border-radius:14px;
+    padding:14px 24px;margin:22px 0 0;text-align:center;font-size:14px;font-weight:700;}
+  .mockband span{color:var(--band-muted);font-weight:400;}
+  main{padding:30px 0 10px;}
+  .screen{display:none;}
+  .screen.on{display:block;}
+  .eyebrow{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:29px;line-height:1.2;font-weight:700;margin:0 0 14px;}
+  h2{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;font-weight:700;margin:0 0 10px;}
+  p.lede{font-size:16px;margin:0 0 22px;max-width:56ch;}
+  p.meta{color:var(--muted);font-size:13px;line-height:1.6;}
+  .card{background:var(--white);border:1px solid var(--hairline);border-radius:14px;padding:28px 34px;margin:0 0 18px;}
+  .btn{display:inline-block;background:var(--ink);color:var(--white);border:1px solid var(--ink);
+    border-radius:999px;padding:11px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;}
+  .btn.secondary{background:var(--white);color:var(--ink);}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;}
+  .btnrow{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .quiet{color:var(--muted);text-decoration:underline;text-decoration-color:var(--hairline);
+    text-underline-offset:3px;cursor:pointer;font-size:14px;background:none;border:none;padding:0;font-family:inherit;}
+  .quiet:hover{color:var(--ink);}
+  .choices{display:grid;gap:14px;}
+  .choice{background:var(--white);border:1px solid var(--hairline);border-radius:14px;
+    padding:22px 26px;cursor:pointer;text-align:left;width:100%;font-family:inherit;color:var(--ink);}
+  .choice:hover{border-color:var(--ink);}
+  .choice.sel{border-color:var(--ink);background:var(--creamsicle);}
+  .choice h3{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;margin:0 0 6px;font-weight:700;}
+  .choice p{margin:0;color:var(--muted);font-size:14px;line-height:1.6;}
+  .choice .tag{display:inline-block;border:1px solid var(--tangerine);color:var(--tangerine);
+    border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;margin-bottom:10px;}
+  .softband{background:var(--creamsicle);border-radius:12px;padding:26px 24px;text-align:center;margin:0 0 18px;}
+  .softband h2{margin-bottom:6px;}
+  .softband p{margin:0 auto;max-width:52ch;font-size:14px;line-height:1.6;}
+  .facts{list-style:none;margin:0;padding:0;}
+  .facts li{padding:7px 0 7px 26px;position:relative;font-size:15px;}
+  .facts li::before{content:"—";position:absolute;left:0;color:var(--tangerine);font-weight:800;}
+  .facts li b{font-weight:700;}
+  .quote{background:var(--cream);border:1px solid var(--hairline);border-radius:10px;
+    padding:18px 22px;margin:0 0 18px;font-size:15px;line-height:1.9;}
+  .quote b{font-weight:800;}
+  .amount{font-family:Georgia,'Times New Roman',serif;font-size:29px;font-weight:700;}
+  footer.band{background:var(--ink);color:var(--white);border-radius:14px;padding:20px 34px;margin:34px 0 28px;text-align:center;}
+  footer.band .wordmark{color:var(--white);font-size:21px;}
+  footer.band .svc{color:var(--band-muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;}
+  footer.band .note{color:var(--band-muted);font-size:13px;margin-top:10px;}
+  @media (max-width:620px){
+    .wordmark{font-size:23px;}
+    h1{font-size:23px;}
+    .card{padding:24px 20px;}
+    .byline{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header class="top">
+    <span class="wordmark"><img class="wm-swoop" src="swoop.png" alt="">VENSURA</span>
+    <span class="byline">VEN PR&sup2; &middot; agentic payments mock</span>
+  </header>
+
+  <div class="mockband">MOCK &mdash; sandbox walkthrough. <span>No real funds move. Nothing sends or stores.</span></div>
+
+  <main>
+    <!-- START -->
+    <section class="screen on" id="m-start">
+      <p class="eyebrow">SURA agentic guidance &middot; the guided call</p>
+      <h1>The guided call is $149.00. Walk how your agent pays it.</h1>
+      <p class="lede">Your identity verification is complete, and your SURA guidance session has reached the guided call &mdash; the step that begins your onboarding. The call is paid once, by your agent, on one of two rails. Walk either one, state by state.</p>
+      <p class="eyebrow">First &mdash; how you arrived</p>
+      <div class="choices" style="margin-bottom:18px;">
+        <button class="choice" id="entry-direct" onclick="pickEntry('direct')">
+          <span class="tag">ENTRY 1 &middot; VENSURA</span>
+          <h3>You start on Vensura</h3>
+          <p>You found Vensura on its own &mdash; through search or discovery &mdash; and arrived at the standalone Vensura surface.</p>
+        </button>
+        <button class="choice" id="entry-handoff" onclick="pickEntry('handoff')">
+          <span class="tag">ENTRY 2 &middot; UZEMARKETS</span>
+          <h3>UZEmarkets guidance routed you here</h3>
+          <p>You started inside the UZEmarkets flow. SURA agentic guidance determined you are a foreign non-entity owner, and routed you into the Vensura flow &mdash; same flow, second door.</p>
+        </button>
+      </div>
+      <div class="card">
+        <ul class="facts">
+          <li><b>Service:</b> SURA agentic guidance &mdash; the guided call</li>
+          <li><b>Price:</b> $149.00, paid once</li>
+          <li><b>What it unlocks:</b> onboarding initiated &rarr; SURA guidance walks your talent path: worker engagement &rarr; the talent sources shared with you &rarr; immigration services, connecting you with employers</li>
+        </ul>
+      </div>
+      <p class="eyebrow">Then &mdash; choose your rail</p>
+      <div class="choices">
+        <button class="choice" onclick="startRail('A')">
+          <span class="tag">RAIL A &middot; PAY.SH</span>
+          <h3>Pay with your Solana wallet</h3>
+          <p>USDC on Solana, per request, through Pay.sh (x402). Your established wallet pays; your agent never receives your private key.</p>
+        </button>
+        <button class="choice" onclick="startRail('B')">
+          <span class="tag">RAIL B &middot; OPENBOT</span>
+          <h3>Pay through your own Bot</h3>
+          <p>Your Bot pays from its NEAR Intents wallet in OpenBot. You approve the payment card in chat &mdash; and you set the limits.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- RAIL A · STEP 1 -->
+    <section class="screen" id="m-a1">
+      <p class="eyebrow">Rail A &middot; Pay.sh &middot; step 1 of 5</p>
+      <h1>Your session reaches the guided-call step.</h1>
+      <div class="card">
+        <ul class="facts">
+          <li><b>Session:</b> SURA agentic guidance</li>
+          <li><b>Identity:</b> KYC verified</li>
+          <li><b>Next step:</b> the guided call &mdash; $149.00</li>
+          <li><b>Asset / chain:</b> USDC on Solana</li>
+        </ul>
+        <div class="btnrow">
+          <button class="btn" onclick="go('m-a2')">Request the guided call</button>
+          <button class="quiet" onclick="go('m-start')">Back</button>
+        </div>
+      </div>
+      <p class="meta">MOCK &mdash; sandbox. Nothing is requested from any real endpoint.</p>
+    </section>
+
+    <!-- RAIL A · STEP 2 -->
+    <section class="screen" id="m-a2">
+      <p class="eyebrow">Rail A &middot; Pay.sh &middot; step 2 of 5</p>
+      <h1>The endpoint answers: payment required.</h1>
+      <p class="lede">A plain request gets an HTTP 402 challenge with the exact price. Nothing has been charged &mdash; this is the quote your agent pays against.</p>
+      <div class="quote">
+        <b>402 Payment Required</b><br>
+        PAYMENT-REQUIRED &middot; scheme: x402-exact<br>
+        Amount: <b>149.00 USDC</b><br>
+        Network: Solana<br>
+        Resource: SURA agentic guidance &mdash; guided call
+      </div>
+      <div class="btnrow">
+        <button class="btn" onclick="go('m-a3')">Continue to payment</button>
+        <button class="quiet" onclick="go('m-a1')">Back</button>
+      </div>
+    </section>
+
+    <!-- RAIL A · STEP 3 -->
+    <section class="screen" id="m-a3">
+      <p class="eyebrow">Rail A &middot; Pay.sh &middot; step 3 of 5</p>
+      <h1>Your agent pays from your Solana wallet.</h1>
+      <div class="card">
+        <ul class="facts">
+          <li><b>Payer:</b> your established Solana wallet, through Pay</li>
+          <li><b>Amount shown before paying:</b> <span class="amount">$149.00</span> USDC</li>
+          <li><b>Keys:</b> your agent never receives your private key</li>
+          <li><b>Refusal:</b> rejecting the approval stops the request &mdash; nothing is charged</li>
+        </ul>
+        <div class="btnrow">
+          <button class="btn" onclick="go('m-a4')">Approve $149.00 USDC (mock)</button>
+          <button class="quiet" onclick="go('m-a2')">Back</button>
+        </div>
+      </div>
+      <p class="meta">MOCK &mdash; sandbox wallet only. No real funds move.</p>
+    </section>
+
+    <!-- RAIL A · STEP 4 -->
+    <section class="screen" id="m-a4">
+      <p class="eyebrow">Rail A &middot; Pay.sh &middot; step 4 of 5</p>
+      <h1>The payment proof is verified.</h1>
+      <p class="lede">Pay retries the request with the proof attached, and the endpoint answers with the result and a receipt.</p>
+      <div class="quote">
+        PAYMENT-SIGNATURE attached &middot; request retried<br>
+        PAYMENT-RESPONSE &middot; receipt issued<br>
+        Settled: <b>149.00 USDC on Solana</b>
+      </div>
+      <div class="btnrow">
+        <button class="btn" onclick="finishRail('A')">See what unlocks</button>
+        <button class="quiet" onclick="go('m-a3')">Back</button>
+      </div>
+    </section>
+
+    <!-- RAIL B · STEP 1 -->
+    <section class="screen" id="m-b1">
+      <p class="eyebrow">Rail B &middot; OpenBot &middot; step 1 of 6</p>
+      <h1>Your Bot reaches the same charge.</h1>
+      <div class="card">
+        <ul class="facts">
+          <li><b>Bot:</b> your own agent, running in OpenBot</li>
+          <li><b>Wallet:</b> its NEAR Intents wallet in OpenBot (Vault &rarr; Crypto)</li>
+          <li><b>Funded with:</b> USDC on NEAR &mdash; the wallet's default deposit</li>
+          <li><b>Charge:</b> $149.00 &mdash; Vensura guided call</li>
+        </ul>
+        <div class="btnrow">
+          <button class="btn" onclick="go('m-b2')">Let the Bot request payment</button>
+          <button class="quiet" onclick="go('m-start')">Back</button>
+        </div>
+      </div>
+      <p class="meta">MOCK &mdash; the real Agent API is in beta on mainnet and uses real funds. This walkthrough moves none.</p>
+    </section>
+
+    <!-- RAIL B · STEP 2 · THE LIMIT -->
+    <section class="screen" id="m-b2">
+      <p class="eyebrow">Rail B &middot; OpenBot &middot; step 2 of 6</p>
+      <h1>First, the limit check &mdash; and it stops here.</h1>
+      <p class="lede">The wallet's default daily budget is $25 for the whole wallet. The guided call is $149.00. The payment cannot proceed until you raise the limit &mdash; the mock does not wave this through, and neither does the real wallet.</p>
+      <div class="quote">
+        Charge: <b>$149.00</b><br>
+        Wallet daily budget: <b>$25.00</b> (default)<br>
+        Result: <b>over the daily budget &mdash; owner action required</b>
+      </div>
+      <div class="choices">
+        <button class="choice" id="lim-raise" onclick="pickLimit('raise')">
+          <span class="tag">OPTION 1 &middot; VAULT</span>
+          <h3>Raise the daily budget</h3>
+          <p>Set the wallet's daily budget to $200 in Vault. Every agent on the wallet shares the higher budget.</p>
+        </button>
+        <button class="choice" id="lim-allow" onclick="pickLimit('allow')">
+          <span class="tag">OPTION 2 &middot; ALWAYS ALLOW</span>
+          <h3>Always allow Vensura, capped</h3>
+          <p>An Always allow rule for the Vensura site and recipient, with its own daily limit of $150 &mdash; enough for the call, nothing beyond it.</p>
+        </button>
+      </div>
+      <p class="meta" id="limit-note" style="margin-top:14px;display:none;"></p>
+      <div class="btnrow">
+        <button class="btn" id="limit-continue" disabled onclick="go('m-b3')">Continue to the payment card</button>
+        <button class="quiet" onclick="go('m-b1')">Back</button>
+      </div>
+    </section>
+
+    <!-- RAIL B · STEP 3 · THE CARD -->
+    <section class="screen" id="m-b3">
+      <p class="eyebrow">Rail B &middot; OpenBot &middot; step 3 of 6</p>
+      <h1>A payment card appears in your OpenBot chat.</h1>
+      <div class="card">
+        <p class="eyebrow">Payment requested by your Bot</p>
+        <ul class="facts">
+          <li><b>Site:</b> Vensura</li>
+          <li><b>Amount:</b> <span class="amount">$149.00</span></li>
+          <li><b>Reason:</b> Vensura guided call &mdash; SURA agentic guidance</li>
+        </ul>
+        <div class="btnrow">
+          <button class="btn" onclick="go('m-b4')">Approve</button>
+          <button class="btn secondary" onclick="go('m-breject')">Reject</button>
+        </div>
+      </div>
+      <p class="meta">MOCK &mdash; the card is a picture of the real one. Approving here signs nothing.</p>
+    </section>
+
+    <!-- RAIL B · REJECTED -->
+    <section class="screen" id="m-breject">
+      <p class="eyebrow">Rail B &middot; OpenBot &middot; rejected</p>
+      <h1>Rejected. The request stops.</h1>
+      <div class="card">
+        <ul class="facts">
+          <li><b>Card:</b> Vensura &middot; $149.00 &middot; guided call</li>
+          <li><b>Outcome:</b> rejected by the owner &mdash; nothing submitted, nothing charged</li>
+          <li><b>The card stays</b> in the conversation, marked rejected</li>
+        </ul>
+        <div class="btnrow">
+          <button class="btn" onclick="go('m-b3')">Back to the card</button>
+          <button class="quiet" onclick="restart()">Start over</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RAIL B · STEP 4 · PASSKEY -->
+    <section class="screen" id="m-b4">
+      <p class="eyebrow">Rail B &middot; OpenBot &middot; step 4 of 6</p>
+      <h1>OpenBot asks for your passkey.</h1>
+      <p class="lede">Approving a payment is a wallet action, so you sign it with the passkey you created at setup &mdash; in the browser, on your own device.</p>
+      <div class="card">
+        <ul class="facts">
+          <li><b>Signing:</b> your passkey &mdash; the same one that guards the wallet</li>
+          <li><b>Backup:</b> checked at setup, before funds were added</li>
+        </ul>
+        <div class="btnrow">
+          <button class="btn" onclick="go('m-b5')">Sign with passkey (mock)</button>
+          <button class="quiet" onclick="go('m-b3')">Back</button>
+        </div>
+      </div>
+      <p class="meta">MOCK &mdash; no passkey is requested or used here.</p>
+    </section>
+
+    <!-- RAIL B · STEP 5 · PROCESSING -->
+    <section class="screen" id="m-b5">
+      <p class="eyebrow">Rail B &middot; OpenBot &middot; step 5 of 6</p>
+      <h1>The card updates as the payment processes.</h1>
+      <div class="quote">
+        Card: Vensura &middot; $149.00 &middot; guided call<br>
+        Status: <b>Approved &mdash; processing</b><br>
+        The card stays in the conversation while the payment runs.
+      </div>
+      <div class="btnrow">
+        <button class="btn" onclick="go('m-b6')">Watch it settle</button>
+        <button class="quiet" onclick="go('m-b4')">Back</button>
+      </div>
+    </section>
+
+    <!-- RAIL B · STEP 6 · PAID -->
+    <section class="screen" id="m-b6">
+      <p class="eyebrow">Rail B &middot; OpenBot &middot; step 6 of 6</p>
+      <h1>Paid.</h1>
+      <div class="quote">
+        Card: Vensura &middot; $149.00 &middot; guided call<br>
+        Status: <b>Paid</b><br>
+        Transaction: <b>shown as a link on the real card</b> &mdash; open it any time from the conversation.
+      </div>
+      <div class="btnrow">
+        <button class="btn" onclick="finishRail('B')">See what unlocks</button>
+        <button class="quiet" onclick="go('m-b5')">Back</button>
+      </div>
+    </section>
+
+    <!-- OUTCOME · BOTH RAILS -->
+    <section class="screen" id="m-done">
+      <p class="eyebrow">Both rails end here</p>
+      <h1>$149.00 paid. Your onboarding is initiated.</h1>
+      <div class="card">
+        <ul class="facts" id="outcome-facts"></ul>
+      </div>
+      <div class="softband">
+        <h2>Same payment, same unlock &mdash; whichever rail you run.</h2>
+        <p>Now SURA &mdash; the Assurative guidance embedded in your flow &mdash; walks your talent path with you, step by step.</p>
+      </div>
+      <div class="btnrow">
+        <button class="btn" onclick="go('m-j1')">Begin the guidance journey</button>
+        <button class="quiet" onclick="walkOther()">Walk the other rail</button>
+        <button class="quiet" onclick="restart()">Start over</button>
+      </div>
+      <p class="meta">MOCK &mdash; sandbox walkthrough end to end. No real funds moved; nothing was sent and nothing was stored.</p>
+    </section>
+
+    <!-- TALENT JOURNEY · STEP 1 · WORKER ENGAGEMENT -->
+    <section class="screen" id="m-j1">
+      <p class="eyebrow">After payment &middot; SURA guidance &middot; 1 of 3</p>
+      <h1>Worker engagement.</h1>
+      <p class="lede">SURA guidance confirms how you will work in the United States &mdash; the engagement everything else hangs on.</p>
+      <div class="card">
+        <ul class="facts">
+          <li><b>Guided by:</b> SURA &mdash; Assurative agentic guidance, embedded as the help in your flow</li>
+          <li><b>Confirmed with you:</b> your field &mdash; the work you do, or want to do</li>
+          <li><b>How you work:</b> as an employee of a US company, or as an independent contractor on projects</li>
+          <li><b>Your aim:</b> a defined period of work, or a permanent path</li>
+        </ul>
+        <div class="btnrow">
+          <button class="btn" onclick="go('m-j2')">Continue</button>
+          <button class="quiet" onclick="go('m-done')">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TALENT JOURNEY · STEP 2 · TALENT SOURCES SHARED -->
+    <section class="screen" id="m-j2">
+      <p class="eyebrow">After payment &middot; SURA guidance &middot; 2 of 3</p>
+      <h1>The talent sources are shared with you.</h1>
+      <p class="lede">With your engagement confirmed, guidance shares the talent sources matched to your field and how you work &mdash; the openings your engagement points to.</p>
+      <div class="card">
+        <ul class="facts">
+          <li><b>Shared with you:</b> the talent sources for your field &mdash; employers and the projects they open</li>
+          <li><b>Your seat:</b> the supply side &mdash; the market&rsquo;s labor layer</li>
+          <li><b>Matched on:</b> your field, how you work, and where you are headed</li>
+        </ul>
+        <div class="btnrow">
+          <button class="btn" onclick="go('m-j3')">Continue</button>
+          <button class="quiet" onclick="go('m-j1')">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TALENT JOURNEY · STEP 3 · IMMIGRATION SERVICES -->
+    <section class="screen" id="m-j3">
+      <p class="eyebrow">After payment &middot; SURA guidance &middot; 3 of 3</p>
+      <h1>Immigration services &mdash; connecting you with employers.</h1>
+      <p class="lede">Vensura registers and refers: immigration services themselves are served by advisor affiliates, and guidance connects you &mdash; and them &mdash; to the employers your engagement and sources point to.</p>
+      <div class="card">
+        <ul class="facts">
+          <li><b>Served by:</b> advisor affiliates &mdash; sponsors on UZEmarkets</li>
+          <li><b>Matched by:</b> seat, language, and team</li>
+          <li><b>The connection:</b> you &rarr; immigration services &rarr; the employers behind your talent sources</li>
+          <li><b>Verification:</b> agentic guidance carries your KYC to completion and verification along the way &mdash; your advisor joins only after verification</li>
+        </ul>
+        <div class="btnrow">
+          <button class="btn" onclick="go('m-jfinal')">See where you stand</button>
+          <button class="quiet" onclick="go('m-j2')">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TALENT JOURNEY · END STATE -->
+    <section class="screen" id="m-jfinal">
+      <p class="eyebrow">The talent path</p>
+      <h1>You are on the talent path.</h1>
+      <div class="card">
+        <ul class="facts">
+          <li><b>Worker engagement:</b> confirmed</li>
+          <li><b>Talent sources:</b> shared with you</li>
+          <li><b>Immigration services:</b> referral made &mdash; connecting you with employers</li>
+          <li><b>Guided throughout by:</b> SURA agentic guidance</li>
+        </ul>
+        <div class="btnrow">
+          <button class="btn" onclick="restart()">Walk it again</button>
+          <button class="quiet" onclick="go('m-done')">Back to the payment outcome</button>
+        </div>
+      </div>
+      <p class="meta">MOCK &mdash; sandbox walkthrough end to end. No real funds moved; nothing was sent and nothing was stored.</p>
+    </section>
+  </main>
+
+  <footer class="band">
+    <span class="wordmark"><img class="wm-swoop" src="swoop.png" alt="">VENSURA</span>
+    <div class="svc">Talent, Venture Formation &amp; HealthWealth Advisory Managed Services</div>
+    <div class="note">A staged mock &mdash; nothing on this page sends or stores anything.</div>
+  </footer>
+</div>
+
+<script>
+  let rail = null;
+  let limitChoice = null;
+  let entryChoice = null;
+  function pickEntry(kind){
+    entryChoice = kind;
+    document.getElementById('entry-direct').classList.toggle('sel', kind === 'direct');
+    document.getElementById('entry-handoff').classList.toggle('sel', kind === 'handoff');
+  }
+  function go(id){
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+    window.scrollTo(0,0);
+  }
+  function startRail(r){ rail = r; go(r === 'A' ? 'm-a1' : 'm-b1'); }
+  function pickLimit(kind){
+    limitChoice = kind;
+    document.getElementById('lim-raise').classList.toggle('sel', kind === 'raise');
+    document.getElementById('lim-allow').classList.toggle('sel', kind === 'allow');
+    const note = document.getElementById('limit-note');
+    note.style.display = 'block';
+    note.textContent = kind === 'raise'
+      ? 'Daily budget set to $200 for the whole wallet. The $149.00 charge now fits — with $51.00 of today\u2019s budget to spare.'
+      : 'Always allow set for Vensura, daily limit $150. The $149.00 charge fits the rule and the wallet budget you confirmed — future Vensura charges under the rule can proceed without asking, and a card still appears in chat.';
+    document.getElementById('limit-continue').disabled = false;
+  }
+  function finishRail(r){
+    rail = r;
+    const railLine = r === 'A'
+      ? 'Pay.sh \u00b7 149.00 USDC settled on Solana'
+      : 'NEAR Intents \u00b7 OpenBot card approved and Paid' +
+        (limitChoice === 'allow' ? ' (Always allow rule, $150 daily limit)' : ' (daily budget raised to $200)');
+    document.getElementById('outcome-facts').innerHTML = [
+      ['Paid', '$149.00 \u2014 the guided call, paid once'],
+      ['Rail', railLine],
+      ['Arrived', entryChoice === 'handoff'
+        ? 'Routed from the UZEmarkets flow \u2014 SURA guidance determined a foreign non-entity owner'
+        : 'Directly on Vensura'],
+      ['Onboarding', 'Initiated'],
+      ['Next', 'The talent path, guided by SURA \u2014 worker engagement \u2192 talent sources shared with you \u2192 immigration services, connecting you with employers'],
+      ['Advisor', 'Joins only after verification']
+    ].map(([k,v]) => '<li><b>' + k + ':</b> ' + v + '</li>').join('');
+    go('m-done');
+  }
+  function walkOther(){ startRail(rail === 'A' ? 'B' : 'A'); }
+  function restart(){ rail = null; limitChoice = null; entryChoice = null;
+    document.getElementById('entry-direct').classList.remove('sel');
+    document.getElementById('entry-handoff').classList.remove('sel');
+    document.getElementById('limit-continue').disabled = true;
+    document.getElementById('limit-note').style.display = 'none';
+    document.getElementById('lim-raise').classList.remove('sel');
+    document.getElementById('lim-allow').classList.remove('sel');
+    go('m-start'); }
+</script>
+</body>
+</html>
