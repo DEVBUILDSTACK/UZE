@@ -260,7 +260,7 @@
         <button class="choice sel" id="opt-paysh" role="radio" aria-checked="true" onclick="pickPay('paysh')">
           <span class="tag">DEFAULT &middot; EASIEST</span>
           <h3>Pay.sh &mdash; your agent pays on Solana</h3>
-          <p>The route for the crypto native. Holding USDC on Solana? Just pay: SURA sets up x402 with your agent, and it pays the $149.00 in USDC on Solana, in-flow &mdash; no swap, no extra gas, no handling fee, no manual checkout step.</p>
+          <p>The route for the crypto native. Holding USDC on Solana? Just pay: SURA sets up x402 with your agent, and it pays the $149.00 in USDC on Solana from your <b>Phantom</b> wallet, in-flow &mdash; no swap, no extra gas, no handling fee, no manual checkout step. <b>Phantom is our go-to wallet</b> for the Solana route &mdash; if you don&rsquo;t have one yet, SURA helps you set it up.</p>
         </button>
         <button class="choice" id="opt-near" role="radio" aria-checked="false" onclick="pickPay('near')">
           <span class="tag">SWAPS &middot; YOUR OWN AGENT</span>
@@ -270,7 +270,7 @@
         <button class="choice" id="opt-direct" role="radio" aria-checked="false" onclick="pickPay('direct')">
           <span class="tag">PLAIN &amp; DIRECT</span>
           <h3>Pay it yourself &mdash; USDC on Solana</h3>
-          <p>No agent setup at all. You send the $149.00 in USDC on Solana from your own wallet, and the flow confirms it. Settling in USDC on Solana: no handling fee.</p>
+          <p>No agent setup at all. You send the $149.00 in USDC on Solana from your own wallet, and the flow confirms it. <b>Phantom</b> is our go-to wallet if you need one. Settling in USDC on Solana: no handling fee.</p>
         </button>
         <button class="choice" id="opt-ext" role="radio" aria-checked="false" onclick="pickPay('ext')">
           <span class="tag">FURTHER OPTIONS &middot; IF NEEDED</span>
@@ -293,9 +293,10 @@
         <div class="state on" id="ps-setup">
           <h1>SURA sets up x402 with your agent.</h1>
           <p class="lede">No checkout page, no card form. SURA configures your agent to answer payment challenges itself, inside the flow:</p>
+          <p style="max-width:58ch;">Prefer not to click through setup yourself? Your own AI assistant &mdash; Muse or another &mdash; can perform these steps for you: open the page, complete the forms, hand you the key. You approve; SURA guides the assistant-driven setup.</p>
           <div class="card">
             <ul class="check">
-              <li class="done">Your established Solana wallet is recognised <span class="st">Done</span></li>
+              <li class="done">Phantom wallet connected &mdash; Phantom is the wallet SURA suggests for this route <span class="st">Done</span></li>
               <li class="done">x402 enabled for your agent, set up by SURA guidance <span class="st">Done</span></li>
               <li class="done">Scope: this one charge &mdash; $149.00 USDC <span class="st">Done</span></li>
             </ul>
@@ -332,6 +333,7 @@
         <div class="state on" id="nr-setup">
           <h1>SURA helps you set up your own agent.</h1>
           <p class="lede">Your agent pays through NEAR Intents from a wallet you control in OpenBot &mdash; install OpenBot first: it works with Muse, GrokBot, and other AI assistants. Setup is three things &mdash; wallet, policy, limits:</p>
+          <p style="max-width:58ch;">Your own AI assistant &mdash; Muse or another &mdash; can perform these setup steps for you: open the page, complete the forms, hand you the key. You approve each step; SURA guides the assistant-driven setup.</p>
           <div class="card" id="ref-panel">
             <p class="eyebrow">SURA suggests</p>
             <h3>Don&rsquo;t have an agent yet? Set one up.</h3>
@@ -425,7 +427,7 @@
       <div class="state" id="flow-direct">
         <div class="state on" id="dr-send">
           <h1>Pay it yourself &mdash; $149.00 in USDC on Solana.</h1>
-          <p class="lede">The plain option: no agent, no setup. Send exactly:</p>
+          <p class="lede">The plain option: no agent, no setup. Send exactly this, from your Phantom wallet &mdash; the one wallet SURA suggests for this route:</p>
           <div class="quote">
             Amount <b>$149.00</b> &middot; Asset <b>USDC</b> &middot; Network <b>Solana</b><br>
             To <b>vensura-payments (mock destination)</b>
@@ -628,12 +630,12 @@
     } else if (payer === 'self'){
       reco = 'direct';
       text = holding === 'none'
-        ? 'Paying yourself, starting from nothing set up — take the <b>plain route</b> once you hold USDC on Solana: send the $149.00 from your own wallet. No agent setup, no handling fee.'
+        ? 'Paying yourself, starting from nothing set up — take the <b>plain route</b>: set up <b>Phantom</b>, the one wallet SURA suggests for this route, fund it with USDC on Solana, and send the $149.00 yourself. No agent setup, no handling fee.'
         : 'Paying yourself — take the <b>plain route</b>: send the $149.00 in USDC on Solana from your own wallet. No agent setup, no handling fee.';
     } else {
       reco = 'paysh';
       text = holding === 'none'
-        ? 'Nothing set up yet — start with the <b>default</b> anyway: SURA helps you get USDC on Solana and sets up x402 with your agent, so it pays in-flow. No swap, no handling fee.'
+        ? 'Nothing set up yet — start with the <b>default</b>: set up <b>Phantom</b>, the one wallet SURA suggests for the Solana route — SURA walks you through it — fund it with USDC, and SURA sets up x402 with your agent, so it pays in-flow. No swap, no handling fee.'
         : 'You hold USDC on Solana and your agent can pay — take the default: <b>Pay.sh</b>. Your agent pays in-flow. No swap, no extra gas, no handling fee.';
     }
     document.getElementById('reco-text').innerHTML = text;
