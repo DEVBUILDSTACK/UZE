@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Desk Command Center — demonstration</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --cream:#f5f2ee; --tangerine:#ff6b00; --creamsicle:#FDEEE2;
+    --hairline:#ddd5c9; --muted:#6b655e; --band-muted:#b8b0a4; --white:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:24px 16px 48px}
+  .inner{max-width:1180px;margin:0 auto}
+  .mockBanner{background:var(--ink);color:var(--white);border-radius:12px;
+    padding:14px 20px;font-size:14px;font-weight:700;margin-bottom:20px}
+  .mockBanner span{color:var(--tangerine)}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:29px;line-height:1.2;
+    font-weight:700;margin:0 0 4px;white-space:nowrap}
+  @media (max-width:620px){h1{font-size:23px}}
+  .subtitle{color:var(--muted);font-size:14px;margin:0 0 24px}
+  .grid{display:flex;flex-direction:column;gap:20px}
+  @media (min-width:1024px){.grid{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+    .span2{grid-column:span 2}}
+  .card{background:var(--white);border:1px solid var(--hairline);border-radius:14px;padding:24px 20px}
+  @media (min-width:1024px){.card{padding:28px 34px}}
+  .cardTitle{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;font-weight:700;margin:0 0 14px}
+  .headlineState{font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:700;margin:0 0 6px}
+  .gate{font-size:16px;margin:0 0 6px}
+  .meta{color:var(--muted);font-size:13px;margin:0}
+  .figures{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+  .figure{background:var(--creamsicle);border-radius:12px;padding:14px 18px;min-width:120px;flex:1}
+  .figureValue{font-size:24px;font-weight:800;display:block}
+  .figureLabel{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .tableWrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--hairline)}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .tag{display:inline-block;border:1px solid var(--tangerine);color:var(--tangerine);
+    border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+  .list{list-style:none;margin:0;padding:0}
+  .list li{padding:8px 0;border-bottom:1px solid var(--hairline);font-size:14px}
+  .list li:last-child{border-bottom:none}
+  .fact::before{content:"— ";color:var(--tangerine);font-weight:800}
+  .inactive{color:var(--muted);font-size:14px}
+  .groupLabel{font-weight:700;font-size:14px;margin:10px 0 2px}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .pill{background:var(--ink);color:var(--white);border:1px solid var(--ink);border-radius:999px;
+    padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer}
+  .pillSecondary{background:var(--white);color:var(--ink);border:1px solid var(--ink);
+    border-radius:999px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer}
+  .note{color:var(--muted);font-size:13px;margin-top:12px}
+  .bar{height:10px;background:var(--creamsicle);border-radius:999px;overflow:hidden;margin-top:6px}
+  .barFill{height:100%;background:var(--tangerine);width:14%}
+</style>
+</head>
+<body>
+<main class="inner">
+  <div class="mockBanner"><span>—</span> Demonstration data — seeded mock fixtures. No real records, no real handles.</div>
+  <h1>Content Desk Command Center</h1>
+  <p class="subtitle">Loop state, outcomes by handle, spend against cap, and the deploy interface — one module, handles always separate.</p>
+
+  <div class="grid">
+    <section class="card span2" aria-label="Loop state">
+      <p class="headlineState">Loop: <span id="loopState">gated</span></p>
+      <p class="gate">Waiting gate: <strong>awaiting-principal-post</strong></p>
+      <p class="meta">Current cycle: cycle-demo-003 · Packages awaiting the principal: 2 · Amendments staged, awaiting tap: 1</p>
+      <div class="figures">
+        <div class="figure"><span class="figureValue">3</span><span class="figureLabel">Cycles run</span></div>
+        <div class="figure"><span class="figureValue">2</span><span class="figureLabel">Concluded</span></div>
+        <div class="figure"><span class="figureValue">4</span><span class="figureLabel">Pieces produced</span></div>
+        <div class="figure"><span class="figureValue">$3.40</span><span class="figureLabel">Spend this cycle</span></div>
+      </div>
+      <p class="meta" style="margin-top:12px">Spend against cap: $3.40 of $25.00 per cycle · $5.00 per piece</p>
+      <div class="bar"><div class="barFill"></div></div>
+    </section>
+
+    <section class="card" aria-label="Outcomes by handle">
+      <h2 class="cardTitle">Outcomes by handle</h2>
+      <div class="tableWrap" tabindex="0"><table>
+        <thead><tr><th>Handle</th><th>Records</th><th>Completions</th><th>Refusals</th><th>Return on attention</th></tr></thead>
+        <tbody>
+          <tr><td>@demo-brand</td><td>7</td><td>11</td><td>2</td><td>1.22 completions per attention unit (9 recorded)</td></tr>
+          <tr><td>@demo-events</td><td>5</td><td>6</td><td>3</td><td>0.86 completions per attention unit (7 recorded)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Completions and refusals are separate columns, as recorded. Handles are never blended into a pooled figure.</p>
+    </section>
+
+    <section class="card" aria-label="Cycles">
+      <h2 class="cardTitle">Cycles</h2>
+      <ul class="list">
+        <li class="fact">cycle-demo-001 — concluded · spend $6.20</li>
+        <li class="fact">cycle-demo-002 — concluded · spend $5.10</li>
+        <li class="fact">cycle-demo-003 — gated · gate: <strong>awaiting-principal-post</strong> · spend $3.40</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-label="Pieces">
+      <h2 class="cardTitle">Pieces and finish state</h2>
+      <ul class="list">
+        <li class="fact">demo-piece-1 — complete</li>
+        <li class="fact">demo-piece-2 — complete</li>
+        <li class="fact">demo-piece-3 — gated: chosen-thumbnail</li>
+        <li class="fact">demo-piece-4 — complete</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-label="Comparison axes">
+      <h2 class="cardTitle">Comparison axes</h2>
+      <p class="groupLabel">@demo-brand</p>
+      <ul class="list">
+        <li class="fact">motion-vs-non-motion — no finding (insufficient-records)</li>
+        <li class="fact">captioned-vs-not — no finding (insufficient-records)</li>
+      </ul>
+      <p class="groupLabel">@demo-events</p>
+      <ul class="list">
+        <li class="fact">motion-vs-non-motion — no finding (insufficient-records)</li>
+      </ul>
+    </section>
+
+    <section class="card span2" aria-label="AI Expenditure">
+      <h2 class="cardTitle">AI Expenditure</h2>
+      <div class="figures">
+        <div class="figure"><span class="figureValue">$46.70</span><span class="figureLabel">Consolidated AI spend</span></div>
+        <div class="figure"><span class="figureValue">Reconciled</span><span class="figureLabel">Consolidated = sum of detail</span></div>
+      </div>
+      <div class="tableWrap" tabindex="0" style="margin-top:16px"><table>
+        <thead><tr><th>Vendor</th><th>Amount</th><th>Period</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Demo Video Service</td><td>$14.70</td><td>2026-12</td><td>loop credit events (mock)</td></tr>
+          <tr><td>Demo AI Subscription</td><td>$20.00</td><td>2026-12</td><td>entered record (mock)</td></tr>
+          <tr><td>Demo Workspace Suite</td><td>$12.00</td><td>2026-12</td><td>entered record (mock)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="groupLabel">Token-stake positions (capex)</p>
+      <div class="tableWrap" tabindex="0"><table>
+        <thead><tr><th>Position</th><th>Cost</th><th>Mark</th><th>Mark source / time</th><th>Free-usage value</th><th>Combined ROI</th></tr></thead>
+        <tbody>
+          <tr><td>Demo stake position (fictional)</td><td>$250.00</td><td>$275.00</td><td>demo fixture feed · 2026-12-07T00:00:00Z</td><td>$40.00</td><td>26%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Triangulated ROI: appreciation against cost basis, plus free-usage value received, over the cost of the position. Marks carry their source and time; a stale mark is labelled stale.</p>
+    </section>
+
+    <section class="card" aria-label="Meta channels">
+      <h2 class="cardTitle">Meta channels</h2>
+      <p class="groupLabel">Facebook <span class="tag">not yet active</span></p>
+      <p class="groupLabel">Instagram <span class="tag">not yet active</span></p>
+      <p class="groupLabel">WhatsApp groups <span class="tag">not yet active</span></p>
+      <ul class="list">
+        <li class="inactive">Demo group one — not yet active</li>
+        <li class="inactive">Demo group two — not yet active</li>
+      </ul>
+      <p class="note">Navigation is present from this build; functionality comes when the Meta phase opens. Inactive channels show no measurements.</p>
+    </section>
+
+    <section class="card" aria-label="Deploy interface">
+      <h2 class="cardTitle">Deploy interface</h2>
+      <ul class="list">
+        <li class="fact">Surfaces in scope: Demo surface — home feed</li>
+        <li class="fact">Handles in scope: @demo-brand, @demo-events</li>
+        <li class="fact">Cadence: weekly</li>
+        <li class="fact">Caps: $5.00 per piece · $25.00 per cycle</li>
+        <li class="fact">State: <span id="deployState">gated</span> · gate: <strong>awaiting-principal-post</strong></li>
+      </ul>
+      <div class="controls">
+        <button type="button" class="pill" data-action="running">Start</button>
+        <button type="button" class="pillSecondary" data-action="paused">Pause</button>
+        <button type="button" class="pillSecondary" data-action="running">Resume</button>
+        <button type="button" class="pillSecondary" data-action="stopped">Stop</button>
+      </div>
+      <p class="note" id="controlNote"></p>
+      <p class="note">This interface governs the loop's configuration and control state. It does not post, send, or apply anything.</p>
+    </section>
+  </div>
+</main>
+<script>
+  document.querySelectorAll("[data-action]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.getElementById("deployState").textContent = b.getAttribute("data-action");
+      document.getElementById("loopState").textContent = b.getAttribute("data-action");
+      document.getElementById("controlNote").textContent = "Demonstration mode — the control state shown is local to this demo.";
+    });
+  });
+</script>
+</body>
+</html>
