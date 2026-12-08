@@ -1,189 +1,1370 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Content Desk Command Center — demonstration</title>
-<style>
-  :root{
-    --ink:#1a1a1a; --cream:#f5f2ee; --tangerine:#ff6b00; --creamsicle:#FDEEE2;
-    --hairline:#ddd5c9; --muted:#6b655e; --band-muted:#b8b0a4; --white:#ffffff;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--cream);color:var(--ink);
-    font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:24px 16px 48px}
-  .inner{max-width:1180px;margin:0 auto}
-  .mockBanner{background:var(--ink);color:var(--white);border-radius:12px;
-    padding:14px 20px;font-size:14px;font-weight:700;margin-bottom:20px}
-  .mockBanner span{color:var(--tangerine)}
-  h1{font-family:Georgia,'Times New Roman',serif;font-size:29px;line-height:1.2;
-    font-weight:700;margin:0 0 4px;white-space:nowrap}
-  @media (max-width:620px){h1{font-size:23px}}
-  .subtitle{color:var(--muted);font-size:14px;margin:0 0 24px}
-  .grid{display:flex;flex-direction:column;gap:20px}
-  @media (min-width:1024px){.grid{display:grid;grid-template-columns:1fr 1fr;align-items:start}
-    .span2{grid-column:span 2}}
-  .card{background:var(--white);border:1px solid var(--hairline);border-radius:14px;padding:24px 20px}
-  @media (min-width:1024px){.card{padding:28px 34px}}
-  .cardTitle{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;font-weight:700;margin:0 0 14px}
-  .headlineState{font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:700;margin:0 0 6px}
-  .gate{font-size:16px;margin:0 0 6px}
-  .meta{color:var(--muted);font-size:13px;margin:0}
-  .figures{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-  .figure{background:var(--creamsicle);border-radius:12px;padding:14px 18px;min-width:120px;flex:1}
-  .figureValue{font-size:24px;font-weight:800;display:block}
-  .figureLabel{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-  .tableWrap{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--hairline)}
-  th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-  .tag{display:inline-block;border:1px solid var(--tangerine);color:var(--tangerine);
-    border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
-  .list{list-style:none;margin:0;padding:0}
-  .list li{padding:8px 0;border-bottom:1px solid var(--hairline);font-size:14px}
-  .list li:last-child{border-bottom:none}
-  .fact::before{content:"— ";color:var(--tangerine);font-weight:800}
-  .inactive{color:var(--muted);font-size:14px}
-  .groupLabel{font-weight:700;font-size:14px;margin:10px 0 2px}
-  .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-  .pill{background:var(--ink);color:var(--white);border:1px solid var(--ink);border-radius:999px;
-    padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer}
-  .pillSecondary{background:var(--white);color:var(--ink);border:1px solid var(--ink);
-    border-radius:999px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer}
-  .note{color:var(--muted);font-size:13px;margin-top:12px}
-  .bar{height:10px;background:var(--creamsicle);border-radius:999px;overflow:hidden;margin-top:6px}
-  .barFill{height:100%;background:var(--tangerine);width:14%}
-</style>
-</head>
-<body>
-<main class="inner">
-  <div class="mockBanner"><span>—</span> Demonstration data — seeded mock fixtures. No real records, no real handles.</div>
-  <h1>Content Desk Command Center</h1>
-  <p class="subtitle">Loop state, outcomes by handle, spend against cap, and the deploy interface — one module, handles always separate.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Content Desk Command Center</title>
+    <style>
+      :root {
+        --ink: #1a1a1a;
+        --cream: #f5f2ee;
+        --tang: #ff6b00;
+        --creamsicle: #FDEEE2;
+        --hair: #ddd5c9;
+        --muted: #6b655e;
+        --bandmuted: #b8b0a4;
+        --white: #ffffff;
+        --serif: Georgia, 'Times New Roman', serif;
+        --sans: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        --rail: 272px;
+        --rail-mini: 76px;
+      }
+      html { box-sizing: border-box; }
+      *, *::before, *::after { box-sizing: inherit; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+      ul, ol { padding: 0; list-style: none; }
+      button { font-family: var(--sans); cursor: pointer; }
+      a { color: var(--tang); font-weight: 700; }
+      :focus-visible { outline: 2px solid var(--tang); outline-offset: 2px; border-radius: 6px; }
 
-  <div class="grid">
-    <section class="card span2" aria-label="Loop state">
-      <p class="headlineState">Loop: <span id="loopState">gated</span></p>
-      <p class="gate">Waiting gate: <strong>awaiting-principal-post</strong></p>
-      <p class="meta">Current cycle: cycle-demo-003 · Packages awaiting the principal: 2 · Amendments staged, awaiting tap: 1</p>
-      <div class="figures">
-        <div class="figure"><span class="figureValue">3</span><span class="figureLabel">Cycles run</span></div>
-        <div class="figure"><span class="figureValue">2</span><span class="figureLabel">Concluded</span></div>
-        <div class="figure"><span class="figureValue">4</span><span class="figureLabel">Pieces produced</span></div>
-        <div class="figure"><span class="figureValue">$3.40</span><span class="figureLabel">Spend this cycle</span></div>
+      /* ---------- Frame: the C3 hub shell ---------- */
+      .shell { display: flex; align-items: stretch; min-height: 100vh; }
+
+      .rail {
+        width: var(--rail); flex: 0 0 var(--rail);
+        background: var(--white);
+        border-right: 1px solid var(--hair);
+        position: sticky; top: 0; height: 100vh; height: 100dvh;
+        display: flex; flex-direction: column;
+        overflow-y: auto; overflow-x: hidden;
+        transition: width .22s ease, flex-basis .22s ease;
+        z-index: 50;
+      }
+      .rail-head { padding: 22px 20px 6px; }
+      .wordmark {
+        position: relative; display: inline-block;
+        font-weight: 800; font-size: 25px; line-height: 1.1;
+        letter-spacing: -.01em; white-space: nowrap; color: var(--ink);
+      }
+      .wordmark .uze { color: var(--tang); }
+      .wm-swoop {
+        position: absolute; height: .55em; width: auto;
+        left: -.437em; top: -.185em; pointer-events: none;
+      }
+      .rail-eyebrow {
+        margin-top: 10px;
+        font-size: 11px; font-weight: 700; letter-spacing: .22em; line-height: 1.55;
+        color: var(--muted); text-transform: uppercase;
+      }
+      .rail-nav { padding: 14px 12px 8px; flex: 1 1 auto; }
+      #navHub { display: none; }
+      .shell.form-hub #navHub { display: block; }
+      .shell.form-hub #navOwn { display: none; }
+
+      /* Placement switch — the module's two supported forms */
+      .placement { padding: 14px 20px 2px; }
+      .placement-lbl {
+        font-size: 11px; font-weight: 700; letter-spacing: .18em;
+        text-transform: uppercase; color: var(--muted); margin-bottom: 8px; white-space: nowrap;
+      }
+      .placement-btns {
+        display: flex; border: 1px solid var(--hair); border-radius: 999px;
+        padding: 3px; background: var(--cream);
+      }
+      .place-btn {
+        flex: 1 1 0; min-height: 38px; padding: 7px 6px;
+        background: none; border: none; border-radius: 999px;
+        color: var(--muted); font-size: 13px; font-weight: 700; white-space: nowrap;
+      }
+      .place-btn.active { background: var(--ink); color: var(--white); }
+      .nav-item, .nav-group-head {
+        display: flex; align-items: center; gap: 12px;
+        width: 100%; min-height: 44px;
+        padding: 10px 12px; margin: 2px 0;
+        background: none; border: 1px solid transparent; border-radius: 12px;
+        color: var(--ink); font-size: 15px; font-weight: 600; text-align: left;
+      }
+      .nav-item svg, .nav-group-head svg { width: 20px; height: 20px; flex: 0 0 20px; color: var(--ink); }
+      .nav-item:hover, .nav-group-head:hover { background: var(--cream); }
+      .nav-item .lbl, .nav-group-head .lbl { white-space: nowrap; overflow: hidden; }
+      .nav-item.active { background: var(--ink); color: var(--white); }
+      .nav-item.active svg { color: var(--white); }
+      .nav-group-head .chev { margin-left: auto; width: 16px; height: 16px; flex: 0 0 16px; transition: transform .2s ease; }
+      .nav-group.closed .nav-group-head .chev { transform: rotate(-90deg); }
+      .nav-sub { margin: 2px 0 8px 20px; padding-left: 14px; border-left: 1px solid var(--hair); }
+      .nav-group.closed .nav-sub { display: none; }
+      .nav-sub .sub-label {
+        padding: 8px 12px 4px; font-size: 11px; font-weight: 700;
+        letter-spacing: .14em; line-height: 1.45; text-transform: uppercase; color: var(--tang);
+      }
+      .nav-sub .nav-item { font-size: 14px; min-height: 40px; padding: 8px 12px; }
+      .nav-sub .nav-item svg { width: 17px; height: 17px; flex-basis: 17px; }
+      .rail-foot { padding: 12px; border-top: 1px solid var(--hair); }
+      .collapse-btn {
+        display: flex; align-items: center; gap: 12px;
+        width: 100%; min-height: 44px; padding: 10px 12px;
+        background: none; border: 1px solid transparent; border-radius: 12px;
+        color: var(--muted); font-size: 13px; font-weight: 700; text-align: left;
+      }
+      .collapse-btn:hover { background: var(--cream); color: var(--ink); }
+      .collapse-btn svg { width: 18px; height: 18px; flex: 0 0 18px; transition: transform .22s ease; }
+
+      /* Collapsed rail */
+      .shell.mini .rail { width: var(--rail-mini); flex-basis: var(--rail-mini); }
+      .shell.mini .rail .lbl, .shell.mini .rail-eyebrow, .shell.mini .nav-sub,
+      .shell.mini .nav-group-head .chev, .shell.mini .placement { display: none; }
+      .shell.mini .wordmark { font-size: 15px; }
+      .shell.mini .rail-head { padding: 22px 0 6px; text-align: center; }
+      .shell.mini .nav-item, .shell.mini .nav-group-head, .shell.mini .collapse-btn { justify-content: center; padding: 10px 0; }
+      .shell.mini .collapse-btn svg { transform: rotate(180deg); }
+
+      /* ---------- Content ---------- */
+      .content { flex: 1 1 auto; min-width: 0; }
+      .page { max-width: 1060px; margin: 0 auto; padding: 44px 40px 64px; }
+      .view { display: none; }
+      .view.active { display: block; }
+      .eyebrow {
+        font-size: 12px; font-weight: 700; letter-spacing: .22em;
+        text-transform: uppercase; color: var(--tang); margin-bottom: 14px;
+      }
+      h1 { font-family: var(--serif); font-size: 34px; line-height: 1.2; font-weight: 700; margin-bottom: 16px; }
+      .lede { font-size: 17px; line-height: 1.65; max-width: 68ch; }
+      .lede + .lede { margin-top: 12px; }
+      h2.sec {
+        font-family: var(--serif); font-size: 21px; line-height: 1.25; font-weight: 700;
+        margin: 40px 0 14px;
+      }
+      h2.sec:first-of-type { margin-top: 34px; }
+      p.body { max-width: 72ch; }
+      p.body + p.body { margin-top: 10px; }
+      .small { font-size: 14px; line-height: 1.6; }
+      .muted { color: var(--muted); }
+
+      .demo-band {
+        background: var(--creamsicle); border-radius: 12px;
+        padding: 20px 24px; margin: 26px 0 6px;
+        font-size: 14px; line-height: 1.6;
+      }
+      .demo-band strong { font-weight: 800; }
+
+      .card {
+        background: var(--white); border: 1px solid var(--hair); border-radius: 14px;
+        padding: 28px 34px; margin-top: 18px;
+      }
+      .card h3 { font-family: var(--serif); font-size: 21px; line-height: 1.25; font-weight: 700; margin-bottom: 10px; }
+      .card h4 { font-family: var(--serif); font-size: 17px; font-weight: 700; margin: 20px 0 8px; }
+      .card h4:first-child { margin-top: 0; }
+
+      .facts li {
+        position: relative; padding: 9px 0 9px 26px;
+        border-bottom: 1px solid var(--hair); font-size: 15px; line-height: 1.6;
+      }
+      .facts li:last-child { border-bottom: none; }
+      .facts li::before {
+        content: "—"; position: absolute; left: 0; top: 9px;
+        color: var(--tang); font-weight: 800;
+      }
+      .facts li strong { font-weight: 700; }
+
+      .tag {
+        display: inline-block; border: 1px solid var(--tang); color: var(--tang);
+        border-radius: 999px; padding: 2px 12px;
+        font-size: 12px; font-weight: 700; white-space: nowrap; vertical-align: middle;
+      }
+      .tag.ink { border-color: var(--ink); color: var(--ink); }
+
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .grid2 .card { margin-top: 18px; }
+      .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .grid3 .card { margin-top: 18px; }
+
+      .stat-num { font-size: 30px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+      .stat-lbl { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+      /* Funnel */
+      .funnel { margin-top: 8px; }
+      .f-row { display: flex; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+      .f-row:last-child { border-bottom: none; }
+      .f-name { flex: 0 0 168px; font-weight: 700; font-size: 15px; }
+      .f-track { flex: 1 1 auto; height: 14px; background: var(--cream); border-radius: 999px; overflow: hidden; }
+      .f-fill { height: 100%; background: var(--tang); border-radius: 999px; }
+      .f-fill.soft { background: var(--ink); }
+      .f-val { flex: 0 0 92px; text-align: right; font-weight: 800; font-size: 15px; }
+
+      /* Channel rows */
+      .chan { padding: 20px 0; border-bottom: 1px solid var(--hair); }
+      .chan:first-of-type { padding-top: 6px; }
+      .chan:last-child { border-bottom: none; padding-bottom: 2px; }
+      .chan-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+      .chan-head h4 { font-family: var(--serif); font-size: 17px; font-weight: 700; margin: 0; }
+      .chan p { font-size: 15px; line-height: 1.6; max-width: 72ch; margin-top: 6px; }
+      .chan-meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+      .chan-meta strong { color: var(--ink); font-weight: 700; }
+
+      /* Consolidated channels — one space, platform → sub-channel */
+      .channels-card { padding: 0; overflow: hidden; }
+      .platform { padding: 28px 34px 10px; }
+      .platform + .platform { border-top: 2px solid var(--ink); padding-top: 28px; }
+      .platform-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      .platform-head h3 { font-family: var(--serif); font-size: 26px; line-height: 1.15; font-weight: 700; margin: 0; }
+      .platform-sub { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tang); margin-top: 5px; }
+      .platform-note { font-size: 15px; line-height: 1.6; max-width: 72ch; margin-top: 10px; }
+      .platform .chan:last-child { border-bottom: none; }
+      .tag.reserved { border-color: var(--muted); color: var(--muted); }
+      .add-sub { border-top: 1px solid var(--hair); background: var(--cream); padding: 24px 34px 28px; }
+      .add-sub h4 { font-family: var(--serif); font-size: 17px; font-weight: 700; margin: 0 0 8px; }
+      .add-sub p { font-size: 15px; line-height: 1.6; max-width: 72ch; }
+      .add-row {
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+        margin-top: 16px; padding: 14px 18px;
+        border: 1px dashed var(--muted); border-radius: 12px; background: var(--white);
+        font-size: 14px;
+      }
+      .add-row strong { font-weight: 800; white-space: nowrap; }
+
+      /* Lens switcher */
+      .lens-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .lens-btn {
+        min-height: 44px; padding: 10px 20px;
+        background: var(--white); color: var(--ink);
+        border: 1px solid var(--ink); border-radius: 999px;
+        font-size: 14px; font-weight: 700;
+      }
+      .lens-btn.active { background: var(--ink); color: var(--white); }
+      .lens-panel { display: none; }
+      .lens-panel.active { display: block; }
+
+      /* Budgets — period selector, projected vs realized, funding sources */
+      .period-bar { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
+      .period-field label {
+        display: block; font-size: 11px; font-weight: 700; letter-spacing: .18em;
+        text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+      }
+      .period-select, .src-select {
+        min-height: 44px; padding: 9px 38px 9px 14px;
+        font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--ink);
+        background: var(--white); border: 1px solid var(--ink); border-radius: 10px;
+        appearance: none; -webkit-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;
+      }
+      .period-note { font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 52ch; padding-bottom: 9px; }
+      .b-row {
+        display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+        padding: 13px 0; border-bottom: 1px solid var(--hair);
+      }
+      .b-row:last-child { border-bottom: none; }
+      .b-cat { flex: 1 1 170px; font-weight: 700; font-size: 15px; }
+      .b-cat span { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 2px; }
+      .b-amt { flex: 0 0 128px; text-align: right; }
+      .b-amt .amt { font-weight: 800; font-size: 16px; }
+      .b-amt .cap { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 1px; }
+      .b-amt.real .amt { color: var(--tang); }
+      .b-head { padding-top: 2px; padding-bottom: 8px; }
+      .b-head .b-cat, .b-head .b-amt .amt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+      .b-total { border-top: 2px solid var(--ink); border-bottom: none; margin-top: 4px; padding-top: 15px; }
+      .src-row {
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+        padding: 15px 0; border-bottom: 1px solid var(--hair);
+      }
+      .src-row:last-child { border-bottom: none; }
+      .src-main { flex: 1 1 220px; }
+      .src-main strong { font-weight: 800; font-size: 15px; }
+      .src-main span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+      .src-add {
+        margin-top: 16px; padding: 16px 18px;
+        border: 1px dashed var(--muted); border-radius: 12px; background: var(--cream);
+      }
+      .src-add strong { font-weight: 800; font-size: 14px; white-space: nowrap; }
+      .src-add-fields { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+      .src-add-fields label {
+        display: block; font-size: 11px; font-weight: 700; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+      }
+      .src-select { min-height: 42px; font-size: 14px; background-color: var(--white); }
+
+      /* Chain (monthly review lineage) */
+      .chain { margin-top: 6px; }
+      .chain li {
+        background: var(--cream); border: 1px solid var(--hair); border-radius: 12px;
+        padding: 14px 20px; font-size: 15px; line-height: 1.55;
+      }
+      .chain li strong { font-weight: 800; }
+      .chain .arrow { text-align: center; color: var(--tang); font-weight: 800; font-size: 17px; line-height: 1; padding: 5px 0; }
+
+      .ink-band {
+        background: var(--ink); color: var(--white); border-radius: 14px;
+        padding: 26px 34px; margin-top: 18px;
+      }
+      .ink-band h3 { font-family: var(--serif); font-size: 21px; font-weight: 700; margin-bottom: 10px; }
+      .ink-band p { font-size: 15px; line-height: 1.65; max-width: 72ch; }
+      .ink-band .band-eyebrow { color: var(--bandmuted); font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 10px; }
+
+      /* The operational stack — console above, hub below */
+      .stack-top {
+        background: var(--ink); color: var(--white); border-radius: 14px;
+        padding: 24px 34px;
+      }
+      .stack-top .band-eyebrow { color: var(--bandmuted); font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 8px; }
+      .stack-top h3 { font-family: var(--serif); font-size: 21px; font-weight: 700; margin-bottom: 6px; }
+      .stack-top p { font-size: 14px; line-height: 1.6; color: var(--white); }
+      .stack-link {
+        text-align: center; color: var(--tang); font-weight: 800; font-size: 15px;
+        line-height: 1; padding: 7px 0 3px;
+      }
+      .stack-link span { display: block; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-top: 3px; }
+      .stack-base {
+        background: var(--white); border: 1px solid var(--hair); border-radius: 14px;
+        padding: 24px 34px;
+      }
+      .stack-base .base-eyebrow { color: var(--tang); font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 8px; }
+      .stack-base h3 { font-family: var(--serif); font-size: 21px; font-weight: 700; margin-bottom: 6px; }
+      .stack-base p { font-size: 14px; line-height: 1.6; }
+
+      footer.site {
+        background: var(--ink); color: var(--white);
+        margin-top: 56px; padding: 30px 24px calc(30px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        text-align: center;
+      }
+      footer.site .wordmark { color: var(--white); font-size: 21px; }
+      footer.site a { color: var(--white); text-decoration: none; font-weight: 800; }
+      footer.site a .uze { color: var(--tang); }
+      footer.site .foot-note { color: var(--bandmuted); font-size: 13px; margin-top: 10px; }
+
+      @media (max-width: 1080px) {
+        .grid3 { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 900px) {
+        /* The bar consolidates into the page flow: full width, expanded,
+           collapsing to its header via the bar's own control. */
+        .shell { flex-direction: column; }
+        .rail {
+          position: static; width: 100%; flex: none;
+          height: auto; transform: none;
+          border-right: none; border-bottom: 1px solid var(--hair);
+        }
+        .shell.mini .rail { width: 100%; flex-basis: auto; }
+        .shell.mini .rail-nav { display: none; }
+        .shell.mini .wordmark { font-size: 25px; }
+        .shell.mini .rail-head { padding: 22px 20px 6px; text-align: left; }
+        .shell.mini .nav-item, .shell.mini .nav-group-head { justify-content: flex-start; padding: 10px 12px; }
+        .shell.mini .collapse-btn { justify-content: flex-start; padding: 10px 12px; }
+        .shell.mini .collapse-btn .lbl { display: inline; }
+        .shell.mini .collapse-btn svg { transform: rotate(180deg); }
+        .page { padding: 30px 20px 52px; }
+        h1 { font-size: 27px; }
+        .card { padding: 24px 20px; }
+        .channels-card { padding: 0; }
+        .platform { padding: 24px 20px 6px; }
+        .platform + .platform { padding-top: 24px; }
+        .add-sub { padding: 22px 20px 24px; }
+        .ink-band { padding: 22px 20px; }
+        .stack-top, .stack-base { padding: 22px 20px; }
+        .grid2, .grid3 { grid-template-columns: 1fr; }
+        .f-name { flex-basis: 118px; font-size: 14px; }
+        .f-val { flex-basis: 74px; font-size: 14px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .rail, .nav-group-head .chev, .collapse-btn svg { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell" id="shell">
+
+      <!-- ============ C3 HUB — LEFT NAVIGATION BAR ============ -->
+      <aside class="rail" id="rail" aria-label="Console navigation">
+        <div class="rail-head">
+          <span class="wordmark"><img class="wm-swoop" src="assets/swoop.png" alt="" /><span class="uze">UZE</span>markets</span>
+          <div class="rail-eyebrow" id="railEyebrow">Content Desk · Admin Console</div>
+        </div>
+
+        <div class="placement">
+          <div class="placement-lbl">Placement</div>
+          <div class="placement-btns" role="group" aria-label="Console placement">
+            <button class="place-btn active" type="button" data-form="own">Own console</button>
+            <button class="place-btn" type="button" data-form="hub">C3 hub</button>
+          </div>
+        </div>
+
+        <nav class="rail-nav" id="navOwn" aria-label="Command Center sections">
+          <button class="nav-item active" type="button" data-view="overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+            <span class="lbl">Overview</span>
+          </button>
+          <button class="nav-item" type="button" data-view="performance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>
+            <span class="lbl">Performance</span>
+          </button>
+          <button class="nav-item" type="button" data-view="channels">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.8-4M8.3 13.2l6.8 4"/></svg>
+            <span class="lbl">Channel Section</span>
+          </button>
+          <button class="nav-item" type="button" data-view="budgets">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+            <span class="lbl">Budgets</span>
+          </button>
+          <button class="nav-item" type="button" data-view="advertising">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 14-5v12L3 13v-2Z"/><path d="M7 13.5V17a2 2 0 0 0 4 0v-2.6"/><path d="M17 8.5a4 4 0 0 1 0 7"/></svg>
+            <span class="lbl">Advertising</span>
+          </button>
+          <button class="nav-item" type="button" data-view="ai">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/><circle cx="12" cy="12" r="1.6"/></svg>
+            <span class="lbl">AI &amp; Inference</span>
+          </button>
+          <button class="nav-item" type="button" data-view="sysadmin">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7.5c0-1.9 3.1-3 7-3s7 1.1 7 3-3.1 3-7 3-7-1.1-7-3Z"/><path d="M5 7.5 2.8 13a3.4 3.4 0 0 0 4.4 0L5 7.5ZM19 7.5 16.8 13a3.4 3.4 0 0 0 4.4 0L19 7.5Z"/><path d="M8 21h8"/></svg>
+            <span class="lbl">SysAdmin &amp; Permissions</span>
+          </button>
+          <button class="nav-item" type="button" data-view="guidance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+            <span class="lbl">Guidance</span>
+          </button>
+          <button class="nav-item" type="button" data-view="knowledge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5A1.5 1.5 0 0 1 5 19.5z"/></svg>
+            <span class="lbl">Knowledge Base</span>
+          </button>
+          <button class="nav-item" type="button" data-view="reviews">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+            <span class="lbl">Monthly Reviews</span>
+          </button>
+        </nav>
+
+        <nav class="rail-nav" id="navHub" aria-label="Hub areas">
+          <button class="nav-item" type="button" data-area="Treasury">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg>
+            <span class="lbl">Treasury</span>
+          </button>
+          <button class="nav-item" type="button" data-area="Talent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg>
+            <span class="lbl">Talent</span>
+          </button>
+
+          <div class="nav-group" id="entGroup">
+            <button class="nav-group-head" type="button" id="entToggle" aria-expanded="true" aria-controls="entSub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12.5" rx="2"/><path d="M9 7.5V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v1.5"/><path d="M3.5 12.5h17"/></svg>
+              <span class="lbl">Enterprise Services</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="nav-sub" id="entSub">
+              <div class="sub-label">Content Desk Command Center</div>
+              <button class="nav-item active" type="button" data-view="overview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+                <span class="lbl">Overview</span>
+              </button>
+              <button class="nav-item" type="button" data-view="performance">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>
+                <span class="lbl">Performance</span>
+              </button>
+              <button class="nav-item" type="button" data-view="channels">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.8-4M8.3 13.2l6.8 4"/></svg>
+                <span class="lbl">Channel Section</span>
+              </button>
+              <button class="nav-item" type="button" data-view="budgets">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+                <span class="lbl">Budgets</span>
+              </button>
+              <button class="nav-item" type="button" data-view="advertising">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 14-5v12L3 13v-2Z"/><path d="M7 13.5V17a2 2 0 0 0 4 0v-2.6"/><path d="M17 8.5a4 4 0 0 1 0 7"/></svg>
+                <span class="lbl">Advertising</span>
+              </button>
+              <button class="nav-item" type="button" data-view="ai">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/><circle cx="12" cy="12" r="1.6"/></svg>
+                <span class="lbl">AI &amp; Inference</span>
+              </button>
+              <button class="nav-item" type="button" data-view="sysadmin">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7.5c0-1.9 3.1-3 7-3s7 1.1 7 3-3.1 3-7 3-7-1.1-7-3Z"/><path d="M5 7.5 2.8 13a3.4 3.4 0 0 0 4.4 0L5 7.5ZM19 7.5 16.8 13a3.4 3.4 0 0 0 4.4 0L19 7.5Z"/><path d="M8 21h8"/></svg>
+                <span class="lbl">SysAdmin &amp; Permissions</span>
+              </button>
+              <button class="nav-item" type="button" data-view="guidance">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+                <span class="lbl">Guidance</span>
+              </button>
+              <button class="nav-item" type="button" data-view="knowledge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5A1.5 1.5 0 0 1 5 19.5z"/></svg>
+                <span class="lbl">Knowledge Base</span>
+              </button>
+              <button class="nav-item" type="button" data-view="reviews">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+                <span class="lbl">Monthly Reviews</span>
+              </button>
+            </div>
+          </div>
+
+          <button class="nav-item" type="button" data-area="UZE Intelligence">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+            <span class="lbl">UZE Intelligence</span>
+          </button>
+          <button class="nav-item" type="button" data-area="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>
+            <span class="lbl">Settings</span>
+          </button>
+        </nav>
+
+        <div class="rail-foot">
+          <button class="collapse-btn" type="button" id="collapseBtn" aria-expanded="true" aria-label="Collapse navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+            <span class="lbl" id="collapseLbl">Collapse</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- ============ CONTENT ============ -->
+      <div class="content">
+        <main class="page">
+
+          <!-- ===== OVERVIEW ===== -->
+          <section class="view active" id="view-overview" aria-label="Overview">
+            <p class="eyebrow">Content Desk · Admin Console</p>
+            <h1>The Content Desk Command Center</h1>
+            <p class="lede">The Command Center is the ecosystem's performance and analytics solution. It measures financial return and audience surface activity through each project's conversion funnel — what attention was earned, where it moved, and what it returned against what was spent to earn it.</p>
+            <p class="lede">For a white-label client, the same stack is built as their own separate site — their front end carries their own C3 hub with this Command Center on top of it — and it measures the same way there, through the client's own funnel, inside the client's own tenant.</p>
+
+            <div class="demo-band"><strong>Demonstration data.</strong> Every figure, handle, and record on this page is sample data, shown so the module's form can be read as it stands at the top of the operational front end. No real project data is carried here.</div>
+
+            <h2 class="sec">What it measures</h2>
+            <ul class="facts">
+              <li><strong>Return on attention</strong> — audience surface activity read per handle and per sub-platform, stage by stage through the funnel.</li>
+              <li><strong>Financial ROI</strong> — return set against expenditure across the module's three segregated money areas: the general operating budgets, advertising on X and Meta, and AI &amp; inference funding — each read in its own area, never blended into one figure.</li>
+              <li><strong>Funnel position</strong> — where each project stands in its conversion funnel, and which stage is thin.</li>
+              <li><strong>Learnings</strong> — outcomes consolidated into the knowledge base as succinct written summaries, reviewed monthly.</li>
+            </ul>
+
+            <h2 class="sec">Where it sits</h2>
+            <ul class="facts">
+              <li><strong>The top of our operational stack — the primary form.</strong> The ecosystem front end is a stack: the Command Center console above, the C3 hub below it. The Command Center is not a client-side surface — it is ours, the ownership team's own admin console over the hub, and its own navigation carries its sections.</li>
+              <li><strong>White-label — the same stack, as the client's own site.</strong> For a white-label client the stack is built again as their separate site: their client front end carries their own C3 hub, with this Command Center on top of it as an add-on they buy — their first client-side admin front end, since they have none. It runs in their tenant, under their own SysAdmin.</li>
+              <li><strong>Second placement, supported.</strong> The module also nests as a sub-menu item within Enterprise Services in the C3 hub, its sections beneath it. The placement switch at the top of the navigation shows both forms; the structure carries both, and neither displaces the other.</li>
+              <li><strong>Operator-only.</strong> The module serves the ownership team and principals behind the verified operator gate. It is never rendered in a client-reflecting console view, and its entry appears in the hub navigation for operator-class viewers only.</li>
+              <li><strong>Guidance is built in.</strong> The module reads a project's own records and guides its user to the next fitted action — it advises and prepares, and never posts, sends, publishes, deploys, or spends.</li>
+              <li><strong>Tenant isolation is absolute.</strong> Records run per project, under the handle separation. A white-label affiliate's SysAdmin holds authority for their application only — no cross-tenant reach, none into ours.</li>
+            </ul>
+
+            <h2 class="sec">The product model</h2>
+            <ul class="facts">
+              <li><strong>Built for us, and it serves us first.</strong> This interface was built for our own operation. Our deployment is the fully loaded one — every function the module carries, switched on and in use: the complete form of the product, because we are the ones who run it at full strength.</li>
+              <li><strong>One interface, white-labelled.</strong> A white-label client receives the same interface under their own brand — not a reduced edition of it. The difference is activation, not substance: the client turns on only what they need, and the rest stands present in the structure, ready when their use grows into it.</li>
+              <li><strong>Engagement begins on prepayment.</strong> White-label is engaged on prepayment of services for two things: the customization that makes the interface theirs, and the deployment that stands it up on their own front end.</li>
+              <li><strong>Then monthly.</strong> Over the deployed interface run monthly maintenance and managed services — the keeping, tending, and operating of the console as a standing service, month by month, for as long as the client runs it.</li>
+            </ul>
+
+            <h2 class="sec">The operational stack</h2>
+            <div class="stack-top">
+              <p class="band-eyebrow">Admin console — ours · the client's own, white-label</p>
+              <h3>Content Desk Command Center</h3>
+              <p>Performance · Channel Section · Budgets · Advertising · AI &amp; Inference · SysAdmin &amp; Permissions · Guidance · Knowledge Base · Monthly Reviews</p>
+            </div>
+            <div class="stack-link" aria-hidden="true">↓<span>sits above</span></div>
+            <div class="stack-base">
+              <p class="base-eyebrow">The hub below</p>
+              <h3>C3 Hub</h3>
+              <p>Treasury · Talent · Enterprise Services · UZE Intelligence · Settings</p>
+            </div>
+            <p class="body" style="margin-top:16px">Our front end carries this stack as built. A white-label client's site carries the same stack as theirs — their C3 hub below, the Command Center on top of it, bought as an add-on.</p>
+
+            <h2 class="sec">Standing of the build</h2>
+            <div class="card">
+              <p class="body">The module's machinery — per-project records, the CDC_SysAdmin permissioning, budgets, the read-only guidance layer, and the learning knowledge base with its four presentation lenses — is built and checker-verified in the service behind the front end (133 tests passing, December 8). The module stands in this standalone form until the operator gate stands; its console faces are panel work, gated on that gate, and are not called live inside the hub before it.</p>
+            </div>
+          </section>
+
+          <!-- ===== PERFORMANCE ===== -->
+          <section class="view" id="view-performance" aria-label="Performance">
+            <p class="eyebrow">Content Desk · Performance</p>
+            <h1>Performance through the funnel</h1>
+            <p class="lede">Every project is measured through its own conversion funnel — surface activity at the top, conversion at the bottom — so a project's position is read stage by stage, never as a single blended number, and never against another project's funnel.</p>
+
+            <div class="grid3">
+              <div class="card"><div class="stat-num">1.9×</div><div class="stat-lbl">Demonstration return on attention — earned attention against operating and advertising expenditure, one project, one month</div></div>
+              <div class="card"><div class="stat-num">96</div><div class="stat-lbl">Demonstration conversions in the month, from 48,200 reached — the funnel below carries the stages between</div></div>
+              <div class="card"><div class="stat-num">3</div><div class="stat-lbl">Demonstration projects under measurement, each in its own funnel, each under its own handles</div></div>
+            </div>
+
+            <h2 class="sec">Demonstration funnel — one project, one month</h2>
+            <div class="card">
+              <div class="funnel">
+                <div class="f-row"><span class="f-name">Reached</span><span class="f-track"><span class="f-fill" style="display:block;width:100%"></span></span><span class="f-val">48,200</span></div>
+                <div class="f-row"><span class="f-name">Engaged</span><span class="f-track"><span class="f-fill" style="display:block;width:20%"></span></span><span class="f-val">9,640</span></div>
+                <div class="f-row"><span class="f-name">Followed through</span><span class="f-track"><span class="f-fill soft" style="display:block;width:6%"></span></span><span class="f-val">1,180</span></div>
+                <div class="f-row"><span class="f-name">Converted</span><span class="f-track"><span class="f-fill soft" style="display:block;width:2%"></span></span><span class="f-val">96</span></div>
+              </div>
+              <p class="small muted" style="margin-top:14px">Demonstration figures. The thin stage in this funnel is follow-through — engagement is earned and then not carried. That reading is what the guidance layer works from, and what the knowledge base records as a learning.</p>
+            </div>
+
+            <h2 class="sec">How the reading works</h2>
+            <ul class="facts">
+              <li><strong>Per project, per handle, per sub-platform.</strong> Outcomes are recorded at that grain; consolidated figures exist only inside the reader's own scope.</li>
+              <li><strong>Return on attention</strong> is the audience measure: activity earned on a surface against the effort and expenditure placed there.</li>
+              <li><strong>Financial ROI</strong> is the money measure: return against the advertising budget records and the expenditure ledger, read together in the Finance lens of the knowledge base.</li>
+            </ul>
+          </section>
+
+          <!-- ===== CHANNEL SECTION ===== -->
+          <section class="view" id="view-channels" aria-label="Channel Section">
+            <p class="eyebrow">Content Desk · Channels</p>
+            <h1>The Channel Section</h1>
+            <p class="lede">Done — consolidated. Every channel now stands in <strong>one space</strong>, organised the same way throughout: the overlying platform first, its sub-channels beneath it. X and Meta are not separate sections and not scattered across the page — they are the two platforms inside this single Channel Section.</p>
+            <p class="lede">Each sub-channel carries the same anatomy: its handles, its return on attention, its place in the funnel, its budget line where advertising applies, and its learnings. New sub-channels are added under their platform, in this same space — see the note at the foot of the section.</p>
+
+            <div class="card channels-card">
+              <div class="platform" aria-label="X platform and its sub-channels">
+                <div class="platform-head">
+                  <div>
+                    <h3>X</h3>
+                    <p class="platform-sub">Primary platform · 5 sub-channels</p>
+                  </div>
+                  <span class="tag ink">Active</span>
+                </div>
+                <p class="platform-note">The desk's critical platform — where it publishes, tests, advertises, and extends reach through affiliates. All five sub-channels below are measured per project, per handle, on the same funnel.</p>
+
+                <div class="chan">
+                  <div class="chan-head"><h4>X Organic</h4><span class="tag ink">Publishing &amp; testing</span></div>
+                  <p>The posting and testing surface, worked per handle. Organic outcomes are the desk's first evidence: what earns attention here is what paid spend is later allowed to stand behind.</p>
+                  <div class="chan-meta"><span>Handles: <strong>@demo-brand · @demo-events</strong></span><span>Funnel place: <strong>reach &amp; engagement</strong></span><span>Budget line: <strong>none — organic</strong></span></div>
+                </div>
+                <div class="chan">
+                  <div class="chan-head"><h4>X Ads</h4><span class="tag ink">Advertising</span></div>
+                  <p>Where the advertising budgets land and where the paid learning lives. Spend here is read against the organic evidence from the same handles, so paid return is never credited for attention the desk had already earned.</p>
+                  <div class="chan-meta"><span>Handles: <strong>@demo-brand</strong></span><span>Funnel place: <strong>reach, bought</strong></span><span>Budget line: <strong>per project, set by CDC_SysAdmin</strong></span></div>
+                </div>
+                <div class="chan">
+                  <div class="chan-head"><h4>X Live</h4><span class="tag reserved">Reserved — not in regular use</span></div>
+                  <p>Held in the structure, not a regular channel today. The desk does not currently use Live, and does not expect to — except for an internal team session or an affiliate broadcast. It sits here in reserve so that if that use starts, it activates in place, under X, with no new section and no rebuild.</p>
+                  <div class="chan-meta"><span>Use: <strong>internal team · affiliate broadcast only</strong></span><span>Funnel place: <strong>follow-through, when used</strong></span><span>Budget line: <strong>none — organic</strong></span><span>Status: <strong>no regular measurement until activated</strong></span></div>
+                </div>
+                <div class="chan">
+                  <div class="chan-head"><h4>X Affiliates</h4><span class="tag ink">Affiliate</span></div>
+                  <p>Affiliate activity carried on X — partner voices extending a project's reach, measured on the same funnel so affiliate attention is read beside the project's own.</p>
+                  <div class="chan-meta"><span>Handles: <strong>per project</strong></span><span>Funnel place: <strong>reach &amp; engagement</strong></span><span>Budget line: <strong>where a project sets one</strong></span></div>
+                </div>
+                <div class="chan">
+                  <div class="chan-head"><h4>X — All other</h4><span class="tag ink">Catch-all</span></div>
+                  <p>The named remainder. Anything X carries that is not organic posting, advertising, live, or affiliate lands here, so nothing on the most critical platform ever falls outside the frame.</p>
+                  <div class="chan-meta"><span>Handles: <strong>per project</strong></span><span>Funnel place: <strong>as recorded</strong></span><span>Budget line: <strong>as recorded</strong></span></div>
+                </div>
+              </div>
+
+              <div class="platform" aria-label="Meta platform and its sub-channels">
+                <div class="platform-head">
+                  <div>
+                    <h3>Meta</h3>
+                    <p class="platform-sub">Platform · 3 sub-channels</p>
+                  </div>
+                  <span class="tag">Present — not yet active</span>
+                </div>
+                <p class="platform-note">Meta's three stand together under their platform, in the same consolidated space as X — present in their place, with their structure ready. Functionality opens when the Meta phase opens; inactive sub-channels show no measurements.</p>
+
+                <div class="chan">
+                  <div class="chan-head"><h4>Facebook</h4><span class="tag">Not yet active</span></div>
+                  <p>Present under Meta, in its place. Prepared in the structure; publishing and measurement come when the Meta phase opens.</p>
+                  <div class="chan-meta"><span>Handles: <strong>per project, when activated</strong></span><span>Funnel place: <strong>reach &amp; engagement</strong></span><span>Budget line: <strong>Meta advertising, set by CDC_SysAdmin when active</strong></span></div>
+                </div>
+                <div class="chan">
+                  <div class="chan-head"><h4>Instagram</h4><span class="tag">Not yet active</span></div>
+                  <p>Present under Meta, in its place. The Meta verticals are framed as future use in the knowledge base — prepared, not active.</p>
+                  <div class="chan-meta"><span>Handles: <strong>per project, when activated</strong></span><span>Funnel place: <strong>reach &amp; engagement</strong></span><span>Budget line: <strong>Meta advertising, set by CDC_SysAdmin when active</strong></span></div>
+                </div>
+                <div class="chan">
+                  <div class="chan-head"><h4>WhatsApp groups</h4><span class="tag">Not yet active</span></div>
+                  <p>Demo group one — not yet active. Demo group two — not yet active. Inactive channels show no measurements.</p>
+                  <div class="chan-meta"><span>Groups: <strong>per project, when activated</strong></span><span>Funnel place: <strong>engagement &amp; follow-through</strong></span><span>Budget line: <strong>none — organic</strong></span></div>
+                </div>
+              </div>
+
+              <div class="add-sub">
+                <h4>Adding a sub-channel</h4>
+                <p>A new sub-channel is added <strong>under its platform, inside this one space</strong> — never as a new section elsewhere. It inherits the same anatomy on arrival: handles scoped per project, a funnel place, a budget line where advertising applies, and its learnings recorded beside the platform's other sub-channels. X Live is the standing example of the pattern: carried here in reserve today, ready to activate in place for an internal team session or an affiliate broadcast.</p>
+                <div class="add-row"><strong>+ Add sub-channel</strong><span class="muted">Under X or under Meta — named, scoped per project, measured on the same funnel.</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== BUDGETS ===== -->
+          <section class="view" id="view-budgets" aria-label="Budgets">
+            <p class="eyebrow">Content Desk · Budgets</p>
+            <h1>Budgets &amp; expenditure</h1>
+            <p class="lede">The general operating budgets, and what they actually cost — the desk's running lines: <strong>MCP · API · Agent setup · Subscriptions · Agent pay</strong>. This is one of three segregated money areas. Advertising spend stands in its own section, and AI &amp; inference funding in its own — neither is folded into the general budgets, and the general budgets carry neither.</p>
+            <p class="lede">A budget is set ahead as <strong>projected</strong>. Once its date passes, what was actually spent stands beside it as <strong>realized</strong> — the same line, read before and after the fact, never rewritten.</p>
+
+            <div class="period-bar">
+              <div class="period-field">
+                <label for="budgetPeriod">Budget period</label>
+                <select class="period-select" id="budgetPeriod">
+                  <option value="daily" selected>Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </div>
+              <p class="period-note" id="periodNote">Demonstration figures for one project. The current day is still open: its amounts stand as projected until the day closes, when the spent amounts are recorded as realized.</p>
+            </div>
+
+            <div class="card">
+              <div class="b-row b-head" aria-hidden="true">
+                <span class="b-cat">Category</span>
+                <span class="b-amt"><span class="amt">Projected</span></span>
+                <span class="b-amt"><span class="amt">Realized</span></span>
+              </div>
+              <div id="budgetRows"></div>
+              <div class="b-row b-total">
+                <span class="b-cat">Total — <span style="display:inline;font-size:15px;color:var(--ink)" id="budgetTotalLbl">daily budget</span></span>
+                <span class="b-amt"><span class="amt" id="budgetProjTotal">$0.00</span><span class="cap">Projected</span></span>
+                <span class="b-amt real"><span class="amt" id="budgetRealTotal">$0.00</span><span class="cap">Realized</span></span>
+              </div>
+              <p class="small muted" style="margin-top:14px">Demonstration figures. A realized figure of $0.00 means the line's date has not yet passed or nothing was spent against it; it is never an estimate. Advertising and inference money never appears in this table — each stands in its own section, under its own lines.</p>
+            </div>
+
+            <h2 class="sec">Funding sources</h2>
+            <p class="body">Each budget is funded from a named source — the asset it draws on. A card or a wallet is recorded against the lines it pays for, most often subscriptions and agent pay, so every realized figure can be traced to the source it was drawn from.</p>
+            <div class="card">
+              <div class="src-row">
+                <div class="src-main"><strong>Debit card ···· 4821</strong><span>Bank account card on file — demonstration</span></div>
+                <span class="tag ink">Subscriptions</span>
+              </div>
+              <div class="src-row">
+                <div class="src-main"><strong>Credit card ···· 9034</strong><span>Card on file — demonstration</span></div>
+                <span class="tag ink">MCP · API</span>
+              </div>
+              <div class="src-row">
+                <div class="src-main"><strong>Digital wallet — desk wallet</strong><span>Wallet address on file, held per project — demonstration</span></div>
+                <span class="tag ink">Agent pay</span>
+              </div>
+              <div class="src-add">
+                <strong>+ Add a funding source</strong>
+                <div class="src-add-fields">
+                  <div>
+                    <label for="srcType">Source type</label>
+                    <select class="src-select" id="srcType">
+                      <option>Debit card</option>
+                      <option>Credit card</option>
+                      <option>Digital wallet</option>
+                      <option>Other asset source</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="srcUse">Pays for</label>
+                    <select class="src-select" id="srcUse">
+                      <option>Subscriptions</option>
+                      <option>Agent pay</option>
+                      <option>Subscriptions &amp; agent pay</option>
+                      <option>MCP · API · Agent setup</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="small muted" style="margin-top:12px">The common sources are a debit card, a credit card, or a digital wallet; another asset source a project actually uses can be named in its place. A source is recorded against the budget lines it funds — recording a source moves no money.</p>
+              </div>
+            </div>
+
+            <h2 class="sec">What the ledger holds</h2>
+            <ul class="facts">
+              <li><strong>Expenditure by category and by project</strong> — MCP, API, agent setup, subscriptions, and agent pay, each recorded against the project it served.</li>
+              <li><strong>Projected, then realized.</strong> Every line is set ahead as projected; once the date passes, the spent amount is recorded as realized beside it, and the pair is the line's history.</li>
+              <li><strong>Segregated by design.</strong> Token-stake positions and inference funding stand in AI &amp; Inference; advertising budgets stand in Advertising. Nothing crosses between the three areas inside a consolidated figure.</li>
+              <li><strong>Per-handle separation</strong> — expenditure follows the same separation as outcomes, so one project's costs are never read inside another project's return.</li>
+              <li><strong>Operator data.</strong> The ledger is part of why the module is operator-only: it never transits a gate a self-selective journey can join.</li>
+            </ul>
+          </section>
+
+          <!-- ===== ADVERTISING ===== -->
+          <section class="view" id="view-advertising" aria-label="Advertising">
+            <p class="eyebrow">Content Desk · Advertising</p>
+            <h1>Advertising spend &amp; budgets</h1>
+            <p class="lede">Advertising money stands on its own — segregated from the general budgets and from AI &amp; inference funding, never folded into either. Advertising in the module is confined to <strong>X and Meta</strong>, and its budgets run on the same rule as every budget here: set ahead as <strong>projected</strong>, recorded as <strong>realized</strong> once the date passes.</p>
+
+            <div class="period-bar">
+              <div class="period-field">
+                <label for="advPeriod">Budget period</label>
+                <select class="period-select" id="advPeriod">
+                  <option value="daily" selected>Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </div>
+              <p class="period-note" id="advPeriodNote">Demonstration figures for one project. The current day is still open: its amounts stand as projected until the day closes, when the spent amounts are recorded as realized.</p>
+            </div>
+
+            <div class="card">
+              <div class="b-row b-head" aria-hidden="true">
+                <span class="b-cat">Advertising line</span>
+                <span class="b-amt"><span class="amt">Projected</span></span>
+                <span class="b-amt"><span class="amt">Realized</span></span>
+              </div>
+              <div id="advRows"></div>
+              <div class="b-row b-total">
+                <span class="b-cat">Total — <span style="display:inline;font-size:15px;color:var(--ink)" id="advTotalLbl">daily advertising budget</span></span>
+                <span class="b-amt"><span class="amt" id="advProjTotal">$0.00</span><span class="cap">Projected</span></span>
+                <span class="b-amt real"><span class="amt" id="advRealTotal">$0.00</span><span class="cap">Realized</span></span>
+              </div>
+              <p class="small muted" style="margin-top:14px">Demonstration figures. The Meta lines are budgeted ahead and stand ready; the Meta phase is not yet open, so nothing has been spent against them and their realized figures stand at $0.00. Budget authority for every advertising line is the CDC_SysAdmin grant recorded in SysAdmin &amp; Permissions — a budget is a permission structure, not a spend, and actual spend stands behind its own tap gate.</p>
+            </div>
+
+            <h2 class="sec">Funding source</h2>
+            <p class="body">Advertising draws on its own recorded source, kept apart from the sources that fund the general budgets, so paid spend is always traceable to the account it was drawn from.</p>
+            <div class="card">
+              <div class="src-row">
+                <div class="src-main"><strong>Credit card ···· 3310</strong><span>Card on file for the advertising accounts — demonstration</span></div>
+                <span class="tag ink">X Ads · Meta</span>
+              </div>
+              <div class="src-row">
+                <div class="src-main"><strong>Digital wallet — ads wallet</strong><span>Wallet held per project, for advertising settlement where a platform takes it — demonstration</span></div>
+                <span class="tag ink">X Ads</span>
+              </div>
+              <p class="small muted" style="margin-top:14px">Recording a source moves no money. A source is the asset a realized advertising figure was drawn from — a card or a wallet, as the project's advertising accounts are set up.</p>
+            </div>
+          </section>
+
+          <!-- ===== AI & INFERENCE ===== -->
+          <section class="view" id="view-ai" aria-label="AI and inference">
+            <p class="eyebrow">Content Desk · AI &amp; Inference</p>
+            <h1>AI &amp; inference</h1>
+            <p class="lede">The desk's model layer, standing on its own — segregated from the general budgets and from advertising, never folded into either. This section holds two things: <strong>which models are chosen</strong> for the desk's work, and <strong>how that inference is funded</strong> — credits, token-stake positions, and per-vendor inference funding. Its budgets run on the same rule as the other two areas: set ahead as <strong>projected</strong>, recorded as <strong>realized</strong> once the date passes — read here, in this section only. A project that runs no AI carries nothing here, and nothing here is owed by the other money areas.</p>
+
+            <div class="period-bar">
+              <div class="period-field">
+                <label for="aiPeriod">Budget period</label>
+                <select class="period-select" id="aiPeriod">
+                  <option value="daily" selected>Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </div>
+              <p class="period-note" id="aiPeriodNote">Demonstration figures for one project. The current day is still open: its amounts stand as projected until the day closes, when the spent amounts are recorded as realized.</p>
+            </div>
+
+            <div class="card">
+              <div class="b-row b-head" aria-hidden="true">
+                <span class="b-cat">Model line</span>
+                <span class="b-amt"><span class="amt">Projected</span></span>
+                <span class="b-amt"><span class="amt">Realized</span></span>
+              </div>
+              <div id="aiRows"></div>
+              <div class="b-row b-total">
+                <span class="b-cat">Total — <span style="display:inline;font-size:15px;color:var(--ink)" id="aiTotalLbl">daily inference budget</span></span>
+                <span class="b-amt"><span class="amt" id="aiProjTotal">$0.00</span><span class="cap">Projected</span></span>
+                <span class="b-amt real"><span class="amt" id="aiRealTotal">$0.00</span><span class="cap">Realized</span></span>
+              </div>
+              <p class="small muted" style="margin-top:14px">Demonstration figures. Each line is one chosen model, drawn against its own vendor's credits; realized is what inference actually consumed in the period. Inference money never appears in the general budgets or in advertising — each of the three areas stands in its own section, under its own lines.</p>
+            </div>
+
+            <h2 class="sec">Models chosen</h2>
+            <div class="card">
+              <ul class="facts">
+                <li><strong>Reasoning &amp; guidance model</strong> — the model behind the guidance layer and the monthly review's consolidation work. <span class="muted">(Demonstration selection.)</span></li>
+                <li><strong>Drafting model</strong> — the faster model used for generation and drafting runs, where volume matters more than depth. <span class="muted">(Demonstration selection.)</span></li>
+                <li><strong>Review model</strong> — the model used to check and score work before it reaches a human gate. <span class="muted">(Demonstration selection.)</span></li>
+              </ul>
+              <p class="small muted" style="margin-top:14px">Selections are recorded per project: which model, for which work, chosen by whom. A change of model is a change of record, made at the desk — never by the guidance layer itself.</p>
+            </div>
+
+            <h2 class="sec">How inference is funded</h2>
+            <div class="grid3">
+              <div class="card"><div class="stat-num">$320.00</div><div class="stat-lbl">Demonstration prepaid inference credits standing across vendors, all projects</div></div>
+              <div class="card"><div class="stat-num">12,500</div><div class="stat-lbl">Demonstration token-stake position held against one project's content line</div></div>
+              <div class="card"><div class="stat-num">2</div><div class="stat-lbl">Demonstration projects carrying a stake position; positions are held per project, never pooled</div></div>
+            </div>
+            <div class="card">
+              <ul class="facts">
+                <li><strong>Credits</strong> — inference is drawn against prepaid credits held with each vendor; the balance standing, per vendor, is the record of what inference a project can still run.</li>
+                <li><strong>Per-vendor funding</strong> — each vendor's inference is funded separately, in that vendor's own credits or stake, so one vendor's funding is never read as another's.</li>
+                <li><strong>Token-stake positions</strong> — the stake a project holds, its movement, and the content line it stands against, recorded per project under the handle separation.</li>
+                <li><strong>Funding sources</strong> — credits are topped up from a recorded source, a card or a digital wallet, named against the vendor line it funds. Recording a source moves no money.</li>
+                <li><strong>Operator data.</strong> Inference funding is part of why the module is operator-only: it never transits a gate a self-selective journey can join.</li>
+              </ul>
+            </div>
+
+            <h2 class="sec">Funding sources</h2>
+            <p class="body">Inference draws on its own recorded sources, kept apart from the sources that fund the general budgets and advertising, so every realized inference figure can be traced to the source that topped up the vendor line it was drawn from.</p>
+            <div class="card">
+              <div class="src-row">
+                <div class="src-main"><strong>Credit card ···· 7716</strong><span>Card on file — tops up Vendor A inference credits — demonstration</span></div>
+                <span class="tag ink">Reasoning · Drafting</span>
+              </div>
+              <div class="src-row">
+                <div class="src-main"><strong>Digital wallet — inference wallet</strong><span>Wallet held per project — tops up Vendor B credits and holds the token-stake position — demonstration</span></div>
+                <span class="tag ink">Review · Stake</span>
+              </div>
+              <p class="small muted" style="margin-top:14px">Recording a source moves no money. A source is the asset a vendor line's credits were funded from — a card or a wallet, as the project's vendor accounts are set up.</p>
+            </div>
+          </section>
+
+          <!-- ===== SYSADMIN & PERMISSIONS ===== -->
+          <section class="view" id="view-sysadmin" aria-label="SysAdmin and permissions">
+            <p class="eyebrow">Content Desk · SysAdmin</p>
+            <h1>SysAdmin &amp; Permissions</h1>
+            <p class="lede">Who may set what. The budgets themselves live in their own sections — the general budgets in Budgets, the advertising budgets in Advertising; this section holds the authority behind them. A budget is a permission structure and a record — it says what may be spent, where, and by whose authority. A budget is not a spend: the standing tap gate on actual spend stands unrelaxed, whatever a budget record says.</p>
+
+            <h2 class="sec">The role</h2>
+            <ul class="facts">
+              <li><strong>CDC_SysAdmin</strong> holds the advertising spend budgets — advertising confined to <strong>X and Meta</strong>, the only channels a budget record accepts.</li>
+              <li><strong>Permissioned by project name.</strong> Budget authority and record access run per project, under the handle separation — never across projects.</li>
+              <li><strong>Global grant.</strong> A grant may take the form <strong>“global — all projects”</strong> — every project within the SysAdmin's own ecosystem, in one entry. Cross-ecosystem tenant isolation stands unchanged.</li>
+              <li><strong>The SysAdmin default.</strong> Every CDC_SysAdmin is the SysAdmin until a SysAdmin is designated as a distinct role; once designated, only the SysAdmin designates or revokes further CDC_SysAdmins.</li>
+              <li><strong>Default attribution.</strong> Ecosystem personnel hold all module permissions by default. The sole exception is organizational hierarchical financial settings — ceilings and consolidated financial configuration — which are read and written only under a CDC_SysAdmin grant naming the project, or a same-tenant global grant.</li>
+              <li><strong>White-label.</strong> In an affiliate's application, the affiliate's own SysAdmin holds the role for their application only.</li>
+            </ul>
+
+            <h2 class="sec">Demonstration authority record</h2>
+            <div class="card">
+              <h3>Deploy interface — demonstration</h3>
+              <ul class="facts">
+                <li>Surfaces in scope: <strong>Demo surface — home feed</strong></li>
+                <li>Handles in scope: <strong>@demo-brand, @demo-events</strong></li>
+                <li>Sub-platform: <strong>X Ads</strong> — the budget lands where the advertising runs</li>
+                <li>Caps: <strong>$5.00 per piece · $25.00</strong> ceiling, as recorded — the amounts themselves stand in the Budgets section, projected and realized</li>
+                <li>Authority: <strong>CDC_SysAdmin grant, per project name</strong> — the grant is the recorded authority; each entry carries who set it</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ===== GUIDANCE ===== -->
+          <section class="view" id="view-guidance" aria-label="Guidance">
+            <p class="eyebrow">Content Desk · Guidance</p>
+            <h1>Agentic guidance</h1>
+            <p class="lede">Guidance serves the team user inside the module, in the DI² manner: an interaction with the surface triggers a back-end response that reads the project's own records and directs the user toward the next fitted action — maximum alignment to the user's interest and objectives, from the project's own evidence.</p>
+
+            <div class="ink-band">
+              <p class="band-eyebrow">Demonstration guidance · One project</p>
+              <h3>Follow-through is the thin stage</h3>
+              <p>Engagement on X Organic is strong and follow-through is where this project's funnel thins. The fitted next action: prepare a follow-through push on X Organic and X Affiliates against that stage — X Live stays in reserve here, for an internal team session or an affiliate broadcast only — and hold X Ads spend at its recorded line until the follow-through evidence lands. Cited from the knowledge base: <em>Return on attention</em> · <em>The per-project conversion funnel</em>.</p>
+            </div>
+
+            <h2 class="sec">The bounds</h2>
+            <ul class="facts">
+              <li><strong>Project-scoped.</strong> Guidance reads the requesting project's records only — no cross-project totals, no other project's evidence in the answer.</li>
+              <li><strong>KB-cited.</strong> Every guidance answer carries the knowledge-base entries it rests on, seeded or learned, labelled as which.</li>
+              <li><strong>It advises and prepares.</strong> Guidance never posts, sends, publishes, deploys, or spends. Actions remain the user's, taken at the user's gate.</li>
+              <li><strong>Read-only.</strong> The guidance layer writes nothing to budgets, roles, or settings; what it learns from usage enters the knowledge base as provenance-labelled entries, under the seeded record.</li>
+            </ul>
+          </section>
+
+          <!-- ===== KNOWLEDGE BASE ===== -->
+          <section class="view" id="view-knowledge" aria-label="Knowledge Base">
+            <p class="eyebrow">Content Desk · Knowledge Base</p>
+            <h1>The learning knowledge base</h1>
+            <p class="lede">The knowledge base is the ecosystem's learning record: a seeded record drawn from the filed documents, and learnings derived from each project's own outcome and usage records. All learnings are adopted into the base as consolidated written succinct summaries — the summary is the adopted form of the learning, refreshed in place as its evidence grows, with the entries beneath it kept as its evidence.</p>
+            <p class="lede">Four lenses present the same base, each written in its context. A presentation is a derived view over separated records — it touches no record, and where a lens has nothing yet, it says so plainly.</p>
+
+            <div class="lens-bar" role="group" aria-label="Knowledge base lenses">
+              <button class="lens-btn active" type="button" data-lens="finance">Finance</button>
+              <button class="lens-btn" type="button" data-lens="budgeting">Budgeting</button>
+              <button class="lens-btn" type="button" data-lens="sysadmin">CDC_SysAdmin operational</button>
+              <button class="lens-btn" type="button" data-lens="social">Social media verticals</button>
+            </div>
+
+            <div class="lens-panel active" id="lens-finance">
+              <div class="card">
+                <h3>Finance — learnings in their financial context</h3>
+                <p class="body">Each learning is explained where it sits in the funnel and what it means for return against expenditure. The standing reading: return is computed per project, against that project's own advertising and operating expenditure, because attention earned on one project's handles says nothing about another's. Paid reach is credited only with the return above the organic baseline the same handles already earn — the funnel position of a learning is part of its financial meaning, since a learning at the follow-through stage is worth more than the same count at reach.</p>
+                <h4>Adopted summary, in this lens</h4>
+                <p class="body">“Follow-through converts attention that organic posting only engages. In financial terms: the cheapest conversion the desk earns is time spent carrying an already-engaged audience to the next step — through X Affiliates and follow-through content on X Organic — and spend moved from bought reach to follow-through has returned more per dollar than any other reallocation on record. X Live is not in regular use and carries no such reading until it is activated for an internal or affiliate broadcast.” <span class="muted">(Demonstration summary — the adopted form a learning takes in this lens.)</span></p>
+              </div>
+            </div>
+
+            <div class="lens-panel" id="lens-budgeting">
+              <div class="card">
+                <h3>Budgeting — learnings against the budget records</h3>
+                <p class="body">Learnings are explained against the budget records, the ceilings, and the channel budgets on X and Meta. The budgeting lens answers a narrower question than the finance lens: not what a learning is worth, but what it means for the lines already set — which budget it bears on, whether the recorded caps held while the evidence gathered, and whether a ceiling is doing work or merely sitting. A presentation never touches a record: a budget changes only through a CDC_SysAdmin grant, at the desk, never from a lens.</p>
+                <h4>Adopted summary, in this lens</h4>
+                <p class="body">“Per-piece caps held across the month on every recorded line; the binding constraint was the daily ceiling on one project, reached twice. The learning for budgeting is that the ceiling, not the piece cap, is the control that actually governs spend on that line.” <span class="muted">(Demonstration summary.)</span></p>
+              </div>
+            </div>
+
+            <div class="lens-panel" id="lens-sysadmin">
+              <div class="card">
+                <h3>CDC_SysAdmin — operational guidance</h3>
+                <p class="body">The permission model, presented as working guidance for internal users. Personnel hold all module permissions by default; restriction is expressed through the SysAdmin configuration, never by withholding the default. The one class outside the default is hierarchical financial settings: ceilings and consolidated financial configuration, read and written only under a CDC_SysAdmin grant — per project name, or as a global grant across all projects in the SysAdmin's own ecosystem.</p>
+                <h4>Asked and answered, in the base</h4>
+                <ul class="facts">
+                  <li><strong>Who is the SysAdmin?</strong> Every CDC_SysAdmin is, until a distinct SysAdmin is designated; from then on, only the SysAdmin designates or revokes CDC_SysAdmins.</li>
+                  <li><strong>Does a budget spend money?</strong> No. A budget is a permission structure and a record. Actual spend stands behind its own tap gate.</li>
+                  <li><strong>Can a grant reach another tenant?</strong> Never. A global grant reaches all projects inside the grant-holder's own ecosystem, and nothing outside it.</li>
+                  <li><strong>Where do restrictions live?</strong> In the SysAdmin configuration — grants as versioned configuration, scoped by project name.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="lens-panel" id="lens-social">
+              <div class="card">
+                <h3>Social media verticals — functional guidance</h3>
+                <p class="body">Guidance organized by vertical — X · Facebook · Instagram · WhatsApp — for future external use, scoped as the reader's authority runs: within one project, or across a portion or all of the ad vendors in that reader's own scope. The X verticals are the working surface today. The Meta verticals are framed as future use — present, not yet active — and this view prepares guidance only; it posts and sends nothing.</p>
+                <h4>How scoping holds</h4>
+                <ul class="facts">
+                  <li><strong>Exact per-vendor scoping.</strong> A view scoped to X and Instagram carries X and Instagram items — content filed under an umbrella channel never leaks into a partial scope.</li>
+                  <li><strong>Provenance stays on the item.</strong> Every learning keeps its project and vendor provenance in every view that shows it.</li>
+                  <li><strong>The seeded record governs.</strong> Where a learning bears against the seeded record, the seeded record stands, and the lens shows that openly.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h2 class="sec">How a learning is adopted</h2>
+            <ul class="chain">
+              <li><strong>Outcome &amp; usage records</strong> — what a project did, and what it earned, recorded per handle and sub-platform.</li>
+              <li class="arrow" aria-hidden="true">↓</li>
+              <li><strong>Learned entries</strong> — derived from a project's own records at an evidence threshold, provenance-labelled, ranked below the seeded record.</li>
+              <li class="arrow" aria-hidden="true">↓</li>
+              <li><strong>Adopted summaries</strong> — the granular entries rolled up into consolidated, succinct written summaries: the adopted form of the learning in the base.</li>
+              <li class="arrow" aria-hidden="true">↓</li>
+              <li><strong>Crystallized summaries</strong> — the distilled durable residue, produced by the monthly review's further consolidation.</li>
+            </ul>
+          </section>
+
+          <!-- ===== MONTHLY REVIEWS ===== -->
+          <section class="view" id="view-reviews" aria-label="Monthly Reviews">
+            <p class="eyebrow">Content Desk · Monthly Reviews</p>
+            <h1>The monthly review</h1>
+            <p class="lede">Monthly, the learnings are reviewed for one of two dispositions: expungement, or further consolidation — distilling them further, to crystallize the learning aspects. The review stands in one monthly frame alongside the month's other reviews: separate reviews, each with its own subject, record, and dispositions, connected in a single cycle record so the month reads whole in one place.</p>
+
+            <h2 class="sec">The two dispositions</h2>
+            <div class="grid2">
+              <div class="card">
+                <h3>Expungement</h3>
+                <p class="body">A learning that no longer holds is removed — never silently. An expunged item leaves a tombstone in the base: its provenance, the reason, and the review date, so the record of what was once believed, and why it stopped being believed, survives the item itself.</p>
+              </div>
+              <div class="card">
+                <h3>Further consolidation</h3>
+                <p class="body">Learnings that hold are consolidated further into crystallized summaries — the distilled durable residue of the month's evidence. The full chain stays traversable: crystallized summary ← adopted summaries ← learned entries ← the outcome and usage records beneath them.</p>
+              </div>
+            </div>
+
+            <h2 class="sec">Demonstration cycle record — one month</h2>
+            <div class="card">
+              <ul class="facts">
+                <li>Learnings reviewed: <strong>14</strong> · consolidated further: <strong>3</strong> · expunged: <strong>1</strong> (tombstone retained) · crystallized summaries standing: <strong>5</strong></li>
+                <li><strong>KB learning review</strong> — this review: the base's learnings, summaries, and crystallizations, dispositioned above.</li>
+                <li><strong>Monthly learning synthesis</strong> — the loop's own monthly review of what the month's work taught, standing as its own review in the same frame.</li>
+                <li><strong>Owners' IP monthly scan</strong> — registered in this frame <strong>by reference</strong>: the scan runs where it already lives, on the last day of each month, updating each changed folder in the owners' IP repo and archiving the prior version behind the current one. Connected here; executed there.</li>
+              </ul>
+              <p class="small muted" style="margin-top:14px">Demonstration record. Figures are sample data in the module's demonstration form.</p>
+            </div>
+          </section>
+
+          <!-- ===== OTHER HUB AREAS ===== -->
+          <section class="view" id="view-area" aria-label="Hub area">
+            <p class="eyebrow">C3 Hub</p>
+            <h1 id="areaTitle">Hub area</h1>
+            <p class="lede" id="areaText">This area of the C3 hub stands in the hub itself. This Space presents the Command Center in its own admin console; switch the placement at the top of the navigation to read the module in its C3 hub form, nested under Enterprise Services.</p>
+            <div class="card">
+              <p class="body">In the hub form the frame is the hub's own: Treasury · Talent · Enterprise Services · UZE Intelligence · Settings, with the Command Center in its place on the enterprise side — so the module reads there exactly where it installs.</p>
+            </div>
+          </section>
+
+        </main>
+
+        <footer class="site">
+          <div>© 2026 <a href="https://uzemarkets.com" aria-label="UZEmarkets"><span class="wordmark"><img class="wm-swoop" src="assets/swoop.png" alt="" /><span class="uze">UZE</span>markets</span></a></div>
+          <p class="foot-note">Content Desk Command Center · Admin Console · Also resident in the C3 Hub, under Enterprise Services</p>
+        </footer>
       </div>
-      <p class="meta" style="margin-top:12px">Spend against cap: $3.40 of $25.00 per cycle · $5.00 per piece</p>
-      <div class="bar"><div class="barFill"></div></div>
-    </section>
+    </div>
 
-    <section class="card" aria-label="Outcomes by handle">
-      <h2 class="cardTitle">Outcomes by handle</h2>
-      <div class="tableWrap" tabindex="0"><table>
-        <thead><tr><th>Handle</th><th>Records</th><th>Completions</th><th>Refusals</th><th>Return on attention</th></tr></thead>
-        <tbody>
-          <tr><td>@demo-brand</td><td>7</td><td>11</td><td>2</td><td>1.22 completions per attention unit (9 recorded)</td></tr>
-          <tr><td>@demo-events</td><td>5</td><td>6</td><td>3</td><td>0.86 completions per attention unit (7 recorded)</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">Completions and refusals are separate columns, as recorded. Handles are never blended into a pooled figure.</p>
-    </section>
+    <script>
+      (function () {
+        var shell = document.getElementById('shell');
+        var collapseBtn = document.getElementById('collapseBtn');
+        var collapseLbl = document.getElementById('collapseLbl');
+        var entGroup = document.getElementById('entGroup');
+        var entToggle = document.getElementById('entToggle');
+        var content = document.querySelector('.content');
 
-    <section class="card" aria-label="Cycles">
-      <h2 class="cardTitle">Cycles</h2>
-      <ul class="list">
-        <li class="fact">cycle-demo-001 — concluded · spend $6.20</li>
-        <li class="fact">cycle-demo-002 — concluded · spend $5.10</li>
-        <li class="fact">cycle-demo-003 — gated · gate: <strong>awaiting-principal-post</strong> · spend $3.40</li>
-      </ul>
-    </section>
+        function showView(id) {
+          var views = document.querySelectorAll('.view');
+          for (var i = 0; i < views.length; i++) views[i].classList.remove('active');
+          var target = document.getElementById('view-' + id);
+          if (target) target.classList.add('active');
+          content.scrollTop = 0;
+          window.scrollTo(0, 0);
+        }
 
-    <section class="card" aria-label="Pieces">
-      <h2 class="cardTitle">Pieces and finish state</h2>
-      <ul class="list">
-        <li class="fact">demo-piece-1 — complete</li>
-        <li class="fact">demo-piece-2 — complete</li>
-        <li class="fact">demo-piece-3 — gated: chosen-thumbnail</li>
-        <li class="fact">demo-piece-4 — complete</li>
-      </ul>
-    </section>
+        function setActive(btn) {
+          var key = btn ? (btn.getAttribute('data-view') || btn.getAttribute('data-area')) : null;
+          var items = document.querySelectorAll('.rail .nav-item');
+          for (var i = 0; i < items.length; i++) {
+            var k = items[i].getAttribute('data-view') || items[i].getAttribute('data-area');
+            items[i].classList.toggle('active', !!key && k === key);
+          }
+        }
 
-    <section class="card" aria-label="Comparison axes">
-      <h2 class="cardTitle">Comparison axes</h2>
-      <p class="groupLabel">@demo-brand</p>
-      <ul class="list">
-        <li class="fact">motion-vs-non-motion — no finding (insufficient-records)</li>
-        <li class="fact">captioned-vs-not — no finding (insufficient-records)</li>
-      </ul>
-      <p class="groupLabel">@demo-events</p>
-      <ul class="list">
-        <li class="fact">motion-vs-non-motion — no finding (insufficient-records)</li>
-      </ul>
-    </section>
+        var navItems = document.querySelectorAll('.rail .nav-item');
+        for (var i = 0; i < navItems.length; i++) {
+          navItems[i].addEventListener('click', function () {
+            var view = this.getAttribute('data-view');
+            var area = this.getAttribute('data-area');
+            setActive(this);
+            if (view) {
+              showView(view);
+            } else if (area) {
+              document.getElementById('areaTitle').textContent = area;
+              document.getElementById('areaText').textContent =
+                area + ' is a resident area of the C3 hub, standing in the hub itself. ' +
+                'This Space presents the Command Center in its own admin console; switch the placement at the top of the navigation to read the module in its C3 hub form, nested under Enterprise Services.';
+              showView('area');
+            }
+          });
+        }
 
-    <section class="card span2" aria-label="AI Expenditure">
-      <h2 class="cardTitle">AI Expenditure</h2>
-      <div class="figures">
-        <div class="figure"><span class="figureValue">$46.70</span><span class="figureLabel">Consolidated AI spend</span></div>
-        <div class="figure"><span class="figureValue">Reconciled</span><span class="figureLabel">Consolidated = sum of detail</span></div>
-      </div>
-      <div class="tableWrap" tabindex="0" style="margin-top:16px"><table>
-        <thead><tr><th>Vendor</th><th>Amount</th><th>Period</th><th>Source</th></tr></thead>
-        <tbody>
-          <tr><td>Demo Video Service</td><td>$14.70</td><td>2026-12</td><td>loop credit events (mock)</td></tr>
-          <tr><td>Demo AI Subscription</td><td>$20.00</td><td>2026-12</td><td>entered record (mock)</td></tr>
-          <tr><td>Demo Workspace Suite</td><td>$12.00</td><td>2026-12</td><td>entered record (mock)</td></tr>
-        </tbody>
-      </table></div>
-      <p class="groupLabel">Token-stake positions (capex)</p>
-      <div class="tableWrap" tabindex="0"><table>
-        <thead><tr><th>Position</th><th>Cost</th><th>Mark</th><th>Mark source / time</th><th>Free-usage value</th><th>Combined ROI</th></tr></thead>
-        <tbody>
-          <tr><td>Demo stake position (fictional)</td><td>$250.00</td><td>$275.00</td><td>demo fixture feed · 2026-12-07T00:00:00Z</td><td>$40.00</td><td>26%</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">Triangulated ROI: appreciation against cost basis, plus free-usage value received, over the cost of the position. Marks carry their source and time; a stale mark is labelled stale.</p>
-    </section>
+        function setBarExpanded(expanded) {
+          shell.classList.toggle('mini', !expanded);
+          collapseBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+          collapseBtn.setAttribute('aria-label', expanded ? 'Collapse navigation' : 'Expand navigation');
+          collapseLbl.textContent = expanded ? 'Collapse' : 'Expand';
+        }
 
-    <section class="card" aria-label="Meta channels">
-      <h2 class="cardTitle">Meta channels</h2>
-      <p class="groupLabel">Facebook <span class="tag">not yet active</span></p>
-      <p class="groupLabel">Instagram <span class="tag">not yet active</span></p>
-      <p class="groupLabel">WhatsApp groups <span class="tag">not yet active</span></p>
-      <ul class="list">
-        <li class="inactive">Demo group one — not yet active</li>
-        <li class="inactive">Demo group two — not yet active</li>
-      </ul>
-      <p class="note">Navigation is present from this build; functionality comes when the Meta phase opens. Inactive channels show no measurements.</p>
-    </section>
+        entToggle.addEventListener('click', function () {
+          var closed = entGroup.classList.toggle('closed');
+          entToggle.setAttribute('aria-expanded', closed ? 'false' : 'true');
+          if (closed && shell.classList.contains('mini')) setBarExpanded(true);
+        });
 
-    <section class="card" aria-label="Deploy interface">
-      <h2 class="cardTitle">Deploy interface</h2>
-      <ul class="list">
-        <li class="fact">Surfaces in scope: Demo surface — home feed</li>
-        <li class="fact">Handles in scope: @demo-brand, @demo-events</li>
-        <li class="fact">Cadence: weekly</li>
-        <li class="fact">Caps: $5.00 per piece · $25.00 per cycle</li>
-        <li class="fact">State: <span id="deployState">gated</span> · gate: <strong>awaiting-principal-post</strong></li>
-      </ul>
-      <div class="controls">
-        <button type="button" class="pill" data-action="running">Start</button>
-        <button type="button" class="pillSecondary" data-action="paused">Pause</button>
-        <button type="button" class="pillSecondary" data-action="running">Resume</button>
-        <button type="button" class="pillSecondary" data-action="stopped">Stop</button>
-      </div>
-      <p class="note" id="controlNote"></p>
-      <p class="note">This interface governs the loop's configuration and control state. It does not post, send, or apply anything.</p>
-    </section>
-  </div>
-</main>
-<script>
-  document.querySelectorAll("[data-action]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      document.getElementById("deployState").textContent = b.getAttribute("data-action");
-      document.getElementById("loopState").textContent = b.getAttribute("data-action");
-      document.getElementById("controlNote").textContent = "Demonstration mode — the control state shown is local to this demo.";
-    });
-  });
-</script>
-</body>
+        collapseBtn.addEventListener('click', function () {
+          setBarExpanded(shell.classList.contains('mini'));
+        });
+
+        /* Placement: own console (primary) ⇄ nested in the C3 hub */
+        var placeBtns = document.querySelectorAll('.place-btn');
+        var railEyebrow = document.getElementById('railEyebrow');
+        for (var p = 0; p < placeBtns.length; p++) {
+          placeBtns[p].addEventListener('click', function () {
+            for (var q = 0; q < placeBtns.length; q++) placeBtns[q].classList.remove('active');
+            this.classList.add('active');
+            var hub = this.getAttribute('data-form') === 'hub';
+            shell.classList.toggle('form-hub', hub);
+            railEyebrow.textContent = hub ? 'C3 Hub · Console' : 'Content Desk · Admin Console';
+            if (shell.classList.contains('mini')) setBarExpanded(true);
+          });
+        }
+
+        /* Budgets — Daily · Weekly · Monthly, projected vs realized (demonstration data) */
+        var budgetData = {
+          daily: {
+            totalLabel: 'daily budget',
+            note: 'Demonstration figures for one project. The current day is still open: its amounts stand as projected until the day closes, when the spent amounts are recorded as realized.',
+            rows: [
+              ['MCP', 'Model Context Protocol connections', 12.00, 9.40],
+              ['API', 'API calls and usage', 22.00, 15.10],
+              ['Agent setup', 'Agent configuration and setup work', 10.00, 10.00],
+              ['Subscriptions', 'Tool and platform subscriptions', 8.40, 8.40],
+              ['Agent pay', 'Pay for agent work performed', 18.00, 3.90]
+            ]
+          },
+          weekly: {
+            totalLabel: 'weekly budget',
+            note: 'Demonstration figures for one project. Days of this week that have passed stand as realized; the days still ahead stand as projected until each date passes.',
+            rows: [
+              ['MCP', 'Model Context Protocol connections', 60.00, 52.25],
+              ['API', 'API calls and usage', 110.00, 96.40],
+              ['Agent setup', 'Agent configuration and setup work', 45.00, 45.00],
+              ['Subscriptions', 'Tool and platform subscriptions', 42.00, 42.00],
+              ['Agent pay', 'Pay for agent work performed', 83.00, 60.00]
+            ]
+          },
+          monthly: {
+            totalLabel: 'monthly budget',
+            note: 'Demonstration figures for one project, for the last closed month: every date in the period has passed, so each line stands fully realized beside the amount that was projected for it.',
+            rows: [
+              ['MCP', 'Model Context Protocol connections', 240.00, 228.60],
+              ['API', 'API calls and usage', 440.00, 402.15],
+              ['Agent setup', 'Agent configuration and setup work', 150.00, 150.00],
+              ['Subscriptions', 'Tool and platform subscriptions', 170.00, 170.00],
+              ['Agent pay', 'Pay for agent work performed', 350.00, 303.00]
+            ]
+          }
+        };
+        function money(n) { return '$' + n.toFixed(2); }
+        function renderBudget(period) {
+          var d = budgetData[period];
+          if (!d) return;
+          var wrap = document.getElementById('budgetRows');
+          wrap.innerHTML = '';
+          var proj = 0, real = 0;
+          for (var i = 0; i < d.rows.length; i++) {
+            var r = d.rows[i];
+            proj += r[2]; real += r[3];
+            var row = document.createElement('div');
+            row.className = 'b-row';
+            var cat = document.createElement('span');
+            cat.className = 'b-cat';
+            cat.textContent = r[0];
+            var sub = document.createElement('span');
+            sub.textContent = r[1];
+            cat.appendChild(sub);
+            var p = document.createElement('span');
+            p.className = 'b-amt';
+            var pa = document.createElement('span');
+            pa.className = 'amt'; pa.textContent = money(r[2]);
+            var pc = document.createElement('span');
+            pc.className = 'cap'; pc.textContent = 'Projected';
+            p.appendChild(pa); p.appendChild(pc);
+            var q = document.createElement('span');
+            q.className = 'b-amt real';
+            var qa = document.createElement('span');
+            qa.className = 'amt'; qa.textContent = money(r[3]);
+            var qc = document.createElement('span');
+            qc.className = 'cap'; qc.textContent = 'Realized';
+            q.appendChild(qa); q.appendChild(qc);
+            row.appendChild(cat); row.appendChild(p); row.appendChild(q);
+            wrap.appendChild(row);
+          }
+          document.getElementById('budgetProjTotal').textContent = money(proj);
+          document.getElementById('budgetRealTotal').textContent = money(real);
+          document.getElementById('budgetTotalLbl').textContent = d.totalLabel;
+          document.getElementById('periodNote').textContent = d.note;
+        }
+        var periodSelect = document.getElementById('budgetPeriod');
+        if (periodSelect) {
+          periodSelect.addEventListener('change', function () { renderBudget(this.value); });
+          renderBudget(periodSelect.value);
+        }
+
+        /* Advertising — its own budgets, segregated (demonstration data) */
+        var advData = {
+          daily: {
+            totalLabel: 'daily advertising budget',
+            note: 'Demonstration figures for one project. The current day is still open: its amounts stand as projected until the day closes, when the spent amounts are recorded as realized.',
+            rows: [
+              ['X Ads', 'Paid reach on X, against the organic evidence', 75.00, 48.20],
+              ['Meta — Facebook', 'Budgeted ahead; the Meta phase is not yet open', 25.00, 0.00],
+              ['Meta — Instagram', 'Budgeted ahead; the Meta phase is not yet open', 15.00, 0.00]
+            ]
+          },
+          weekly: {
+            totalLabel: 'weekly advertising budget',
+            note: 'Demonstration figures for one project. Days of this week that have passed stand as realized; the days still ahead stand as projected until each date passes.',
+            rows: [
+              ['X Ads', 'Paid reach on X, against the organic evidence', 420.00, 355.60],
+              ['Meta — Facebook', 'Budgeted ahead; the Meta phase is not yet open', 120.00, 0.00],
+              ['Meta — Instagram', 'Budgeted ahead; the Meta phase is not yet open', 80.00, 0.00]
+            ]
+          },
+          monthly: {
+            totalLabel: 'monthly advertising budget',
+            note: 'Demonstration figures for one project, for the last closed month: every date in the period has passed, so each spent line stands fully realized beside the amount that was projected for it.',
+            rows: [
+              ['X Ads', 'Paid reach on X, against the organic evidence', 1600.00, 1422.45],
+              ['Meta — Facebook', 'Budgeted ahead; the Meta phase is not yet open', 450.00, 0.00],
+              ['Meta — Instagram', 'Budgeted ahead; the Meta phase is not yet open', 300.00, 0.00]
+            ]
+          }
+        };
+        function buildRow(r) {
+          var row = document.createElement('div');
+          row.className = 'b-row';
+          var cat = document.createElement('span');
+          cat.className = 'b-cat';
+          cat.textContent = r[0];
+          var sub = document.createElement('span');
+          sub.textContent = r[1];
+          cat.appendChild(sub);
+          var p = document.createElement('span');
+          p.className = 'b-amt';
+          var pa = document.createElement('span');
+          pa.className = 'amt'; pa.textContent = money(r[2]);
+          var pc = document.createElement('span');
+          pc.className = 'cap'; pc.textContent = 'Projected';
+          p.appendChild(pa); p.appendChild(pc);
+          var q = document.createElement('span');
+          q.className = 'b-amt real';
+          var qa = document.createElement('span');
+          qa.className = 'amt'; qa.textContent = money(r[3]);
+          var qc = document.createElement('span');
+          qc.className = 'cap'; qc.textContent = 'Realized';
+          q.appendChild(qa); q.appendChild(qc);
+          row.appendChild(cat); row.appendChild(p); row.appendChild(q);
+          return row;
+        }
+        function renderAdv(period) {
+          var d = advData[period];
+          if (!d) return;
+          var wrap = document.getElementById('advRows');
+          wrap.innerHTML = '';
+          var proj = 0, real = 0;
+          for (var i = 0; i < d.rows.length; i++) {
+            proj += d.rows[i][2]; real += d.rows[i][3];
+            wrap.appendChild(buildRow(d.rows[i]));
+          }
+          document.getElementById('advProjTotal').textContent = money(proj);
+          document.getElementById('advRealTotal').textContent = money(real);
+          document.getElementById('advTotalLbl').textContent = d.totalLabel;
+          document.getElementById('advPeriodNote').textContent = d.note;
+        }
+        var advSelect = document.getElementById('advPeriod');
+        if (advSelect) {
+          advSelect.addEventListener('change', function () { renderAdv(this.value); });
+          renderAdv(advSelect.value);
+        }
+
+        /* AI & Inference — its own budgets, segregated (demonstration data) */
+        var aiData = {
+          daily: {
+            totalLabel: 'daily inference budget',
+            note: 'Demonstration figures for one project. The current day is still open: its amounts stand as projected until the day closes, when the spent amounts are recorded as realized.',
+            rows: [
+              ['Reasoning & guidance model', 'Guidance layer and monthly review consolidation — Vendor A credits', 9.00, 6.30],
+              ['Drafting model', 'Generation and drafting runs — Vendor A credits', 6.00, 4.85],
+              ['Review model', 'Checking and scoring before the human gate — Vendor B credits', 3.00, 2.10]
+            ]
+          },
+          weekly: {
+            totalLabel: 'weekly inference budget',
+            note: 'Demonstration figures for one project. Days of this week that have passed stand as realized; the days still ahead stand as projected until each date passes.',
+            rows: [
+              ['Reasoning & guidance model', 'Guidance layer and monthly review consolidation — Vendor A credits', 45.00, 38.40],
+              ['Drafting model', 'Generation and drafting runs — Vendor A credits', 32.00, 27.90],
+              ['Review model', 'Checking and scoring before the human gate — Vendor B credits', 15.00, 12.60]
+            ]
+          },
+          monthly: {
+            totalLabel: 'monthly inference budget',
+            note: 'Demonstration figures for one project, for the last closed month: every date in the period has passed, so each line stands fully realized beside the amount that was projected for it.',
+            rows: [
+              ['Reasoning & guidance model', 'Guidance layer and monthly review consolidation — Vendor A credits', 180.00, 164.25],
+              ['Drafting model', 'Generation and drafting runs — Vendor A credits', 128.00, 117.40],
+              ['Review model', 'Checking and scoring before the human gate — Vendor B credits', 60.00, 54.80]
+            ]
+          }
+        };
+        function renderAi(period) {
+          var d = aiData[period];
+          if (!d) return;
+          var wrap = document.getElementById('aiRows');
+          wrap.innerHTML = '';
+          var proj = 0, real = 0;
+          for (var i = 0; i < d.rows.length; i++) {
+            proj += d.rows[i][2]; real += d.rows[i][3];
+            wrap.appendChild(buildRow(d.rows[i]));
+          }
+          document.getElementById('aiProjTotal').textContent = money(proj);
+          document.getElementById('aiRealTotal').textContent = money(real);
+          document.getElementById('aiTotalLbl').textContent = d.totalLabel;
+          document.getElementById('aiPeriodNote').textContent = d.note;
+        }
+        var aiSelect = document.getElementById('aiPeriod');
+        if (aiSelect) {
+          aiSelect.addEventListener('change', function () { renderAi(this.value); });
+          renderAi(aiSelect.value);
+        }
+
+        var lensBtns = document.querySelectorAll('.lens-btn');
+        for (var j = 0; j < lensBtns.length; j++) {
+          lensBtns[j].addEventListener('click', function () {
+            for (var k = 0; k < lensBtns.length; k++) lensBtns[k].classList.remove('active');
+            this.classList.add('active');
+            var panels = document.querySelectorAll('.lens-panel');
+            for (var m = 0; m < panels.length; m++) panels[m].classList.remove('active');
+            var panel = document.getElementById('lens-' + this.getAttribute('data-lens'));
+            if (panel) panel.classList.add('active');
+          });
+        }
+      })();
+    </script>
+  </body>
 </html>
