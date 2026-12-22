@@ -32,7 +32,7 @@ jobs:
           while read -r path size; do
             [ -z "$path" ] && continue
             mkdir -p "$(dirname "$path")"
-            curl -s -o "$path" "https://uzemarkets.com/$path"
+            curl -s -o "$path" "https://uzemarkets.com/${path#public/}"
             GOT=$(stat -c %s "$path")
             if [ "$GOT" = "$size" ]; then echo "OK  $path ($GOT)"; else echo "MISMATCH $path got=$GOT want=$size"; FAIL=1; fi
           done < /tmp/media-manifest.txt
