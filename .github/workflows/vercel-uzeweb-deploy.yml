@@ -1,0 +1,35 @@
+name: vercel-uzeweb-deploy (manual ops)
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Clone UZEmarkets (private) with the library token
+        env:
+          LIBRARY_MASTER_TOKEN: ${{ secrets.LIBRARY_MASTER_TOKEN }}
+        run: |
+          git clone --depth 1 --branch main "https://x-access-token:${LIBRARY_MASTER_TOKEN}@github.com/DEVBUILDSTACK/UZEmarkets.git" site 2>&1 | tail -2
+          cd site && git log --oneline -3 && ls apps/uze-web | head
+      - name: Link apps/uze-web to the uze-web project and deploy production
+        working-directory: site/apps/uze-web
+        env:
+          CI: "1"
+        run: |
+          npm i -g vercel@latest 2>&1 | tail -1
+          mkdir -p .vercel
+          printf '{"projectId":"%s","orgId":"%s"}' "$VERCEL_PROJECT_ID" "$VERCEL_ORG_ID" > .vercel/project.json
+          vercel pull --yes --environment=production 2>&1 | tail -3
+          set -o pipefail
+          vercel deploy --prod --yes 2>&1 | tee /tmp/webdeploy.out | tail -12
+          grep -oE 'https://[a-zA-Z0-9.-]+\.vercel\.app' /tmp/webdeploy.out | head -2
+      - name: Verify live site and dbcopy removal
+        run: |
+          echo "== homepage:"; curl -s -o /dev/null -w "HTTP %{http_code}\n" https://uzemarkets.com/
+          echo "== POST /api/dbcopy (expect 404):"
+          curl -s -w "\nHTTP %{http_code}\n" -X POST https://uzemarkets.com/api/dbcopy -H "Content-Type: application/json" -d '{}' | tail -3
