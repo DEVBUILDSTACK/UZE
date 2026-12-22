@@ -76,6 +76,21 @@ jobs:
           keys = sorted(e.get('key') for e in d.get('envs', []))
           print('project env keys now:', keys)
           print('COMPOSE_DATABASE_URL present:', 'COMPOSE_DATABASE_URL' in keys)
+          # the two local-file path variables (staged README go-live item):
+          # the service defaults them to ./data/... under a read-only
+          # function filesystem (live proof: alpha signup HTTP 500);
+          # point them at the writable /tmp. Ephemeral per instance -
+          # a durability caveat, flagged in the bring-up report.
+          for key, val in (('ALPHA_SIGNUPS_PATH', '/tmp/alpha-signups.jsonl'),
+                           ('TALENT_PROFILES_PATH', '/tmp/talent-profiles.jsonl')):
+              st, d = api('GET', f'https://api.vercel.com/v9/projects/{pid}/env?teamId={team}')
+              for e in d.get('envs', []):
+                  if e.get('key') == key:
+                      api('DELETE', f'https://api.vercel.com/v9/projects/{pid}/env/{e["id"]}?teamId={team}')
+              st, d = api('POST', f'https://api.vercel.com/v10/projects/{pid}/env?teamId={team}',
+                          {'key': key, 'value': val, 'type': 'encrypted',
+                           'target': ['production', 'preview', 'development']})
+              print(f'set {key} HTTP:', st)
           PYEOF
       - name: Deploy compose-api to production
         id: deploy
