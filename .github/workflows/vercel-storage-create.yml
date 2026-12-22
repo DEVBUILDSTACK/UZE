@@ -1,0 +1,67 @@
+name: vercel-storage-create (manual ops)
+on:
+  workflow_dispatch:
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recon - existing store record + installed integrations (sanitized)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+        run: |
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v1/storage/stores?teamId=$VERCEL_ORG_ID" > /tmp/stores.json
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v1/integrations/configurations?teamId=$VERCEL_ORG_ID" > /tmp/integrations.json
+          python3 - <<'PY'
+          import json
+          def clean(o):
+              if isinstance(o, dict):
+                  return {k: clean(v) for k, v in o.items() if not any(s in k.lower() for s in ('connection','secret','password','token','key'))}
+              if isinstance(o, list):
+                  return [clean(x) for x in o]
+              return o
+          d = json.load(open('/tmp/stores.json'))
+          for s in d.get('stores', []):
+              print('STORE:', json.dumps(clean(s))[:1200])
+          try:
+              ig = json.load(open('/tmp/integrations.json'))
+              cfgs = ig.get('configurations', ig) if isinstance(ig, dict) else ig
+              for c in (cfgs if isinstance(cfgs, list) else []):
+                  print('INTEGRATION:', json.dumps(clean(c))[:800])
+          except Exception as e:
+              print('integrations parse:', e)
+          PY
+      - name: Attempt create uze-compose (integration copied from neon-amber-park record)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+        run: |
+          python3 - <<'PY' > /tmp/body.json
+          import json
+          d = json.load(open('/tmp/stores.json'))
+          amber = [s for s in d.get('stores', []) if s.get('name') == 'neon-amber-park'][0]
+          body = {"name": "uze-compose"}
+          for k in ('integrationId', 'integrationConfigurationId', 'type', 'integrationProductIdOrSlug'):
+              if k in amber:
+                  body[k] = amber[k]
+          print(json.dumps(body))
+          PY
+          echo "Request body:"; cat /tmp/body.json; echo
+          CODE=$(curl -s -o /tmp/resp.json -w "%{http_code}" -X POST -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" -d @/tmp/body.json "https://api.vercel.com/v1/storage/stores?teamId=$VERCEL_ORG_ID")
+          echo "HTTP status: $CODE"
+          head -c 1500 /tmp/resp.json; echo
+      - name: Recon - uze-web env var names (names and types only, no values)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID/env?teamId=$VERCEL_ORG_ID&decrypt=true" > /tmp/env.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/env.json'))
+          envs = d.get('envs', [])
+          print('env count:', len(envs))
+          for e in envs:
+              print('ENV:', e.get('key'), '| type:', e.get('type'), '| has value:', bool(e.get('value')))
+          PY
