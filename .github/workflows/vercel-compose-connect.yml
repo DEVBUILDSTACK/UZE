@@ -1,0 +1,110 @@
+name: vercel-compose-connect (manual ops)
+on:
+  workflow_dispatch:
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create uze-compose-api project (or fetch existing)
+        id: proj
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+        run: |
+          CODE=$(curl -s -o /tmp/proj.json -w "%{http_code}" -X POST -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" -d '{"name":"uze-compose-api"}' "https://api.vercel.com/v9/projects?teamId=$VERCEL_ORG_ID")
+          echo "create HTTP: $CODE"
+          if [ "$CODE" != "200" ] && [ "$CODE" != "201" ]; then
+            echo "create did not return 2xx - fetching existing project by name:"
+            head -c 400 /tmp/proj.json; echo
+            curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/uze-compose-api?teamId=$VERCEL_ORG_ID" > /tmp/proj.json
+          fi
+          PID=$(python3 -c "import json; d=json.load(open('/tmp/proj.json')); print(d.get('id',''))")
+          if [ -z "$PID" ]; then echo "ERROR: no project id obtained"; head -c 600 /tmp/proj.json; exit 1; fi
+          echo "project_id=$PID" >> "$GITHUB_OUTPUT"
+          echo "project id: $PID"
+      - name: CLI surface for integration resource connect
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+        run: |
+          npm i -g vercel@latest 2>&1 | tail -1
+          vercel --version
+          echo "--- integration resource help:"; vercel integration resource --help 2>&1 | head -40
+          echo "--- integration resource connect help:"; vercel integration resource connect --help 2>&1 | head -40
+      - name: Connect uze-compose to uze-compose-api
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ steps.proj.outputs.project_id }}
+          CI: "1"
+        run: |
+          mkdir -p .vercel
+          printf '{"projectId":"%s","orgId":"%s"}' "$VERCEL_PROJECT_ID" "$VERCEL_ORG_ID" > .vercel/project.json
+          echo "--- attempt 1: connect by name, explicit environments"
+          timeout 150 vercel integration resource connect uze-compose uze-compose-api --environment production --environment preview --environment development --non-interactive < /dev/null 2>&1 | tail -12 || echo "attempt1 nonzero"
+          echo "--- attempt 2: connect by name, default environments"
+          timeout 150 vercel integration resource connect uze-compose uze-compose-api --non-interactive < /dev/null 2>&1 | tail -12 || echo "attempt2 nonzero"
+          echo "--- attempt 3: connect by store id"
+          timeout 150 vercel integration resource connect store_XlHusUh64CMQ384v uze-compose-api --non-interactive < /dev/null 2>&1 | tail -12 || echo "attempt3 nonzero"
+      - name: Verify env var keys materialized on the project (keys only)
+        id: envkeys
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ steps.proj.outputs.project_id }}
+        run: |
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID/env?teamId=$VERCEL_ORG_ID" > /tmp/env.json
+          python3 -c "
+          import json
+          d=json.load(open('/tmp/env.json'))
+          envs=d.get('envs',[])
+          print('env count:', len(envs))
+          for e in envs: print('ENVKEY:', e.get('key'), '| target:', ','.join(e.get('target',[])))
+          has_db = any(e.get('key')=='DATABASE_URL' for e in envs)
+          print('HAS_DATABASE_URL:', has_db)
+          "
+      - name: Pull env and stage connection artifact (values never printed)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ steps.proj.outputs.project_id }}
+          CI: "1"
+        run: |
+          mkdir -p conn
+          vercel env pull conn/.env.local --environment=production --yes 2>&1 | tail -3
+          python3 << 'PYEOF'
+          import urllib.parse, pathlib
+          env = {}
+          for line in pathlib.Path('conn/.env.local').read_text().splitlines():
+              line = line.strip()
+              if not line or line.startswith('#') or '=' not in line:
+                  continue
+              k, v = line.split('=', 1)
+              v = v.strip()
+              if len(v) >= 2 and v[0] == '"' and v[-1] == '"':
+                  v = v[1:-1]
+              env[k.strip()] = v
+          for k in sorted(env):
+              print('KEY:', k, '| len:', len(env[k]))
+          db = env.get('DATABASE_URL', '')
+          if not db:
+              raise SystemExit('DATABASE_URL missing from pulled env')
+          print('::add-mask::' + db)
+          if env.get('POSTGRES_PASSWORD'):
+              print('::add-mask::' + env['POSTGRES_PASSWORD'])
+          pathlib.Path('conn/connection.txt').write_text(db + '\n')
+          u = urllib.parse.urlparse(db)
+          neon_id = env.get('NEON_PROJECT_ID', 'bold-recipe-06943845')
+          details = 'host=%s\ndatabase=%s\nuser=%s\nneon_project_id=%s\n' % (
+              u.hostname or '', u.path.lstrip('/'), urllib.parse.unquote(u.username or ''), neon_id)
+          pathlib.Path('conn/details.txt').write_text(details)
+          print('details staged: host present:', bool(u.hostname), '| db:', u.path.lstrip('/'), '| user present:', bool(u.username), '| neon id:', neon_id)
+          PYEOF
+      - name: Upload connection artifact (1-day retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: uze-compose-connection
+          path: |
+            conn/connection.txt
+            conn/details.txt
+          retention-days: 1
