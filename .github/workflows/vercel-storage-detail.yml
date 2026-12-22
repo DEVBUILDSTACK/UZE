@@ -1,0 +1,28 @@
+name: vercel-storage-detail (manual ops)
+on:
+  workflow_dispatch:
+jobs:
+  detail:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Store records (sanitized)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+        run: |
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v1/storage/stores?teamId=$VERCEL_ORG_ID" > /tmp/stores.json
+          python3 - <<'PY'
+          import json
+          def clean(o):
+              if isinstance(o, dict):
+                  return {k: clean(v) for k, v in o.items() if not any(s in k.lower() for s in ('connection','secret','password','token')) and k != 'ownerId'}
+              if isinstance(o, list):
+                  return [clean(x) for x in o]
+              return o
+          d = json.load(open('/tmp/stores.json'))
+          for s in d.get('stores', []):
+              c = clean(s)
+              c.pop('projectsMetadata', None)
+              print('STORE:', json.dumps(c)[:900])
+          print('total:', len(d.get('stores', [])))
+          PY
