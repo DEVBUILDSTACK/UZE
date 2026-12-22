@@ -1,0 +1,30 @@
+name: vercel-uzeweb-env-names (manual ops)
+
+# Manual-only diagnostics: list uze-web env var NAMES and types only.
+# Never prints values. Used 2026-12-22 for the relay-class sweep env-name check.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  envnames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: List uze-web env var names (names and types only, no values)
+        run: |
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID/env?teamId=$VERCEL_ORG_ID&decrypt=true" > /tmp/env.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/env.json'))
+          envs = d.get('envs', [])
+          print('env count:', len(envs))
+          for e in envs:
+              print('ENV:', e.get('key'), '| type:', e.get('type'))
+          hits = [e.get('key') for e in envs if 'DBCOPY' in (e.get('key') or '').upper()]
+          print('DBCOPY-NAME HITS:', hits if hits else 'NONE')
+          PY
