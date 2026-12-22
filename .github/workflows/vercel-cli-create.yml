@@ -1,0 +1,34 @@
+name: vercel-cli-create (manual ops)
+on:
+  workflow_dispatch:
+jobs:
+  cli:
+    runs-on: ubuntu-latest
+    steps:
+      - name: CLI identity + integration surface
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          npm i -g vercel@latest 2>&1 | tail -1
+          vercel --version
+          echo "--- whoami:"; vercel whoami 2>&1 | head -3
+          echo "--- integration help:"; vercel integration --help 2>&1 | head -30
+          echo "--- integration add help:"; vercel integration add --help 2>&1 | head -40
+      - name: Attempt non-interactive create of uze-compose via CLI
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          CI: "1"
+        run: |
+          echo "--- attempt: vercel integration add neon (non-interactive, stdin closed)"
+          timeout 150 vercel integration add neon --name uze-compose --non-interactive < /dev/null 2>&1 | tail -30 || echo "exit: $?"
+          echo "--- stores after attempt:"
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v1/storage/stores?teamId=$VERCEL_ORG_ID" | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)
+          for s in d.get('stores',[]): print('STORE NOW:', s.get('name'), '|', s.get('status'))
+          print('total:', len(d.get('stores',[])))
+          "
