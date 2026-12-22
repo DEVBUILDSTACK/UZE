@@ -40,12 +40,12 @@ jobs:
         run: |
           mkdir -p .vercel
           printf '{"projectId":"%s","orgId":"%s"}' "$VERCEL_PROJECT_ID" "$VERCEL_ORG_ID" > .vercel/project.json
-          echo "--- attempt 1: connect by name, explicit environments"
-          timeout 150 vercel integration resource connect uze-compose uze-compose-api --environment production --environment preview --environment development --non-interactive < /dev/null 2>&1 | tail -12 || echo "attempt1 nonzero"
-          echo "--- attempt 2: connect by name, default environments"
-          timeout 150 vercel integration resource connect uze-compose uze-compose-api --non-interactive < /dev/null 2>&1 | tail -12 || echo "attempt2 nonzero"
-          echo "--- attempt 3: connect by store id"
-          timeout 150 vercel integration resource connect store_XlHusUh64CMQ384v uze-compose-api --non-interactive < /dev/null 2>&1 | tail -12 || echo "attempt3 nonzero"
+          echo "--- attempt 1: connect by name, explicit environments, --yes"
+          timeout 150 vercel integration resource connect uze-compose uze-compose-api --environment production --environment preview --environment development --non-interactive --yes < /dev/null 2>&1 | tail -12 || echo "attempt1 nonzero"
+          echo "--- attempt 2: connect by name, default environments, --yes"
+          timeout 150 vercel integration resource connect uze-compose uze-compose-api --non-interactive --yes < /dev/null 2>&1 | tail -12 || echo "attempt2 nonzero"
+          echo "--- attempt 3: connect by store id, --yes"
+          timeout 150 vercel integration resource connect store_XlHusUh64CMQ384v uze-compose-api --non-interactive --yes < /dev/null 2>&1 | tail -12 || echo "attempt3 nonzero"
       - name: Verify env var keys materialized on the project (keys only)
         id: envkeys
         env:
