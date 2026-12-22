@@ -1,0 +1,15 @@
+name: vercel-storage-create-probe (manual ops)
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe store-creation route (empty body - creates nothing)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+        run: |
+          CODE=$(curl -s -o /tmp/resp.json -w "%{http_code}" -X POST -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" -d '{}' "https://api.vercel.com/v1/storage/stores?teamId=$VERCEL_ORG_ID")
+          echo "HTTP status: $CODE"
+          cat /tmp/resp.json | python3 -m json.tool | head -30
