@@ -1,0 +1,24 @@
+name: vercel-storage-probe (manual ops)
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List storage stores (names and types only)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+        run: |
+          curl -s -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v1/storage/stores?teamId=$VERCEL_ORG_ID" > /tmp/stores.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/stores.json'))
+          if isinstance(d, dict) and 'error' in d:
+              print('API error:', d['error'].get('code'), '-', d['error'].get('message'))
+          else:
+              stores = d.get('stores', []) if isinstance(d, dict) else d
+              for s in stores:
+                  print(s.get('id'), '|', s.get('name'), '|', s.get('type'))
+              print('total stores:', len(stores))
+          PY
