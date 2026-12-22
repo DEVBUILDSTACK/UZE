@@ -1,0 +1,46 @@
+name: vercel-podcast-repoint (manual ops)
+
+# Manual-only ops job: point the podcast.uzemarkets.com deployment alias
+# at the uze-web project's CURRENT production deployment.
+#
+# Background (2026-11-30): the custom subdomains are deployment aliases
+# (see deploy-preview.yml, 2026-11-10), re-pointed by the preview pipeline
+# on the hackathon branch. That pipeline stopped advancing after Nov 14,
+# so podcast.uzemarkets.com kept serving the Nov 14 deployment while
+# production (push-to-main, deploy.yml) moved on. The subdomain is the
+# podcast's home address; this job restores its alias to the current
+# production deployment, using the repo's existing Vercel secrets —
+# the same mechanism deploy-preview.yml uses (vercel alias set),
+# performed through the Vercel API. No push triggers — dispatch by hand.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  repoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Resolve latest production deployment and alias podcast to it
+        run: |
+          set -eu
+          DEP=$(curl -s "https://api.vercel.com/v6/deployments?projectId=${VERCEL_PROJECT_ID}&teamId=${VERCEL_ORG_ID}&target=production&limit=1" -H "Authorization: Bearer ${VERCEL_TOKEN}" | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)
+          x=d['deployments'][0]
+          print(x['uid'])
+          ")
+          URL=$(curl -s "https://api.vercel.com/v6/deployments?projectId=${VERCEL_PROJECT_ID}&teamId=${VERCEL_ORG_ID}&target=production&limit=1" -H "Authorization: Bearer ${VERCEL_TOKEN}" | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)
+          print(d['deployments'][0]['url'])
+          ")
+          echo "Latest production deployment: $DEP ($URL)"
+          echo "== POST alias podcast.uzemarkets.com -> $DEP"
+          curl -s -X POST "https://api.vercel.com/v2/deployments/${DEP}/aliases?teamId=${VERCEL_ORG_ID}" -H "Authorization: Bearer ${VERCEL_TOKEN}" -H "Content-Type: application/json" -d '{"alias":"podcast.uzemarkets.com"}'; echo
+          echo "== aliases now on the deployment:"
+          curl -s "https://api.vercel.com/v2/deployments/${DEP}/aliases?teamId=${VERCEL_ORG_ID}" -H "Authorization: Bearer ${VERCEL_TOKEN}" | head -c 1500; echo
