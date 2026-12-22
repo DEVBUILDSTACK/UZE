@@ -9,6 +9,7 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       COMPOSE_PROJECT_ID: prj_buXZjaP6YOyk4rKEc5vyKb5qgMCE
+      VERCEL_PROJECT_ID: prj_buXZjaP6YOyk4rKEc5vyKb5qgMCE
     steps:
       - uses: actions/checkout@v4
       - name: Install Vercel CLI
