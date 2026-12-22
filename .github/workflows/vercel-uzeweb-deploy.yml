@@ -10,14 +10,35 @@ jobs:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     steps:
-      - name: Clone UZEmarkets (private) with the library token
-        env:
-          LIBRARY_MASTER_TOKEN: ${{ secrets.LIBRARY_MASTER_TOKEN }}
+      - uses: actions/checkout@v4
+      - name: Restore public media from the live site (byte-size verified)
+        working-directory: uze-web-app
         run: |
-          git clone --depth 1 --branch main "https://x-access-token:${LIBRARY_MASTER_TOKEN}@github.com/DEVBUILDSTACK/UZEmarkets.git" site 2>&1 | tail -2
-          cd site && git log --oneline -3 && ls apps/uze-web | head
-      - name: Link apps/uze-web to the uze-web project and deploy production
-        working-directory: site/apps/uze-web
+          cat > /tmp/media-manifest.txt << 'EOF'
+          public/pod/2026-11-07-assuraties-exec-summary-en.mp3 1078117
+          public/pod/2026-11-07-bonus-segment-en.mp3 3194341
+          public/pod/2026-11-07-complete-v4.mp3 24282845
+          public/pod/2026-11-07-complete-v5.mp3 24569565
+          public/pod/2026-11-07-complete-v7.mp3 25101000
+          public/pod/2026-11-07-complete-v8.mp3 25554277
+          public/pod/2026-11-07.mp3 20207277
+          public/pod/2026-11-14-complete-v3.mp3 16534927
+          public/pod/2026-11-14-gotjuice-scoop-1.mp3 2009133
+          public/pod/2026-11-14-gotjuice-scoop-1.mp4 2396488
+          public/pod/2026-11-21-placeholder-workshop.mp3 5297885
+          public/word-graph/2026-10-31.mp3 6295136
+          EOF
+          FAIL=0
+          while read -r path size; do
+            [ -z "$path" ] && continue
+            mkdir -p "$(dirname "$path")"
+            curl -s -o "$path" "https://uzemarkets.com/$path"
+            GOT=$(stat -c %s "$path")
+            if [ "$GOT" = "$size" ]; then echo "OK  $path ($GOT)"; else echo "MISMATCH $path got=$GOT want=$size"; FAIL=1; fi
+          done < /tmp/media-manifest.txt
+          [ "$FAIL" = "0" ] || { echo "media restore failed - aborting deploy"; exit 1; }
+      - name: Link uze-web-app to the uze-web project and deploy production
+        working-directory: uze-web-app
         env:
           CI: "1"
         run: |
@@ -30,6 +51,7 @@ jobs:
           grep -oE 'https://[a-zA-Z0-9.-]+\.vercel\.app' /tmp/webdeploy.out | head -2
       - name: Verify live site and dbcopy removal
         run: |
+          sleep 10
           echo "== homepage:"; curl -s -o /dev/null -w "HTTP %{http_code}\n" https://uzemarkets.com/
           echo "== POST /api/dbcopy (expect 404):"
           curl -s -w "\nHTTP %{http_code}\n" -X POST https://uzemarkets.com/api/dbcopy -H "Content-Type: application/json" -d '{}' | tail -3

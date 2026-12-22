@@ -1,0 +1,42 @@
+{
+  "series": "The Saturday POD — L2Launch · UZEmarkets",
+  "editions": [
+    {
+      "edition": "2026-11-21",
+      "editionDate": "2026-11-21",
+      "editionNumber": 4,
+      "title": "The UZE Multi-Agent Build — Ship Your First Managed Agent (workshop episode)",
+      "status": "published — Edition 4",
+      "humanUrl": "/pod/2026-11-21-placeholder-listen.html",
+      "agentUrl": "/pod/2026-11-21.json",
+      "audioUrl": "/pod/2026-11-21-placeholder-workshop.mp3",
+      "listenUrl": "/pod/2026-11-21-placeholder-listen.html",
+      "indexUrl": "/pod/index.html"
+    },
+    {
+      "edition": "2026-11-14",
+      "editionDate": "2026-11-14",
+      "editionNumber": 3,
+      "title": "The Bellwether Falls, the Hike Gets Priced",
+      "version": 3,
+      "status": "published — Edition 3",
+      "humanUrl": "/pod/2026-11-14.html",
+      "agentUrl": "/pod/2026-11-14.json",
+      "audioUrl": "/pod/2026-11-14-complete-v3.mp3",
+      "listenUrl": "/pod/2026-11-14-listen.html",
+      "indexUrl": "/pod/index.html"
+    },
+    {
+      "edition": "2026-11-07",
+      "editionDate": "2026-11-07",
+      "title": "UZEmarkets on NEAR — Intents, Verified AI, and the Attribution Record",
+      "version": 8,
+      "status": "published — complete edition (launch edition plus GotJuice and post-dated additions)",
+      "humanUrl": "/pod/2026-11-07.html",
+      "agentUrl": "/pod/2026-11-07.json",
+      "audioUrl": "/pod/2026-11-07-complete-v8.mp3",
+      "listenUrl": "/pod/2026-11-07-listen.html",
+      "indexUrl": "/pod/index.html"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+ "@context": "https://schema.org",
+ "@type": "PodcastEpisode",
+ "name": "The Biggest Debut, the Hawkish Turn",
+ "series": "The Saturday POD — L2Launch · UZEmarkets",
+ "edition": "2026-11-21",
+ "editionNumber": 4,
+ "editionDate": "2026-11-21",
+ "datePublished": "2026-11-21",
+ "editorialPeriod": "2026-11-16/2026-11-20",
+ "version": 1,
+ "status": "published — Edition 4",
+ "cast": [
+  "SoSim (host)",
+  "Jay (skeptic / evidence)",
+  "CB (builder / mechanism)",
+  "GotJuice briefing voice (announcement beat)"
+ ],
+ "centralQuestion": "The largest debut in history, a hawkish turn, and three presidents at one table — what does a week like that reprice first?",
+ "audio": {
+  "contentUrl": "2026-11-21-complete-v1.mp3",
+  "encodingFormat": "audio/mpeg",
+  "durationSeconds": 2458,
+  "duration": "40:58",
+  "music": "Introduction: Burhan — To the Sun. Closing: BABEL — AKIRA where is my soul"
+ },
+ "humanUrl": "2026-11-21.html",
+ "listenUrl": "2026-11-21-listen.html",
+ "chapters": [
+  "0:00 Introduction — To the Sun",
+  "0:10 Cold open — the week in three changes",
+  "1:36 The biggest debut in history",
+  "6:17 The bellwether answers back",
+  "7:41 The chip rule draws its first blood",
+  "9:27 The open-weight bet",
+  "12:06 The hawkish turn",
+  "15:38 Three presidents, one table",
+  "17:42 Energy — the glut that isn't",
+  "20:41 The map — Spain votes, America travels",
+  "24:01 Washington is a price",
+  "26:14 The basis problem",
+  "27:24 Art & sport — Brydi Saul",
+  "30:44 The disagreement — bitcoin's four-way argument",
+  "33:50 GotJuice — the comeback call got its answer",
+  "36:32 GotJuice — an announcement from this desk",
+  "37:11 The close — what to watch",
+  "39:58 Outro — closing bed"
+ ],
+ "placeholder": {
+  "kind": "Workshop episode for the 2026-11-21 edition.",
+  "prepared": "2026-11-30",
+  "title": "The UZE Multi-Agent Build — Ship Your First Managed Agent (workshop episode)",
+  "audio": {
+   "contentUrl": "2026-11-21-placeholder-workshop.mp3",
+   "encodingFormat": "audio/mpeg",
+   "durationSeconds": 662,
+   "duration": "11:02",
+   "music": "Intro: Burhan — “To the Sun”. Closing: BABEL — “AKIRA where is my soul”. Closing credits — composition & lyrics: Maggie Daniels (composer, author), Zack Slick (author), Yin Sal (author) · production & engineering: Anaya (producer) · performers: Ryan (background vocalist, voice), BABEL (voice, synthesizer, drum kit)."
+  },
+  "cast": [
+   "SoSem (framing and comments)",
+   "J (workshop presentation)"
+  ],
+  "structure": "Intro bed (Burhan — To the Sun, 0:10) · framing and comments (SoSem) · the workshop (J) · closing reaffirmation (SoSem) · outro (BABEL — AKIRA where is my soul)"
+ }
+}

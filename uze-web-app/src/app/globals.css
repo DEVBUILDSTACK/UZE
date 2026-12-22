@@ -1,0 +1,1338 @@
+/* UZE design language (James, 2026-11-10): the POD/blog coloration
+   governs - warm off-white ground, ink type, tangerine accent - so
+   the landing page, blog and POD read as one brand. Supersedes the
+   earlier black-glass / Solana-ombre mockup language. */
+
+:root {
+  color-scheme: light;
+  --bg: #f5f2ee; /* warm off-white */
+  --panel: rgba(26, 26, 26, 0.045);
+  --panel-strong: rgba(26, 26, 26, 0.09);
+  --border: rgba(26, 26, 26, 0.15);
+  --text: #1a1a1a; /* ink */
+  --muted: rgba(26, 26, 26, 0.64);
+  --accent: #ff6b00; /* tangerine */
+  --ombre: linear-gradient(92deg, #ff6b00 0%, #ff9e45 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  color: var(--text);
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(255, 107, 0, 0.1), transparent 60%),
+    radial-gradient(50rem 26rem at -10% 20%, rgba(26, 26, 26, 0.045), transparent 55%),
+    var(--bg);
+  min-height: 100vh;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.75rem 1rem 3.5rem;
+}
+
+a {
+  color: #c24e00;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.01em;
+}
+
+/* ---- Header + hamburger drawer (mirrors the mockup's collapsible nav) ---- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(245, 242, 238, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header .bar {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.menu-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 10px;
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.brand .gira {
+  background: var(--ombre);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-left: 0.45rem;
+}
+
+.site-header .quick {
+  margin-left: auto;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.55); /* ink scrim — house palette only (HUMAN ECOSYSTEM DESIGN, 2026-11-19) */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 49;
+}
+
+.drawer-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100dvh;
+  width: min(19rem, 86vw);
+  background: rgba(245, 242, 238, 0.97);
+  border-right: 1px solid var(--border);
+  transform: translateX(-102%);
+  transition: transform 0.22s ease;
+  z-index: 50;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* C3 Admin Hub — the drawer's bottom-most entry (James, 2026-11-19):
+ * the Command & Control Console, gated by corporate-email OTP.
+ * Sits below everything, over a hairline, in the DC3 bottom-card
+ * position. */
+.drawer .drawer-hub {
+  order: 99;
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.drawer .drawer-hub a {
+  display: block;
+  background: var(--text);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+}
+
+.drawer .drawer-hub a:hover {
+  background: #ff6b00;
+}
+
+.drawer .drawer-hub span {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.drawer.open {
+  transform: translateX(0);
+}
+
+.drawer .drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.drawer nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.drawer nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid transparent;
+}
+
+.drawer nav a:hover {
+  border-color: var(--border);
+}
+
+.drawer nav a.underwrite {
+  background: #ff6b00;
+  color: #fff;
+  font-weight: 700;
+}
+
+.drawer nav a.underwrite:hover {
+  border-color: #ff6b00;
+}
+
+.uw-banner {
+  border: 1px solid #ff6b00;
+  background: #fff4ec;
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.uw-banner p {
+  margin: 0;
+}
+
+.uw-btn {
+  justify-self: start;
+  background: #ff6b00;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.85rem 1.9rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  transition: background 0.2s ease;
+}
+
+/* The invisible-label bug (James, 2026-11-12): the micro-regions
+   pages wrap everything in .mk, whose link rule (.mk a, class +
+   element) outranks .uw-btn (single class) and repainted the
+   button's white label tangerine — on its own tangerine fill.
+   The label was there all along, painted invisible. Stated here
+   at banner specificity so the cascade cannot repeat it. */
+.mk a.uw-btn {
+  color: #fff;
+}
+
+.mk a.uw-btn:hover {
+  background: #e05f00;
+  color: #fff;
+}
+
+.gateway-sub {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0.65;
+  margin-top: -0.4rem;
+}
+
+.skill-json {
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.drawer h3 {
+  margin: 1.4rem 0 0.5rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.drawer ul.markets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.drawer ul.markets a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.35rem 0.75rem;
+  display: block;
+}
+
+.drawer ul.markets.active a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.drawer .drawer-foot {
+  margin-top: 1.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.drawer .drawer-foot a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.drawer .drawer-foot a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Touring / Stay: linked and live, but not lit at the same tone as
+ * Talent and Tickets — no logic is built behind them yet
+ * (James, 2026-11-16). */
+.drawer .drawer-foot a.foot-dim {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ---- C3 Admin Hub (own site behind the corporate-email OTP gate) ---- */
+
+.c3-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ff6b00;
+  font-weight: 700;
+  margin: 0 0 0.6rem;
+}
+
+.c3-muted {
+  color: var(--muted);
+}
+
+.c3-gate-wrap {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 3rem 1rem 4rem;
+}
+
+.c3-gate {
+  background: #ffffff;
+  border: 1px solid #ddd5c9;
+  border-radius: 14px;
+  padding: 2rem 2.2rem;
+}
+
+.c3-gate h1,
+.c3-main h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  margin: 0 0 0.8rem;
+}
+
+.c3-form {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+
+.c3-form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.c3-form input {
+  font: inherit;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #ddd5c9;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.c3-btn {
+  font: inherit;
+  font-weight: 700;
+  background: var(--text);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.c3-btn:hover {
+  background: #ff6b00;
+}
+
+.c3-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.c3-linkbtn {
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.c3-notice {
+  margin-top: 1rem;
+  background: #FDEEE2;
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+}
+
+.c3-error {
+  margin-top: 1rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.c3-wrap {
+  display: flex;
+  min-height: 70vh;
+}
+
+.c3-rail {
+  width: 15.5rem;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  padding: 1.4rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.c3-rail-brand {
+  text-decoration: none;
+}
+
+.c3-nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.c3-nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid transparent;
+}
+
+.c3-nav a:hover {
+  border-color: var(--border);
+}
+
+.c3-nav a.active {
+  background: #ff6b00;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.c3-nav-lower {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.c3-rail-foot {
+  font-size: 0.85rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.c3-rail-foot a {
+  color: var(--text);
+}
+
+.c3-main {
+  flex: 1;
+  max-width: 46rem;
+  padding: 1.8rem 1.4rem 3.5rem;
+}
+
+.c3-cards {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+
+.c3-card {
+  display: grid;
+  gap: 0.3rem;
+  background: #ffffff;
+  border: 1px solid #ddd5c9;
+  border-radius: 14px;
+  padding: 1.3rem 1.5rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.c3-card:hover {
+  border-color: #ff6b00;
+}
+
+.c3-card-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.c3-card-line {
+  color: var(--muted);
+}
+
+.c3-rows {
+  margin-top: 1.4rem;
+  display: grid;
+}
+
+.c3-row {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.c3-row-mark {
+  color: #ff6b00;
+  font-weight: 700;
+}
+
+.c3-row-name {
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+}
+
+.c3-row-line {
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .c3-wrap {
+    flex-direction: column;
+  }
+
+  .c3-rail {
+    width: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* ---- Shared elements ---- */
+
+.chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ombre);
+  color: #1a1a1a;
+  font-weight: 700;
+  border-color: transparent;
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.1rem;
+  backdrop-filter: blur(8px);
+}
+
+.card h3 {
+  margin: 0 0 0.25rem;
+}
+
+.card .meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+}
+
+.card p {
+  margin: 0.25rem 0;
+}
+
+.ask {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.1rem;
+  margin-top: 2rem;
+}
+
+.ask form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+input[type="text"],
+input[type="email"] {
+  flex: 1 1 16rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+  color: var(--text);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+form button,
+.ask button {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ombre);
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.home-links {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.home-links a {
+  display: block;
+  padding: 0.9rem 1.1rem;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+
+.home-links a:hover {
+  background: var(--panel-strong);
+}
+
+/* Sprint 1.5 marketplace read-only surface (specs / talent /
+   micro-regions). Uses the site variables above; additive only. */
+.mk {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+.mk h1 {
+  font-size: 1.85rem;
+  line-height: 1.25;
+}
+.mk h2 {
+  margin-top: 2rem;
+}
+.mk .lede {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.mk .note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.mk .card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+}
+.mk dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+}
+.mk dt {
+  color: var(--muted);
+}
+.mk dd {
+  margin: 0;
+}
+.mk table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.mk th,
+.mk td {
+  text-align: left;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+.mk a {
+  color: #ff6b00;
+}
+.mk code {
+  font-size: 0.85em;
+}
+
+/* DevPartner portal (additive) */
+.dp-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+.dp-langs {
+  font-size: 0.9rem;
+}
+.dp-tiers {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.dp-tier {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+.dp-partner {
+  margin-bottom: 1.5rem;
+}
+.dp-code {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.dp-cta {
+  display: inline-block;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+/* AgentPanel — dual-surface agent guidance (additive) */
+.agent-panel {
+  border: 1px solid var(--border);
+  border-left: 4px solid #ff6b00;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+.agent-panel.sura {
+  border-left-color: #ff6b00;
+}
+.agent-panel h2 {
+  margin-top: 0;
+}
+.agent-tracks {
+  font-weight: 400;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+/* DevPortal self-serve widgets (additive) */
+.dg { margin: 1rem 0; }
+.dg figcaption { font-weight: 600; margin-bottom: 0.5rem; }
+.dg-svg svg { max-width: 100%; height: auto; }
+.dg-src { overflow-x: auto; font-size: 0.8rem; }
+.gen-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.6rem; margin: 1rem 0; }
+.gen-form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; }
+.gen-form input, .gen-form select, .gen-form textarea { padding: 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: inherit; }
+.gen-wide { grid-column: 1 / -1; }
+.gen-out { overflow-x: auto; font-size: 0.8rem; border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; }
+.dbg textarea { width: 100%; padding: 0.6rem; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: inherit; font-family: monospace; font-size: 0.82rem; margin: 0.75rem 0; }
+.dbg-out pre { overflow-x: auto; font-size: 0.8rem; border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; }
+.dbg-err { color: #1a1a1a; font-weight: 700; } /* errors render in ink — no status hues (HUMAN ECOSYSTEM DESIGN, 2026-11-19) */
+.swagger-wrap { margin: 1.5rem 0; }
+
+/* Site footer — page bottom: social symbols + © line (Altitude pattern). */
+.site-footer {
+  margin-top: 4rem;
+  padding: 2.2rem 1.25rem 2.6rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.site-footer .social-row {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.site-footer .social-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: border-color 0.15s ease, background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.site-footer .social-btn:hover {
+  background: var(--panel-strong);
+  border-color: rgba(26, 26, 26, 0.35);
+  transform: translateY(-1px);
+}
+
+.site-footer .social-btn svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+/* Footer directory links — three centered lines, each marked as a
+ * link (James, 2026-11-16): UZE MCP Directory / DealFi / Knowledge
+ * Base. Pill rows so the bottom of the page reads as a directory,
+ * not a footnote. */
+.site-footer .footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.site-footer .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.site-footer .footer-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.site-footer .footer-links .link-glyph {
+  font-size: 0.85em;
+  line-height: 1;
+}
+
+/* Highlighted callout inside a card — tangerine-tinted, accent-ruled
+ * (used for the Robinhood Crypto EVM wallet recovery highlight). */
+.highlight-callout {
+  background: rgba(255, 107, 0, 0.1);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 0.65rem 0.85rem;
+}
+
+.site-footer .copyright {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* MCP Tooling & Directories strip — sits immediately above the
+ * site footer on every page (James, 2026-11-18): the MCP families
+ * with their true statuses, the directory listing program in
+ * preparation order, and pill links to the Directory page and the
+ * Knowledge Base MCP entry, in the footer's pill family. */
+.mcp-strip {
+  max-width: 62rem;
+  margin: 3rem auto 0;
+  padding: 2.2rem 1.25rem 0.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.mcp-strip h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.mcp-strip .mcp-strip-lede {
+  color: var(--muted);
+  text-align: center;
+  margin: 0 auto 1.4rem;
+  max-width: 40rem;
+}
+
+.mcp-strip-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+}
+
+.mcp-strip-item {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+}
+
+.mcp-strip-item h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.02rem;
+}
+
+.mcp-strip-item p {
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+}
+
+.mcp-strip-item .mcp-strip-status {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.mcp-strip-rule {
+  text-align: center;
+  font-weight: 600;
+  margin: 1.3rem 0 0;
+}
+
+.mcp-strip-dirs {
+  margin-top: 1.1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.mcp-strip-dirs p {
+  margin: 0.3rem 0;
+}
+
+.mcp-strip-dirs strong {
+  color: var(--text);
+}
+
+.mcp-strip-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: center;
+  margin-top: 1.2rem;
+}
+
+.mcp-strip-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.mcp-strip-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.mcp-strip-links .link-glyph {
+  font-size: 0.85em;
+  line-height: 1;
+}
+
+/* Landing hero (James, 2026-11-10) — Altitude grammar, POD coloration. */
+.hero {
+  padding: 3.2rem 0 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* The Altitude loop (James, 2026-11-11): the whole hero
+   vertical pulses — concentric rings emanate behind the
+   statement on a smooth 7s loop, and the content breathes on
+   the same cycle, so the section reads as one living pulse
+   rather than one animated word. */
+.hero-pulse-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* The ambient pulse (motion spec, 2026-11-11): the background
+     field breathes on a continuous 4s ease-in-out loop —
+     scale 1→1.02, opacity .8→1 — behind the rotating block. */
+  animation: hero-ambient 4s ease-in-out infinite;
+}
+
+@keyframes hero-ambient {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+}
+
+.hero-ring {
+  position: absolute;
+  top: 50%;
+  left: 68%;
+  width: 36rem;
+  height: 36rem;
+  margin: -18rem 0 0 -18rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: hero-ring 7s linear infinite;
+}
+
+.hero-ring.r2 {
+  animation-delay: 2.33s;
+}
+
+.hero-ring.r3 {
+  animation-delay: 4.66s;
+}
+
+@keyframes hero-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.32);
+  }
+  18% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+/* The unified rotating block (motion spec, 2026-11-11): all
+   three states share one grid cell, so the stage is always the
+   tallest block — no layout shift on rotation. The whole block
+   moves as one: exit fades/slides up, enter fades/slides in
+   from below, 0.8s on cubic-bezier(0.4, 0, 0.2, 1). */
+.hero-stage {
+  position: relative;
+  display: grid;
+}
+
+.hero-block {
+  grid-area: 1 / 1;
+}
+
+.hero-block.is-idle {
+  visibility: hidden;
+}
+
+.hero-block.is-exiting {
+  animation: hero-block-out 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.hero-block.is-entering {
+  animation: hero-block-in 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes hero-block-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.98);
+  }
+}
+
+@keyframes hero-block-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Circular bullets: one row of round chips per state, each with
+   a filled tangerine dot. */
+.hero-chips {
+  /* Stacked, one capsule per row in every state (James,
+     2026-11-12): the short state-02 labels wrapped 2-up/1-down
+     under flex-row, breaking conformity with states 01 and 03,
+     whose longer labels stack. Column layout makes all three
+     states identical in form. */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0 0 2rem;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1.5px solid var(--text);
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.hero-chip::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+/* The 01 · 02 · 03 indicator: active is tangerine and gently
+   pulses; clicking jumps to that state and resets the dwell. */
+.hero-dots {
+  position: relative;
+  display: flex;
+  gap: 1.1rem;
+  margin-top: 2.2rem;
+}
+
+.hero-dot {
+  background: none;
+  border: none;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  opacity: 0.35;
+  cursor: pointer;
+  padding: 0.2rem 0.1rem;
+}
+
+.hero-dot.is-active {
+  opacity: 1;
+  color: var(--accent);
+  animation: hero-dot-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes hero-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ring,
+  .hero-pulse-field,
+  .hero-block.is-exiting,
+  .hero-block.is-entering,
+  .hero-dot.is-active {
+    animation: none;
+  }
+}
+
+.hero-pill {
+  display: inline-block;
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6.5vw, 4.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 1.4rem 0 1.2rem;
+}
+
+.hero-support {
+  font-size: 1.18rem;
+  line-height: 1.6;
+  max-width: 36rem;
+  margin: 0 0 1.3rem;
+}
+
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.cta-primary {
+  background: var(--text);
+  color: var(--bg);
+  padding: 1rem 2.1rem;
+  border-radius: 999px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.cta-primary:hover {
+  background: #1a1a1a; /* ink — house palette only (HUMAN ECOSYSTEM DESIGN, 2026-11-19) */
+  transform: translateY(-1px);
+}
+
+.cta-quiet {
+  color: var(--text);
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.hero-gira {
+  color: var(--muted);
+  margin: 2.6rem 0 0;
+}
+
+/* Wordmark treatment (James, 2026-11-10): UZE always tangerine;
+   "markets" ink on light grounds, white reversed out of black. */
+.wordmark {
+  white-space: nowrap;
+  position: relative;
+  display: inline-block;
+}
+
+/* The Tri-Swoop lockup — PERFECTED by Hammond, 2026-11-20 (measured,
+   not eyeballed): the swoop's height is 0.55em; its box sits at
+   left -0.437em / top -0.185em of the wordmark span, which puts the
+   middle swoop's center exactly on the highest point of the capital
+   U in the tangerine UZE, with the smallest possible space between
+   the middle swoop and that point — the mark never touches the
+   letter (measured gap 4px at 96px type, scaling with the em).
+   Header and footer use this one identical anchor. */
+.wm-swoop {
+  position: absolute;
+  left: -0.437em;
+  top: -0.185em;
+  height: 0.55em;
+  width: auto;
+}
+
+.wm-uze {
+  color: var(--accent);
+}
+
+.wm-markets {
+  color: var(--text);
+}
+
+.wm-markets-w {
+  color: #f5f2ee;
+}
+
+/* The tangerine UZE lettering in the (c) trademark line is a link home
+   (James, 2026-11-11); it keeps the wordmark look — no underline. */
+.wm-uze-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Email address rendering (James, 2026-11-10): the local part and
+   the @ are always black, as is the .com - the ONLY tangerine in an
+   address is the UZE of the domain wordmark. */
+.addr-ink {
+  color: var(--text);
+}
