@@ -1,0 +1,20 @@
+# Composition-layer RUNTIME for the Vercel deployment — adapted 2026-12-22
+# from services/compose/requirements-runtime.txt (the service's own runtime
+# pins). Identical to that file except the two test-only entries removed:
+# pytest and xlwt (the source file itself marks xlwt "test fixtures only").
+# uvicorn is not needed under Vercel's Python runtime (it serves the ASGI
+# app directly) but is kept so the same file also runs the service locally.
+sqlalchemy==2.0.40
+pydantic==2.14.2
+alembic==1.20.1
+psycopg[binary]==3.3.6
+fastapi~=0.115.12
+uvicorn[standard]~=0.30.2
+httpx
+fpdf2==2.9.0
+openpyxl
+xlrd
+jsonschema
+py-near==1.2.22
+nearai-inference-sdk==0.2.1
+solders==0.29.0

@@ -1,0 +1,541 @@
+{
+  "$defs": {
+    "CommitmentClass": {
+      "enum": [
+        "IRREVERSIBLE_ON_CHAIN",
+        "CANCELLABLE_UNTIL_WINDOW",
+        "CHANGEABLE_WITH_FEE",
+        "APPOINTMENT",
+        "MEDICAL_PACKAGE"
+      ],
+      "title": "CommitmentClass",
+      "type": "string"
+    },
+    "Currency": {
+      "enum": [
+        "USDC"
+      ],
+      "title": "Currency",
+      "type": "string"
+    },
+    "DivergenceCode": {
+      "enum": [
+        "SNAPSHOT_EXPIRED",
+        "SOURCE_NOT_FOUND",
+        "LISTING_GONE",
+        "TICKET_TRANSFERRED",
+        "TICKET_REDEEMED",
+        "SEAT_TAKEN",
+        "PRICE_MOVED",
+        "UPSTREAM_UNAVAILABLE"
+      ],
+      "title": "DivergenceCode",
+      "type": "string"
+    },
+    "FacilityOfferDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "facility",
+          "title": "Kind",
+          "type": "string"
+        },
+        "facilityRef": {
+          "title": "Facilityref",
+          "type": "string"
+        },
+        "packageRef": {
+          "title": "Packageref",
+          "type": "string"
+        },
+        "procedureClassBand": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Procedureclassband"
+        }
+      },
+      "required": [
+        "kind",
+        "facilityRef",
+        "packageRef"
+      ],
+      "title": "FacilityOfferDetail",
+      "type": "object"
+    },
+    "FlightOfferDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "flight",
+          "title": "Kind",
+          "type": "string"
+        },
+        "itineraryRef": {
+          "title": "Itineraryref",
+          "type": "string"
+        },
+        "carrier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Carrier"
+        },
+        "departAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Departat"
+        }
+      },
+      "required": [
+        "kind",
+        "itineraryRef"
+      ],
+      "title": "FlightOfferDetail",
+      "type": "object"
+    },
+    "OfferPayload": {
+      "discriminator": {
+        "mapping": {
+          "facility": "#/$defs/FacilityOfferDetail",
+          "flight": "#/$defs/FlightOfferDetail",
+          "parking": "#/$defs/ParkingOfferDetail",
+          "stay": "#/$defs/StayOfferDetail",
+          "ticket": "#/$defs/TicketOfferDetail",
+          "transfer": "#/$defs/TransferOfferDetail"
+        },
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/TicketOfferDetail"
+        },
+        {
+          "$ref": "#/$defs/StayOfferDetail"
+        },
+        {
+          "$ref": "#/$defs/FlightOfferDetail"
+        },
+        {
+          "$ref": "#/$defs/FacilityOfferDetail"
+        },
+        {
+          "$ref": "#/$defs/ParkingOfferDetail"
+        },
+        {
+          "$ref": "#/$defs/TransferOfferDetail"
+        }
+      ],
+      "title": "OfferPayload"
+    },
+    "OfferSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "tripCandidateId": {
+          "title": "Tripcandidateid",
+          "type": "string"
+        },
+        "rail": {
+          "$ref": "#/$defs/Rail"
+        },
+        "sourceRef": {
+          "title": "Sourceref",
+          "type": "string"
+        },
+        "commitmentClass": {
+          "$ref": "#/$defs/CommitmentClass"
+        },
+        "price": {
+          "$ref": "#/$defs/Price"
+        },
+        "terms": {
+          "additionalProperties": true,
+          "title": "Terms",
+          "type": "object"
+        },
+        "payload": {
+          "$ref": "#/$defs/OfferPayload"
+        },
+        "divergenceCode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DivergenceCode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "divergenceAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Divergenceat"
+        },
+        "expiresAt": {
+          "format": "date-time",
+          "title": "Expiresat",
+          "type": "string"
+        },
+        "createdAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Createdat"
+        },
+        "retentionUntil": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retentionuntil"
+        }
+      },
+      "required": [
+        "tripCandidateId",
+        "rail",
+        "sourceRef",
+        "commitmentClass",
+        "price",
+        "terms",
+        "payload",
+        "expiresAt"
+      ],
+      "title": "OfferSnapshot",
+      "type": "object"
+    },
+    "ParkingOfferDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "parking",
+          "title": "Kind",
+          "type": "string"
+        },
+        "anchorRef": {
+          "title": "Anchorref",
+          "type": "string"
+        },
+        "spotRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spotref"
+        }
+      },
+      "required": [
+        "kind",
+        "anchorRef"
+      ],
+      "title": "ParkingOfferDetail",
+      "type": "object"
+    },
+    "Price": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "title": "Amount",
+          "type": "number"
+        },
+        "currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "taxesIncluded": {
+          "title": "Taxesincluded",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "amount",
+        "currency",
+        "taxesIncluded"
+      ],
+      "title": "Price",
+      "type": "object"
+    },
+    "Rail": {
+      "enum": [
+        "SOLANA_NFT",
+        "HOTEL_AGGREGATOR",
+        "FLIGHT_SEARCH",
+        "FACILITY",
+        "PARKING",
+        "TRANSFER",
+        "DINING_TASK"
+      ],
+      "title": "Rail",
+      "type": "string"
+    },
+    "StayOfferDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "stay",
+          "title": "Kind",
+          "type": "string"
+        },
+        "phaseKind": {
+          "title": "Phasekind",
+          "type": "string"
+        },
+        "nights": {
+          "title": "Nights",
+          "type": "integer"
+        },
+        "propertyRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Propertyref"
+        }
+      },
+      "required": [
+        "kind",
+        "phaseKind",
+        "nights"
+      ],
+      "title": "StayOfferDetail",
+      "type": "object"
+    },
+    "TicketOfferDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "ticket",
+          "title": "Kind",
+          "type": "string"
+        },
+        "seat": {
+          "title": "Seat",
+          "type": "string"
+        },
+        "tier": {
+          "title": "Tier",
+          "type": "string"
+        },
+        "gate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gate"
+        },
+        "mintRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mintref"
+        },
+        "ticketRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ticketref"
+        },
+        "listingRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Listingref"
+        }
+      },
+      "required": [
+        "kind",
+        "seat",
+        "tier"
+      ],
+      "title": "TicketOfferDetail",
+      "type": "object"
+    },
+    "TransferOfferDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "transfer",
+          "title": "Kind",
+          "type": "string"
+        },
+        "taskRef": {
+          "title": "Taskref",
+          "type": "string"
+        },
+        "pickupAt": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pickupat"
+        }
+      },
+      "required": [
+        "kind",
+        "taskRef"
+      ],
+      "title": "TransferOfferDetail",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Id"
+    },
+    "searchSessionId": {
+      "title": "Searchsessionid",
+      "type": "string"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "rankingScore": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rankingscore"
+    },
+    "constraints": {
+      "additionalProperties": true,
+      "title": "Constraints",
+      "type": "object"
+    },
+    "offerSnapshots": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/OfferSnapshot"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Offersnapshots"
+    }
+  },
+  "required": [
+    "searchSessionId",
+    "constraints"
+  ],
+  "title": "TripCandidate",
+  "type": "object"
+}
