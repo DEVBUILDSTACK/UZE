@@ -1,0 +1,57 @@
+name: vercel-uzeweb-repoint (manual ops)
+on:
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: "Compose API base URL to point uze-web at"
+        required: true
+        default: "https://uze-compose-api.vercel.app"
+jobs:
+  repoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      API_URL: ${{ inputs.api_url }}
+    steps:
+      - name: Set COMPOSE_API_URL + NEXT_PUBLIC_COMPOSE_API_URL on uze-web (values are a public URL)
+        run: |
+          python3 << 'PYEOF'
+          import json, os, urllib.request, urllib.error
+          token = os.environ['VERCEL_TOKEN']; team = os.environ['VERCEL_ORG_ID']
+          pid = os.environ['VERCEL_PROJECT_ID']; url = os.environ['API_URL']
+          def api(method, u, payload=None):
+              req = urllib.request.Request(u, method=method,
+                  data=json.dumps(payload).encode() if payload is not None else None,
+                  headers={'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'})
+              try:
+                  with urllib.request.urlopen(req) as r:
+                      return r.status, json.loads(r.read() or b'{}')
+              except urllib.error.HTTPError as e:
+                  return e.code, json.loads(e.read() or b'{}')
+          for key in ('COMPOSE_API_URL', 'NEXT_PUBLIC_COMPOSE_API_URL'):
+              st, d = api('GET', f'https://api.vercel.com/v9/projects/{pid}/env?teamId={team}')
+              for e in d.get('envs', []):
+                  if e.get('key') == key:
+                      st2, _ = api('DELETE', f'https://api.vercel.com/v9/projects/{pid}/env/{e["id"]}?teamId={team}')
+                      print(f'removed existing {key}:', st2)
+              st, d = api('POST', f'https://api.vercel.com/v10/projects/{pid}/env?teamId={team}',
+                          {'key': key, 'value': url, 'type': 'encrypted',
+                           'target': ['production', 'preview', 'development']})
+              print(f'set {key} HTTP:', st)
+              if st not in (200, 201):
+                  raise SystemExit(f'failed to set {key}')
+          st, d = api('GET', f'https://api.vercel.com/v9/projects/{pid}/env?teamId={team}')
+          keys = sorted({e.get('key') for e in d.get('envs', [])})
+          print('uze-web env keys now:', keys)
+          print('COMPOSE_API_URL present:', 'COMPOSE_API_URL' in keys)
+          print('NEXT_PUBLIC_COMPOSE_API_URL present:', 'NEXT_PUBLIC_COMPOSE_API_URL' in keys)
+          # project git link, for the redeploy decision
+          st, d = api('GET', f'https://api.vercel.com/v9/projects/{pid}?teamId={team}')
+          link = d.get('link') or {}
+          print('project name:', d.get('name'))
+          print('git link:', {k: link.get(k) for k in ('type', 'org', 'repo', 'repoId', 'productionBranch')})
+          print('rootDirectory:', d.get('rootDirectory'))
+          PYEOF
