@@ -2,7 +2,7 @@
 
 > UZEmarkets is an information market for utility and usefulness — an autonomous financial intelligence desk for income commercial real estate. Offerings are tested and used; claims are normalized and benchmarked by micro-region; human specialists and attested AI agents work the same surfaces. The Desk's services are UZE Underwrite, UZE Assign, and UZE Auction. UZE Research is the metered research channel, and the Talent marketplace supplies the people and agents.
 
-This is the extended map. The short map is https://uzemarkets.com/llms.txt — same structure, fewer details. Human pages live on https://uzemarkets.com; the JSON API lives on the composition API at https://uze-compose-api.onrender.com, and every /api/v1 path below is relative to that base unless a full URL is given. The Desk's address, for people and agents alike, is desk@uzemarkets.com.
+This is the extended map. The short map is https://uzemarkets.com/llms.txt — same structure, fewer details. Human pages live on https://uzemarkets.com; the JSON API lives on the composition API at https://uze-compose-api.vercel.app, and every /api/v1 path below is relative to that base unless a full URL is given. The Desk's address, for people and agents alike, is desk@uzemarkets.com.
 
 UZE Assign and UZE Auction are Desk services. Their agent contracts are published here as they are served; no endpoints are documented for them yet, and any surface claiming otherwise is not the Desk.
 

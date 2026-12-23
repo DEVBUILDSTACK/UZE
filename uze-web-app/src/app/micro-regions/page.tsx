@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { fetchMicroRegions } from "@/lib/compose";
 import { ENV } from "@/lib/env";
 import { MICRO_REGIONS_SNAPSHOT } from "@/lib/micro-regions-snapshot";
@@ -75,7 +76,7 @@ export default async function MicroRegionsIndexPage({
       </p>
       <h1>{market ? market.label : "Micro-regions"}</h1>
       <p className="note">
-        Markets: <a href="/micro-regions">All</a>
+        Markets: <Link href="/micro-regions">All</Link>
         {MARKETS.map((m) => (
           <span key={m.slug}>
             {" · "}
@@ -103,6 +104,7 @@ export default async function MicroRegionsIndexPage({
           replace it when the composition API is connected.
         </p>
       )}
+      <div className="mk-table-scroll">
       <table>
         <thead>
           <tr>
@@ -127,6 +129,7 @@ export default async function MicroRegionsIndexPage({
           ))}
         </tbody>
       </table>
+      </div>
     </main>
   );
 }

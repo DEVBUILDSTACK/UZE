@@ -71,8 +71,8 @@ export default function TreasuryPanel() {
     padding: "10px 12px",
     marginTop: 6,
     borderRadius: 10,
-    border: "1px solid #d8d2c8",
-    background: "#fffdf9",
+    border: "1px solid #ddd5c9",
+    background: "#ffffff",
     fontSize: 16,
   };
 
@@ -109,7 +109,15 @@ export default function TreasuryPanel() {
           </label>
           <p style={{ fontSize: 28, fontWeight: 800, margin: "8px 0" }}>
             ${amount.toLocaleString()}
-            <span style={{ fontSize: 14, fontWeight: 600, marginLeft: 10, color: check.ok ? "#1d7a3a" : "#b3261e" }}>
+            <span
+              style={{
+                fontSize: 14,
+                fontWeight: check.ok ? 600 : 700,
+                marginLeft: 10,
+                color: "#1a1a1a",
+              }}
+            >
+              {!check.ok && <span style={{ color: "#ff6b00" }}>{"— "}</span>}
               {check.message}
             </span>
           </p>

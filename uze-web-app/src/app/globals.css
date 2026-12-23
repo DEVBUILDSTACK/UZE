@@ -227,7 +227,7 @@ h3 {
 
 .uw-btn {
   justify-self: start;
-  background: #ff6b00;
+  background: #1a1a1a;
   color: #fff;
   font-weight: 700;
   text-decoration: none;
@@ -726,6 +726,11 @@ form button,
 }
 .mk dd {
   margin: 0;
+}
+.mk-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
 }
 .mk table {
   border-collapse: collapse;

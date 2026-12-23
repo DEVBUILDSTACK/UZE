@@ -75,7 +75,8 @@ export default function MovePanel() {
         wrapped.
       </p>
       {failed && (
-        <p role="alert" style={{ color: "#9a3412" }}>
+        <p role="alert" style={{ color: "#1a1a1a", fontWeight: 700 }}>
+          <span style={{ color: "#ff6b00" }}>{"— "}</span>
           {failed}
         </p>
       )}
