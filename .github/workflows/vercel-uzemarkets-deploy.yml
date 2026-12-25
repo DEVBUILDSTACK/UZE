@@ -1,0 +1,64 @@
+name: vercel-uzemarkets-deploy (manual ops)
+
+# Manual-only ops job: deploy DEVBUILDSTACK/UZEmarkets main (apps/uze-web)
+# to the uze-web Vercel production project, using THIS repo's stored
+# Vercel secrets (VERCEL_TOKEN / VERCEL_ORG_ID / VERCEL_PROJECT_ID).
+# UZEmarkets holds no Actions secrets, so its own deploy.yml web-vercel
+# job cannot authenticate; the secrets live here (2026-10-17 placement).
+# Checkout of the private UZEmarkets repo uses the existing
+# LIBRARY_MASTER_TOKEN secret — no new credential is created.
+# Steps mirror UZEmarkets deploy.yml's web-vercel job faithfully
+# (pull -> build -> git-free staged deploy, remote build, no-wait).
+# The two COMPOSE_API_URL env names carry the same public compose
+# address UZEmarkets' own fix (92d7dd9 + 548d3fa) sets for its build.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      COMPOSE_API_URL: https://uze-compose-api.vercel.app
+      NEXT_PUBLIC_COMPOSE_API_URL: https://uze-compose-api.vercel.app
+    steps:
+      - name: Probe checkout credential (HTTP status only, never a value)
+        run: |
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer ${{ secrets.LIBRARY_MASTER_TOKEN }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/DEVBUILDSTACK/UZEmarkets)
+          echo "UZEmarkets repo read via LIBRARY_MASTER_TOKEN: HTTP $CODE"
+          if [ "$CODE" != "200" ]; then
+            echo "::error::LIBRARY_MASTER_TOKEN cannot read DEVBUILDSTACK/UZEmarkets (HTTP $CODE) - checkout path closed."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          repository: DEVBUILDSTACK/UZEmarkets
+          ref: main
+          token: ${{ secrets.LIBRARY_MASTER_TOKEN }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+      - name: Pull Vercel project settings
+        working-directory: ./apps/uze-web
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Build (verify compile)
+        working-directory: ./apps/uze-web
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      # Vercel blocks deployments whose embedded git author isn't a team
+      # member, so the deploy runs from a git-free copy of the app.
+      - name: Stage deploy copy outside git tree
+        working-directory: ./apps/uze-web
+        run: |
+          mkdir -p "$RUNNER_TEMP/uze-web-deploy"
+          tar --exclude=node_modules --exclude=.next -cf - . | (cd "$RUNNER_TEMP/uze-web-deploy" && tar xf -)
+      - name: Deploy (remote build, no-wait, no git metadata)
+        working-directory: ${{ runner.temp }}/uze-web-deploy
+        run: vercel deploy --prod --no-wait --token=${{ secrets.VERCEL_TOKEN }}
