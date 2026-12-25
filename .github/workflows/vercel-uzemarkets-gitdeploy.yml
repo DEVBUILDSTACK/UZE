@@ -1,0 +1,78 @@
+name: vercel-uzemarkets-gitdeploy (manual ops, probe)
+
+# Probe + attempt, using ONLY this repo's stored VERCEL_TOKEN:
+# the checkout route closed on 2026-12-24 (UZEmarkets is private and
+# LIBRARY_MASTER_TOKEN returned HTTP 401 against the GitHub API in run
+# 51696109996 - it is not a GitHub credential). This job asks the Vercel
+# API whether the uze-web project is already git-connected to
+# DEVBUILDSTACK/UZEmarkets; if it is, it creates a production deployment
+# from that repo's main via gitSource (Vercel clones server-side through
+# its existing GitHub connection - no new credential, no checkout here).
+# Prints names, statuses and deployment ids only - never secret values.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  gitdeploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Inspect project git link and attempt gitSource production deployment
+        run: |
+          python3 - << 'PYEOF'
+          import json, os, time, urllib.request, urllib.error
+
+          TOKEN = os.environ["VERCEL_TOKEN"]
+          TEAM = os.environ["VERCEL_ORG_ID"]
+          PROJ = os.environ["VERCEL_PROJECT_ID"]
+
+          def call(method, url, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(url, data=data, method=method, headers={
+                  "Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req) as r:
+                      return r.status, json.load(r)
+              except urllib.error.HTTPError as e:
+                  try:
+                      return e.code, json.load(e)
+                  except Exception:
+                      return e.code, {}
+
+          st, proj = call("GET", f"https://api.vercel.com/v9/projects/{PROJ}?teamId={TEAM}")
+          print(f"project GET: HTTP {st}; name={proj.get('name')}")
+          link = proj.get("link")
+          if not link:
+              print("RESULT: project has NO git link - gitSource route closed.")
+              raise SystemExit(0)
+          print(f"link: type={link.get('type')} repo={link.get('repo')} productionBranch={link.get('productionBranch')}")
+          if link.get("type") != "github" or link.get("repo") != "DEVBUILDSTACK/UZEmarkets":
+              print("RESULT: project git link does not point at DEVBUILDSTACK/UZEmarkets - gitSource route closed for this repo.")
+              raise SystemExit(0)
+
+          body = {"name": proj.get("name"), "target": "production",
+                  "gitSource": {"type": "github", "repoId": link.get("repoId"), "ref": "main"}}
+          st, dep = call("POST", f"https://api.vercel.com/v13/deployments?teamId={TEAM}", body)
+          print(f"deployment POST: HTTP {st}")
+          if st not in (200, 201):
+              print("deployment error:", json.dumps(dep.get("error", dep))[:600])
+              print("RESULT: gitSource deployment refused - route closed.")
+              raise SystemExit(0)
+          dep_id = dep.get("id"); url = dep.get("url")
+          print(f"deployment created: {dep_id} url={url} state={dep.get('readyState')}")
+          for i in range(18):
+              time.sleep(30)
+              st, d = call("GET", f"https://api.vercel.com/v13/deployments/{dep_id}?teamId={TEAM}")
+              state = d.get("readyState")
+              print(f"poll {i+1}: HTTP {st} state={state}")
+              if state in ("READY", "ERROR", "CANCELED"):
+                  if state == "ERROR":
+                      print("error detail:", json.dumps(d.get("error", {}))[:600])
+                  break
+          print("RESULT: gitSource production deployment attempt finished - see states above.")
+          PYEOF
