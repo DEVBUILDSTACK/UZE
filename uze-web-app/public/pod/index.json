@@ -2,6 +2,29 @@
  "series": "The Saturday POD — L2Launch · UZEmarkets",
  "editions": [
   {
+   "date": "2026-12-26",
+   "edition": 6,
+   "kind": "episode",
+   "title": "The Price of Money",
+   "centralQuestion": "When money itself is repriced at every point on the curve, what survives a hundred and twenty days? December's word graph, filtered — the month, whole.",
+   "runtime": "8:07",
+   "runtimeSeconds": 487,
+   "audio": "2026-12-26-final.mp3",
+   "page": "2026-12-26.html",
+   "listen": "2026-12-26-listen.html",
+   "record": "2026-12-26.json",
+   "cast": [
+    "SoSim",
+    "Jay",
+    "CB"
+   ],
+   "music": {
+    "intro": "Burhan — To the Sun",
+    "closing": "MNDR — Fade Away"
+   },
+   "status": "published"
+  },
+  {
    "date": "2026-11-28",
    "edition": 5,
    "kind": "episode",
