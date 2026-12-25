@@ -8,7 +8,7 @@
  "editionDate": "2026-11-28",
  "datePublished": "2026-11-28",
  "editorialPeriod": "2026-11-23/2026-11-27",
- "version": 3,
+ "version": 4,
  "status": "published — Episode 5",
  "cast": [
   "SoSim (host)",
@@ -17,11 +17,11 @@
  ],
  "centralQuestion": "When the tape pays nobody to wait, what survives a hundred and twenty days? November’s word graph, filtered — the month first, and the week taken inside it.",
  "audio": {
-  "contentUrl": "2026-11-28-distilled.mp3",
+  "contentUrl": "2026-11-28-final.mp3",
   "encodingFormat": "audio/mpeg",
-  "durationSeconds": 198,
-  "duration": "3:18",
-  "music": "Introduction: Burhan — To the Sun. Closing: MNDR — Fade Away (composed and produced by Calle Hellberg · LoudKult), credited in the spoken close."
+  "durationSeconds": 392,
+  "duration": "6:32",
+  "music": "Introduction: Burhan — To the Sun. Closing: MNDR — Fade Away (composed and produced by Calle Hellberg · LoudKult), credited in the spoken close and played in full at the very end (3:18–6:32)."
  },
  "humanUrl": "2026-11-28.html",
  "listenUrl": "2026-11-28-listen.html",
@@ -35,6 +35,7 @@
   "1:56 Month in Review — the territory",
   "2:14 The filter drops the rest — the trend",
   "2:37 One look ahead — the coming year's first quarter",
-  "2:53 Close — good fortune for the week and month ahead"
+  "2:53 Close — good fortune for the week and month ahead",
+  "3:18 Outro — MNDR — \"Fade Away\" (full track)"
  ]
 }

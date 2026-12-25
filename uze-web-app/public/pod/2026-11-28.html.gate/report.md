@@ -1,7 +1,7 @@
 # Design gate report
 
 - Target: /home/hatch/workspace/scratch/uzemarkets-clone/apps/uze-web/public/pod/2026-11-28.html
-- When: 2026-12-25T00:55:11.335Z
+- When: 2026-12-25T01:41:01.279Z
 - Chrome: /home/hatch/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome
 - Verdict: FAIL
 - Failures:
