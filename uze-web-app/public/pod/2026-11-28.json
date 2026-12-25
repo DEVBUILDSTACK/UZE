@@ -1,0 +1,49 @@
+{
+ "@context": "https://schema.org",
+ "@type": "PodcastEpisode",
+ "name": "The Alternative Core Economy",
+ "series": "The Saturday POD — L2Launch · UZEmarkets",
+ "edition": "2026-11-28",
+ "editionNumber": 5,
+ "editionDate": "2026-11-28",
+ "datePublished": "2026-11-28",
+ "editorialPeriod": "2026-11-23/2026-11-27",
+ "version": 2,
+ "status": "published — Episode 5",
+ "cast": [
+  "SoSim (host)",
+  "Jay (skeptic / evidence)",
+  "CB (builder / mechanism)"
+ ],
+ "centralQuestion": "When the tape pays nobody to wait, what is a builder’s week worth — and what does a governed, around-the-clock building machine actually produce in five weeks?",
+ "audio": {
+  "contentUrl": "2026-11-28-complete-v2.mp3",
+  "encodingFormat": "audio/mpeg",
+  "durationSeconds": 2035,
+  "duration": "33:55",
+  "music": "Introduction: Burhan — To the Sun. Closing: MNDR — Fade Away (composed and produced by Calle Hellberg · LoudKult), credited in the spoken close."
+ },
+ "humanUrl": "2026-11-28.html",
+ "listenUrl": "2026-11-28-listen.html",
+ "chapters": [
+  "0:00 Introduction — \"To the Sun\"",
+  "0:10 Cold open — three facts and a build",
+  "1:32 The market highlight — the payers held",
+  "4:07 The build — five weeks, one arc",
+  "6:30 The data layer",
+  "8:10 The master decisioning model",
+  "10:28 The second brain",
+  "13:07 Prompt and move on — the waste",
+  "15:02 First money in",
+  "16:20 Humans and swarms, around the clock",
+  "18:13 The discipline — the athlete’s week",
+  "19:22 Foreign venture formation",
+  "21:20 Treasury defense — the agentic reserve",
+  "22:53 Why we build",
+  "24:48 The honest ledger",
+  "26:36 The disagreement — twenty-x",
+  "28:41 Monday morning — how a builder starts",
+  "30:30 Month in Review — the November word graph, filtered",
+  "32:31 What to watch, and the close"
+ ]
+}
